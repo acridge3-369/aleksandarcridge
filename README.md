@@ -1,40 +1,13 @@
-# Aleksandar Cridge - Portfolio
+# Aleksandar Cridge
 
-Professional portfolio website for Aleksandar Cridge, Electrical Engineering student at UBC.
+Portfolio for Aleksandar Cridge, Electrical Engineering at UBC.
 
-## Features
+## Pages
 
-- A 3D brushless-motor model in the introduction. Drag to turn it.
-- Projects sit below the resume and scroll sideways, one at a time. TRECC is first.
-- TRECC is a rectangular 3D viewer. It opens on the stowed shelter, and Open loads the deployed model.
-- Resume and contact information
+- **About** (`index.html`) — bio, and a 3-stator, 4-rotor brushless motor on a wooden plank
+- **Projects** (`projects.html`) — full-screen cards. Swipe sideways, one project at a time. TRECC is first and shows the closed shelter
+- **Capstone** (`capstone.html`) — the brushless motor
 
-## Sections
+Open `index.html` in a browser. No build step. The 3D views use Three.js from a CDN.
 
-1. **Home** — Bio and the brushless-motor model
-2. **Resume** — Education, experience, projects, and skills
-3. **Projects** — TRECC, then the motor, pulse circuit, goggles, car, and tank
-4. **Contact** — Email, phone, and LinkedIn in the header
-
-Open `index.html` in a browser. No build step. The motor is drawn with Three.js from a CDN.
-
-The open and stowed TRECC models are `Greenmodelopen.glb` and `Greenstowedreduced.glb`, beside `index.html`.
-
-## Contact Information
-
-- **Email:** acridge3@gmail.com
-- **Phone:** (604) 831-9533
-- **GitHub:** @acridge3-369
-- **LinkedIn:** /in/aleksandar-cridge
-
-## Customization
-
-1. **Personal info:** Edit the hero copy in `index.html`
-2. **Projects:** Edit the slides in `index.html`
-3. **TRECC model:** Replace `Greenmodelopen.glb` or `Greenstowedreduced.glb` beside `index.html`
-4. **Colors:** Adjust the CSS variables at the top of `styles.css`
-5. **Resume:** Edit the resume section in `index.html`
-
-## Deployment
-
-This portfolio is a static site. Connect the repository to Vercel, Netlify, or GitHub Pages and publish the files as they are.
+The closed shelter shown on the projects page is `trecc-stowed.glb`.

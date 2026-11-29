@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aleksandar Cridge | Electrical Engineering</title>
+    <title>About · Aleksandar Cridge</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script type="importmap">
@@ -15,376 +15,41 @@
     }
     </script>
 </head>
-<body>
-    <!-- Navigation Header -->
+<body class="page-about">
     <nav class="nav-header">
         <div class="nav-container">
-            <h1 class="nav-name">Aleksandar Cridge</h1>
+            <a class="nav-name" href="index.html">Aleksandar Cridge</a>
             <div class="nav-buttons">
-                <a href="#projects" class="nav-button">Projects</a>
-                <a href="#resume" class="nav-button">Resume</a>
+                <a href="index.html" class="nav-button is-current">About</a>
+                <a href="projects.html" class="nav-button">Projects</a>
+                <a href="capstone.html" class="nav-button">Capstone</a>
             </div>
         </div>
     </nav>
 
-    <div class="container">
-        <!-- Contact Info Header -->
-        <div class="contact-header">
-            <div class="contact-item">
-                <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-                <span class="contact-label">Email</span>
-                <a class="contact-value" href="mailto:acridge3@gmail.com">acridge3@gmail.com</a>
-            </div>
-
-            <div class="contact-item">
-                <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                </svg>
-                <span class="contact-label">Phone</span>
-                <a class="contact-value" href="tel:+16048319533">(604) 831-9533</a>
-            </div>
-
-            <div class="contact-item">
-                <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                </svg>
-                <span class="contact-label">LinkedIn</span>
-                <a class="contact-value" href="https://www.linkedin.com/in/aleksandar-cridge" target="_blank" rel="noopener noreferrer">/in/aleksandar-cridge</a>
+    <main class="about-page">
+        <div class="about-copy">
+            <p class="eyebrow">University of British Columbia · Electrical Engineering</p>
+            <h2 class="about-title">About Me</h2>
+            <p class="about-text">
+                I'm an Electrical Engineering student at the University of British Columbia with a passion for
+                <span class="highlight">power systems, circuit design, and embedded technology</span>. I thrive at the intersection of
+                <span class="highlight">technical design and practical implementation</span>, where engineering decisions directly impact real-world performance and sustainability.
+            </p>
+            <p class="about-text">
+                Whether it's developing industrial control systems, designing energy-efficient power infrastructure, or bridging hardware and software in embedded applications, I'm driven by solving complex problems that combine creativity with precision. My goal is to grow into a well-rounded engineer who contributes to smart, sustainable infrastructure and industrial design, delivering high-impact solutions that improve reliability, efficiency, and user experience across sectors.
+            </p>
+            <div class="about-links">
+                <a href="mailto:acridge3@gmail.com">acridge3@gmail.com</a>
+                <a href="tel:+16048319533">(604) 831-9533</a>
+                <a href="https://www.linkedin.com/in/aleksandar-cridge" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
         </div>
-
-        <main class="hero">
-            <div class="hero-copy">
-                <p class="eyebrow">University of British Columbia · Electrical Engineering</p>
-                <h2 class="about-title">About Me</h2>
-                <p class="about-text">
-                    I'm an Electrical Engineering student at the University of British Columbia with a passion for
-                    <span class="highlight">power systems, circuit design, and embedded technology</span>. I thrive at the intersection of
-                    <span class="highlight">technical design and practical implementation</span>, where engineering decisions directly impact real-world performance and sustainability.
-                </p>
-                <p class="about-text">
-                    Whether it's developing industrial control systems, designing energy-efficient power infrastructure, or bridging hardware and software in embedded applications, I'm driven by solving complex problems that combine creativity with precision. My goal is to grow into a well-rounded engineer who contributes to smart, sustainable infrastructure and industrial design, delivering high-impact solutions that improve reliability, efficiency, and user experience across sectors.
-                </p>
-                <a href="#resume" class="resume-button">Resume</a>
-            </div>
-            <div class="hero-stage">
-                <div class="motor-frame">
-                    <canvas id="motor-canvas" aria-label="Three-dimensional model of a brushless DC motor. Drag to turn it."></canvas>
-                    <p class="motor-caption">Brushless motor · drag to turn</p>
-                </div>
-            </div>
-        </main>
-
-        <!-- Resume Section -->
-        <section id="resume" class="resume-section">
-            <div class="resume-container">
-                <div class="resume-header">
-                    <h2 class="resume-title">Resume</h2>
-                    <a href="Aleksandar Cridge Resume Thanks.pdf" class="resume-download-btn" target="_blank">Download PDF</a>
-                </div>
-                
-                <div class="resume-content">
-                    <div class="resume-viewer">
-                        <!-- Resume Content -->
-                        <div class="resume-document">
-                            <div class="resume-header-info">
-                                <h1 class="resume-name">Aleksandar Cridge</h1>
-                                <div class="resume-contact">
-                                    <span>acridge3@gmail.com</span>
-                                    <span>•</span>
-                                    <span>(604) 831-9533</span>
-                                    <span>•</span>
-                                    <span>linkedin.com/in/aleksandar-cridge</span>
-                                </div>
-                            </div>
-
-                            <div class="resume-section">
-                                <h2 class="section-title">Education</h2>
-                                <div class="resume-item">
-                                    <div class="resume-item-header">
-                                        <h3>B.A.Sc. Electrical Engineering</h3>
-                                        <span class="date">September 2021 - April 2026</span>
-                                    </div>
-                                    <p class="resume-item-location">The University of British Columbia</p>
-                                </div>
-                            </div>
-
-                            <div class="resume-section">
-                                <h2 class="section-title">Experience</h2>
-                                
-                                <div class="resume-item">
-                                    <div class="resume-item-header">
-                                        <h3>Engineering Student</h3>
-                                        <span class="date">July 2025 - October 2025</span>
-                                    </div>
-                                    <p class="resume-item-location">Weatherhaven</p>
-                                    <ul class="resume-list">
-                                        <li>Designed 3D CAD of TRECC military shelter in Autodesk Inventor/3ds max, in coordination with the engineering team</li>
-                                        <li>Performed onsite dimensional survey of TRECC shelter, capturing as-built measurements and verifying clearances</li>
-                                        <li>Built a 3D web-configurator (Next.js, TypeScript, CSS/HTML) and deployed on Vercel with GitHub CI/CD</li>
-                                        <li>Implemented an interactive 3D viewer with colourways and deployment states, including multilingual (i18n) support</li>
-                                        <li>Built and integrated a Request Quote module that routes submissions directly to the sales team</li>
-                                    </ul>
-                                </div>
-
-                                <div class="resume-item">
-                                    <div class="resume-item-header">
-                                        <h3>SOLIDWORKS Modern Tank Design</h3>
-                                        <span class="date">June 2024 - August 2024</span>
-                                    </div>
-                                    <p class="resume-item-location">Team Project</p>
-                                    <ul class="resume-list">
-                                        <li>Worked in a team of 6 to design SOLIDWORKS model of modern military tank</li>
-                                        <li>In charge of tank treads, along with engine-to-tank tread connection</li>
-                                        <li>Used path link, mates, loft, chamfer, gear mates, chain path, mechanical gear mates and chain pattern along chain path to create tank tread chain and sprocket system</li>
-                                        <li>Designed ideal sprocket shape, using loft, chamfer and circular pattern features in order to maximize speed of chain turning using minimum sprocket revolutions</li>
-                                        <li>Used sheet metal features to design tread covering, to minimize off-road debris from entering chain linkage, while allowing for maximum speed and efficiency of tank movement</li>
-                                        <li>Made double single sprocket to connect two chain patterns running from the engine to the tank treads</li>
-                                    </ul>
-                                </div>
-
-                                <div class="resume-item">
-                                    <div class="resume-item-header">
-                                        <h3>Pharmacy Assistant</h3>
-                                        <span class="date">May 2023 - August 2023</span>
-                                    </div>
-                                    <p class="resume-item-location">FamilyCare Pharmacy</p>
-                                    <ul class="resume-list">
-                                        <li>Created an order management system using digital scanning, saving 2 hours per day in manual order logging</li>
-                                        <li>Assisted in starting a new pharmacy in Langley, BC, bringing new clients from the surrounding area</li>
-                                        <li>Attended to customer needs with colleagues, filled prescriptions, and processed purchases using a POS system</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <div class="resume-section">
-                                <h2 class="section-title">Projects</h2>
-                                
-                                <div class="resume-item">
-                                    <div class="resume-item-header">
-                                        <h3>Brushless DC Motor</h3>
-                                        <span class="date">March 2025</span>
-                                    </div>
-                                    <p class="resume-item-tech">Tools: LTSpice, Fusion360</p>
-                                    <ul class="resume-list">
-                                        <li>Designed and prototyped a BLDC motor with a 3-phase wye-configured stator and a 4-pole neodymium rotor, optimized for magnetic flux linkage</li>
-                                        <li>Optimized rotor geometry and magnet placement to ensure balance and minimize vibration at high speeds</li>
-                                        <li>Integrated a 40A ESC and Fly Sky FS-T6 transmitter for wireless speed control and dynamic system testing</li>
-                                    </ul>
-                                </div>
-
-                                <div class="resume-item">
-                                    <div class="resume-item-header">
-                                        <h3>Pulse Detection Circuit for PPG Sensor</h3>
-                                        <span class="date">April 2025</span>
-                                    </div>
-                                    <p class="resume-item-tech">Tools: LTspice, BJT Transistors, Oscilloscope</p>
-                                    <ul class="resume-list">
-                                        <li>Designed and implemented a discrete-component circuit to detect heartbeats from a PPG sensor signal</li>
-                                        <li>Built and tested the monostable multivibrator using BJTs (Q1, Q2, Q3) with edge detection circuit</li>
-                                        <li>Conducted LTspice simulations to validate timing behavior (~167 ms Ton) and verified with oscilloscope</li>
-                                        <li>Responds reliably up to 180 BPM and operates from a 5V DC supply with LED feedback</li>
-                                    </ul>
-                                </div>
-
-                                <div class="resume-item">
-                                    <div class="resume-item-header">
-                                        <h3>Firefighting Goggles with OLED Display and RFID Tags</h3>
-                                        <span class="date">Team Project</span>
-                                    </div>
-                                    <p class="resume-item-role">TEAM MEMBER</p>
-                                    <ul class="resume-list">
-                                        <li>Worked in a team of 6 to make SOLIDWORKS model of goggles designed for Kelowna firefighters fighting wildfires</li>
-                                        <li>Created 3D printed model of goggles with working flashlight features and RFID chip compartment</li>
-                                        <li>Designed OLED display, displaying wind speed, temperature and compass direction</li>
-                                        <li>Contacted Kelowna Fire Department to determine what were the biggest issues with wildfire fighting</li>
-                                        <li>Designed sleek compartment for RFID chip, in order to increase ease of communication while fighting fires</li>
-                                        <li>Group programmed RFID chip for recording and sending time and temperature data of firefighter's surrounding conditions</li>
-                                    </ul>
-                                </div>
-
-                                <div class="resume-item">
-                                    <div class="resume-item-header">
-                                        <h3>Machine Learning Neural Network Car</h3>
-                                        <span class="date">January 2023 - April 2023</span>
-                                    </div>
-                                    <p class="resume-item-tech">Tools: Python, Raspberry Pi, Keras</p>
-                                    <ul class="resume-list">
-                                        <li>Created a neural network for a deep learning car model using Keras, a Python library on Google Colab</li>
-                                        <li>Trained a CNN on a steering-angle dataset to enable autonomous lane-following from Pi camera input</li>
-                                        <li>Coded Convolutional and Dense layers, optimizing kernels to minimize parameters and validation loss</li>
-                                        <li>Achieved the lowest (MSE) validation loss in the class: 69.9757</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <div class="resume-section">
-                                <h2 class="section-title">Technical Skills</h2>
-                                <div class="skills-grid">
-                                    <div class="skill-category">
-                                        <strong>Programming:</strong> Python, Matlab, Simulink, HTML/CSS, C++, ARM Assembly, System Verilog, RStudio
-                                    </div>
-                                    <div class="skill-category">
-                                        <strong>Design Tools:</strong> Autodesk Inventor, 3ds Max, Solidworks, LTSpice, Cadence, Altium, Autocad electrical
-                                    </div>
-                                    <div class="skill-category">
-                                        <strong>Software:</strong> Microsoft Office (Excel, Word), Adobe Suite, CATIA, Fusion 360, PSIM, ETAP, GIS
-                                    </div>
-                                    <div class="skill-category">
-                                        <strong>Electrical:</strong> DMM, Power Systems, Microcontrollers, Soldering, PCB Design
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="projects-section">
-            <div class="projects-bar">
-                <div>
-                    <h2 class="projects-title">Projects</h2>
-                    <p class="lede">Scroll right for the next project.</p>
-                </div>
-                <div class="project-nav">
-                    <span id="project-count">1 / 6</span>
-                    <button type="button" id="project-prev" aria-label="Previous project">←</button>
-                    <button type="button" id="project-next" aria-label="Next project">→</button>
-                </div>
-            </div>
-            <div class="project-jumps" role="tablist" aria-label="Projects">
-                <button class="project-jump" type="button" data-index="0">TRECC</button>
-                <button class="project-jump" type="button" data-index="1">Brushless motor</button>
-                <button class="project-jump" type="button" data-index="2">Pulse circuit</button>
-                <button class="project-jump" type="button" data-index="3">Firefighting goggles</button>
-                <button class="project-jump" type="button" data-index="4">Neural-network car</button>
-                <button class="project-jump" type="button" data-index="5">Tank treads</button>
-            </div>
-            <div class="project-scroller" id="project-scroller" tabindex="0" aria-label="Project slides. Use the arrow keys or scroll sideways.">
-                <article class="project-slide">
-                    <div class="trecc-block">
-                        <div class="trecc-viewer" id="trecc-frame">
-                            <canvas id="trecc-canvas" hidden aria-label="TRECC shelter. Drag to look around."></canvas>
-                            <img id="trecc-fallback" hidden src="picture%20of%20config.png" alt="TRECC shelter configurator showing a tan shelter, colour options, and a scale figure">
-                            <p id="trecc-note" class="trecc-status">Loading shelter</p>
-                        </div>
-                        <div class="trecc-modes" id="trecc-switch">
-                            <button type="button" data-trecc="Greenstowedreduced.glb" aria-pressed="true" disabled>Stowed</button>
-                            <button type="button" data-trecc="Greenmodelopen.glb" aria-pressed="false" disabled>Open</button>
-                        </div>
-                    </div>
-                    <div class="slide-copy">
-                        <h3>Weatherhaven 3D Web Configurator</h3>
-                        <p class="meta">July 2025 – October 2025</p>
-                        <p>Built a 3D web configurator for TRECC military shelters and deployed it on Vercel with GitHub CI.</p>
-                        <ul>
-                            <li>Modelled the shelter in Autodesk Inventor and 3ds Max, from an onsite dimensional survey</li>
-                            <li>Interactive viewer with colourways, stowed and deployed states, and multilingual copy</li>
-                            <li>Request-quote form that routes submissions to the sales team</li>
-                        </ul>
-                        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>3ds Max</span><span>Vercel</span></div>
-                        <a class="text-btn" href="https://configurator-ecru.vercel.app/" target="_blank" rel="noopener noreferrer">Open the live configurator</a>
-                    </div>
-                </article>
-
-                <article class="project-slide">
-                    <div class="slide-visual">
-                        <img src="screenshotofbldcmotor.png" alt="Bench prototype of the brushless motor, with copper windings on a wooden mount">
-                    </div>
-                    <div class="slide-copy">
-                        <h3>Brushless DC Motor</h3>
-                        <p class="meta">March 2025</p>
-                        <p>Designed and prototyped a BLDC motor with a 3-phase wye-configured stator and a 4-pole neodymium rotor, optimized for magnetic flux linkage.</p>
-                        <ul>
-                            <li>Optimized rotor geometry and magnet placement to ensure balance and minimize vibration at high speeds</li>
-                            <li>Integrated a 40A ESC and Fly Sky FS-T6 transmitter for wireless speed control</li>
-                            <li>Conducted dynamic system testing and performance analysis</li>
-                        </ul>
-                        <div class="tags"><span>LTSpice</span><span>Fusion 360</span><span>Motor design</span><span>Magnetic analysis</span></div>
-                    </div>
-                </article>
-
-                <article class="project-slide">
-                    <div class="slide-visual">
-                        <img src="car.png" alt="Breadboard pulse-detection circuit with oscilloscope probes attached">
-                    </div>
-                    <div class="slide-copy">
-                        <h3>Pulse Detection Circuit for PPG Sensor</h3>
-                        <p class="meta">April 2025 · ENGR 305</p>
-                        <p>Designed and implemented a discrete-component circuit to detect heartbeats from a PPG sensor signal. The circuit generates a fixed-width output pulse for each heartbeat and drives an LED indicator.</p>
-                        <ul>
-                            <li>Built and tested the monostable multivibrator using BJTs (Q1, Q2, Q3)</li>
-                            <li>Designed the edge detection circuit using a differentiator and diode isolation</li>
-                            <li>Validated timing in LTspice at about 167 ms on-time, then on the oscilloscope</li>
-                            <li>Responds reliably up to 180 BPM from a 5 V supply</li>
-                        </ul>
-                        <div class="tags"><span>LTspice</span><span>BJT transistors</span><span>PPG sensor</span><span>Oscilloscope</span></div>
-                    </div>
-                </article>
-
-                <article class="project-slide">
-                    <div class="slide-visual">
-                        <img src="goggles.png" alt="SOLIDWORKS render of wildfire-fighting goggles with an amber lens">
-                    </div>
-                    <div class="slide-copy">
-                        <h3>Firefighting Goggles with OLED Display and RFID Tags</h3>
-                        <p class="meta">Team of 6</p>
-                        <p>Goggles for Kelowna firefighters, with an OLED readout of wind, temperature, and compass direction, plus an RFID tag that logs conditions around the wearer.</p>
-                        <ul>
-                            <li>Contacted the Kelowna Fire Department about the hardest parts of wildfire fighting</li>
-                            <li>Designed the OLED display for wind speed, temperature, and compass direction</li>
-                            <li>3D printed a model with a working flashlight and a compartment for the RFID chip</li>
-                            <li>Programmed the tag to record and send time and temperature</li>
-                        </ul>
-                        <div class="tags"><span>SOLIDWORKS</span><span>3D printing</span><span>OLED</span><span>RFID</span></div>
-                    </div>
-                </article>
-
-                <article class="project-slide">
-                    <div class="slide-visual">
-                        <img src="picat.png" alt="Green Raspberry Pi car on a wood floor, with a camera mounted over the chassis">
-                    </div>
-                    <div class="slide-copy">
-                        <h3>Machine Learning Neural Network Car</h3>
-                        <p class="meta">January 2023 – April 2023</p>
-                        <p>Trained a convolutional network in Keras so a Pi camera could steer the car along a lane. Lowest validation loss in the class.</p>
-                        <ul>
-                            <li>Trained a CNN on a steering-angle dataset for autonomous lane-following</li>
-                            <li>Tuned convolutional and dense layers to cut parameters and validation loss</li>
-                            <li>Mean squared error on the validation set: 69.9757</li>
-                        </ul>
-                        <div class="tags"><span>Python</span><span>Keras</span><span>Raspberry Pi</span><span>Computer vision</span></div>
-                    </div>
-                </article>
-
-                <article class="project-slide">
-                    <div class="slide-visual">
-                        <img src="solidworks.png" alt="SOLIDWORKS render of a modern military tank">
-                    </div>
-                    <div class="slide-copy">
-                        <h3>SOLIDWORKS Modern Tank</h3>
-                        <p class="meta">June 2024 – August 2024 · Team of 6</p>
-                        <p>Tank treads and the engine-to-tread connection: sprocket geometry, chain path, and a sheet-metal skirt that keeps debris out of the linkage.</p>
-                        <ul>
-                            <li>Path mates, gear mates, and a chain pattern to build the tread and sprocket</li>
-                            <li>Sprocket tooth profile shaped so the chain turns quickly for each revolution</li>
-                            <li>Sheet-metal skirt over the run, and a double sprocket tying the engine chain to the treads</li>
-                        </ul>
-                        <div class="tags"><span>SOLIDWORKS</span><span>Sheet metal</span><span>Gear mates</span><span>Chain path</span></div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-    </div>
+        <div class="about-stage">
+            <canvas id="motor-canvas" aria-label="Brushless motor with three stator coils and four rotor poles, spinning on a wooden plank."></canvas>
+        </div>
+    </main>
 
     <script type="module" src="motor.js"></script>
-    <script src="script.js"></script>
 </body>
 </html>

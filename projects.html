@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects · Aleksandar Cridge</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="trecc-stowed.glb" as="fetch">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body class="page-projects">
+    <nav class="nav-header">
+        <div class="nav-container">
+            <a class="nav-name" href="index.html">Aleksandar Cridge</a>
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-button">About</a>
+                <a href="projects.html" class="nav-button is-current">Projects</a>
+                <a href="capstone.html" class="nav-button">Capstone</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="deck" id="deck" tabindex="0">
+        <article class="deck-card">
+            <div class="deck-visual trecc-viewer" id="trecc-frame">
+                <canvas id="trecc-canvas" hidden aria-label="Closed TRECC shelter. Drag to look around."></canvas>
+                <img id="trecc-fallback" hidden src="picture%20of%20config.png" alt="TRECC shelter configurator showing a tan shelter">
+                <p id="trecc-note" class="trecc-status">Loading shelter</p>
+            </div>
+            <div class="deck-copy">
+                <p class="meta">July 2025 – October 2025</p>
+                <h2>Weatherhaven 3D Web Configurator</h2>
+                <p>Built a 3D web configurator for TRECC military shelters and deployed it on Vercel with GitHub CI. This view is the shelter closed.</p>
+                <ul>
+                    <li>Modelled the shelter in Autodesk Inventor and 3ds Max, from an onsite dimensional survey</li>
+                    <li>Interactive viewer with colourways, stowed and deployed states, and multilingual copy</li>
+                    <li>Request-quote form that routes submissions to the sales team</li>
+                </ul>
+                <div class="tags"><span>Next.js</span><span>TypeScript</span><span>3ds Max</span><span>Vercel</span></div>
+                <a class="text-btn" href="https://configurator-ecru.vercel.app/" target="_blank" rel="noopener noreferrer">Open the live configurator</a>
+            </div>
+        </article>
+
+        <article class="deck-card">
+            <div class="deck-visual">
+                <img src="screenshotofbldcmotor.png" alt="Bench prototype of the brushless motor, with copper windings on a wooden mount">
+            </div>
+            <div class="deck-copy">
+                <p class="meta">March 2025</p>
+                <h2>Brushless DC Motor</h2>
+                <p>A 3-phase stator and a 4-pole neodymium rotor, mounted on a wooden plank and tuned for magnetic flux linkage.</p>
+                <ul>
+                    <li>Rotor geometry and magnet placement balanced to limit vibration at speed</li>
+                    <li>40A ESC and a Fly Sky FS-T6 transmitter for wireless speed control</li>
+                    <li>Dynamic system testing and performance analysis</li>
+                </ul>
+                <div class="tags"><span>LTSpice</span><span>Fusion 360</span><span>Motor design</span><span>Magnetic analysis</span></div>
+            </div>
+        </article>
+
+        <article class="deck-card">
+            <div class="deck-visual">
+                <img src="car.png" alt="Breadboard pulse-detection circuit with oscilloscope probes attached">
+            </div>
+            <div class="deck-copy">
+                <p class="meta">April 2025 · ENGR 305</p>
+                <h2>Pulse Detection Circuit</h2>
+                <p>A discrete circuit that catches heartbeats from a PPG sensor, holds a fixed-width pulse, and lights an LED.</p>
+                <ul>
+                    <li>Monostable multivibrator using BJTs Q1, Q2, and Q3</li>
+                    <li>Edge detection with a differentiator and diode isolation</li>
+                    <li>About 167 ms on-time in LTspice, then confirmed on the oscilloscope</li>
+                    <li>Reliable up to 180 BPM from a 5 V supply</li>
+                </ul>
+                <div class="tags"><span>LTspice</span><span>BJT transistors</span><span>PPG sensor</span><span>Oscilloscope</span></div>
+            </div>
+        </article>
+
+        <article class="deck-card">
+            <div class="deck-visual">
+                <img src="goggles.png" alt="SOLIDWORKS render of wildfire-fighting goggles with an amber lens">
+            </div>
+            <div class="deck-copy">
+                <p class="meta">Team of 6</p>
+                <h2>Firefighting Goggles</h2>
+                <p>Goggles for Kelowna firefighters, with an OLED readout of wind, temperature, and compass direction, plus an RFID tag that logs conditions around the wearer.</p>
+                <ul>
+                    <li>Spoke with the Kelowna Fire Department about wildfire fighting</li>
+                    <li>OLED display for wind speed, temperature, and compass direction</li>
+                    <li>3D printed model with a flashlight and an RFID compartment</li>
+                    <li>Tag records and sends time and temperature</li>
+                </ul>
+                <div class="tags"><span>SOLIDWORKS</span><span>3D printing</span><span>OLED</span><span>RFID</span></div>
+            </div>
+        </article>
+
+        <article class="deck-card">
+            <div class="deck-visual">
+                <img src="picat.png" alt="Green Raspberry Pi car on a wood floor, with a camera mounted over the chassis">
+            </div>
+            <div class="deck-copy">
+                <p class="meta">January 2023 – April 2023</p>
+                <h2>Neural Network Car</h2>
+                <p>A convolutional network in Keras so a Pi camera could steer the car along a lane. Lowest validation loss in the class.</p>
+                <ul>
+                    <li>CNN trained on a steering-angle dataset for lane-following</li>
+                    <li>Convolutional and dense layers tuned to cut parameters and loss</li>
+                    <li>Validation mean squared error: 69.9757</li>
+                </ul>
+                <div class="tags"><span>Python</span><span>Keras</span><span>Raspberry Pi</span><span>Computer vision</span></div>
+            </div>
+        </article>
+
+        <article class="deck-card">
+            <div class="deck-visual">
+                <img src="solidworks.png" alt="SOLIDWORKS render of a modern military tank">
+            </div>
+            <div class="deck-copy">
+                <p class="meta">June 2024 – August 2024 · Team of 6</p>
+                <h2>Modern Tank</h2>
+                <p>Tank treads and the engine-to-tread connection: sprocket geometry, chain path, and a sheet-metal skirt that keeps debris out of the linkage.</p>
+                <ul>
+                    <li>Path mates, gear mates, and a chain pattern for the tread and sprocket</li>
+                    <li>Tooth profile shaped so the chain turns quickly each revolution</li>
+                    <li>Sheet-metal skirt, and a double sprocket tying the engine chain to the treads</li>
+                </ul>
+                <div class="tags"><span>SOLIDWORKS</span><span>Sheet metal</span><span>Gear mates</span><span>Chain path</span></div>
+            </div>
+        </article>
+    </div>
+
+    <div class="deck-hud">
+        <button type="button" id="project-prev" aria-label="Previous project">←</button>
+        <span id="project-count">1 / 6</span>
+        <button type="button" id="project-next" aria-label="Next project">→</button>
+    </div>
+
+    <script type="module" src="motor.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

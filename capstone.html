@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capstone · Aleksandar Cridge</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body class="page-capstone">
+    <nav class="nav-header">
+        <div class="nav-container">
+            <a class="nav-name" href="index.html">Aleksandar Cridge</a>
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-button">About</a>
+                <a href="projects.html" class="nav-button">Projects</a>
+                <a href="capstone.html" class="nav-button is-current">Capstone</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="capstone-page">
+        <div class="capstone-copy">
+            <p class="eyebrow">Capstone · Electrical engineering design</p>
+            <h2>3-stator, 4-rotor brushless motor</h2>
+            <p class="about-text">
+                A brushless machine with three stator coils and four rotor poles, built onto a wooden plank. The stator is a 3-phase wye. The rotor carries four neodymium magnets, placed to keep the flux path tight and the shaft balanced at speed.
+            </p>
+            <ul class="capstone-list">
+                <li>Three stator coils, 120 degrees apart, wound for a wye connection</li>
+                <li>Four-pole rotor, alternating north and south, on a steel hub</li>
+                <li>Shaft carried by wooden cheeks on a plank, the same mount as the bench prototype</li>
+                <li>40A ESC and a Fly Sky FS-T6 for wireless speed control</li>
+                <li>Geometry checked in Fusion 360 and the drive checked in LTSpice</li>
+            </ul>
+            <div class="tags"><span>LTSpice</span><span>Fusion 360</span><span>Neodymium</span><span>3-phase</span></div>
+        </div>
+        <div class="capstone-stage">
+            <canvas id="motor-canvas" aria-label="Capstone brushless motor turning on a wooden plank. Three stator coils, four rotor poles."></canvas>
+        </div>
+    </main>
+
+    <script type="module" src="motor.js"></script>
+</body>
+</html>
