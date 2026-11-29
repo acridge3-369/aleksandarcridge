@@ -10,4 +10,4 @@ Portfolio for Aleksandar Cridge, Electrical Engineering at UBC.
 
 Open `index.html` in a browser. No build step. The 3D views use Three.js from a CDN.
 
-The closed shelter shown on the projects page is `trecc-stowed.glb`.
+The closed shelter shown on the projects page is `Greenstowedreduced.glb`.

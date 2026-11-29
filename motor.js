@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STOWED_URL = 'trecc-stowed.glb';
+const STOWED_URL = 'Greenstowedreduced.glb';
 
 function rendererFor(canvas) {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
@@ -210,6 +211,9 @@ function mountShelter(canvas) {
     controls.maxPolarAngle = Math.PI * 0.48;
 
     const loader = new GLTFLoader();
+    const draco = new DRACOLoader();
+    draco.setDecoderPath('https://unpkg.com/three@0.170.0/examples/jsm/libs/draco/gltf/');
+    loader.setDRACOLoader(draco);
 
     let dirty = true;
     controls.addEventListener('change', () => {
@@ -221,7 +225,6 @@ function mountShelter(canvas) {
         const extras = [];
         model.traverse((obj) => {
             if (obj.isLight || obj.isCamera) extras.push(obj);
-            if (obj.isMesh && obj.geometry) obj.geometry.computeVertexNormals();
         });
         extras.forEach((obj) => obj.parent && obj.parent.remove(obj));
         scene.add(model);
