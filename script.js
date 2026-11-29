@@ -5,6 +5,8 @@ const prev = document.getElementById('project-prev');
 const next = document.getElementById('project-next');
 let index = 0;
 let wheelLock = 0;
+let scrollingTo = null;
+const pointer = new WeakMap();
 
 function paint() {
     if (count) count.textContent = `${index + 1} / ${cards.length}`;
@@ -14,7 +16,10 @@ function paint() {
 
 function go(nextIndex) {
     if (!cards.length) return;
+    cards[index]?.classList.remove('is-current');
     index = Math.max(0, Math.min(cards.length - 1, nextIndex));
+    scrollingTo = index;
+    cards[index]?.classList.add('is-current');
     deck.scrollTo({ left: cards[index].offsetLeft, behavior: 'smooth' });
     paint();
 }
@@ -30,12 +35,15 @@ if (deck && cards.length) {
             const amount = Math.min(Math.abs(shift), 1);
             const visual = card.querySelector('.deck-visual');
             const copy = card.querySelector('.deck-copy');
+            const aim = pointer.get(card) || { x: 0, y: 0 };
             if (visual) {
-                visual.style.transform = `translate3d(${(shift * -72).toFixed(1)}px, 0, 0) rotateY(${(shift * -7).toFixed(2)}deg) scale(${(1 - amount * 0.08).toFixed(3)})`;
+                visual.style.setProperty('--mx', `${(50 + aim.x * 46).toFixed(1)}%`);
+                visual.style.setProperty('--my', `${(42 + aim.y * 40).toFixed(1)}%`);
+                visual.style.transform = `translate3d(${(shift * -96).toFixed(1)}px, ${(amount * 22).toFixed(1)}px, 0) rotateY(${(shift * -16 + aim.x * 7).toFixed(2)}deg) rotateX(${(aim.y * -6).toFixed(2)}deg) scale(${(1 - amount * 0.12).toFixed(3)})`;
             }
             if (copy) {
-                copy.style.opacity = (1 - amount * 0.4).toFixed(3);
-                copy.style.transform = `translate3d(${(shift * 42).toFixed(1)}px, 0, 0)`;
+                copy.style.opacity = (1 - amount * 0.45).toFixed(3);
+                copy.style.transform = `translate3d(${(shift * 64 + aim.x * -12).toFixed(1)}px, ${(aim.y * 8).toFixed(1)}px, 0)`;
             }
         });
     }
@@ -43,13 +51,32 @@ if (deck && cards.length) {
     deck.addEventListener('scroll', () => {
         const width = cards[0].getBoundingClientRect().width || 1;
         const nearest = Math.round(deck.scrollLeft / width);
-        if (nearest !== index && nearest >= 0 && nearest < cards.length) {
+        if (scrollingTo !== null) {
+            if (nearest === scrollingTo) scrollingTo = null;
+        } else if (nearest !== index && nearest >= 0 && nearest < cards.length) {
+            cards[index]?.classList.remove('is-current');
             index = nearest;
+            cards[index]?.classList.add('is-current');
             paint();
         }
         depth();
     }, { passive: true });
 
+    cards[0]?.classList.add('is-current');
+    cards.forEach((card) => {
+        card.addEventListener('pointermove', (event) => {
+            const rect = card.getBoundingClientRect();
+            pointer.set(card, {
+                x: (event.clientX - rect.left) / rect.width * 2 - 1,
+                y: (event.clientY - rect.top) / rect.height * 2 - 1
+            });
+            depth();
+        });
+        card.addEventListener('pointerleave', () => {
+            pointer.set(card, { x: 0, y: 0 });
+            depth();
+        });
+    });
     depth();
 
     window.addEventListener('keydown', (event) => {
@@ -101,93 +128,3 @@ document.querySelectorAll('[data-flip]').forEach((visual) => {
         if (cue) cue.textContent = open ? 'Visual' : 'Photo';
     });
 });
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function mountSketch(canvas) {
-    const kind = canvas.dataset.sketch;
-    const ctx = canvas.getContext('2d');
-    let running = true;
-
-    function size() {
-        const width = canvas.clientWidth;
-        const height = canvas.clientHeight;
-        if (!width || !height) return null;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
-            canvas.width = Math.floor(width * dpr);
-            canvas.height = Math.floor(height * dpr);
-        }
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        return { width, height };
-    }
-
-    function frame(now) {
-        if (!running) return;
-        requestAnimationFrame(frame);
-        const box = size();
-        if (!box) return;
-        const t = reducedMotion ? 0 : now / 1000;
-        ctx.clearRect(0, 0, box.width, box.height);
-        ctx.fillStyle = '#f4f6f8';
-        ctx.fillRect(0, 0, box.width, box.height);
-        if (kind === 'pulse') drawPulse(ctx, box.width, box.height, t);
-    }
-
-    requestAnimationFrame(frame);
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) running = false;
-        else if (!running) {
-            running = true;
-            requestAnimationFrame(frame);
-        }
-    });
-}
-
-function beat(phase) {
-    let y = 0;
-    if (phase > 0.12 && phase < 0.2) y = -((phase - 0.12) / 0.08) * 0.85;
-    else if (phase >= 0.2 && phase < 0.32) y = -0.85 + ((phase - 0.2) / 0.12) * 1.35;
-    else if (phase >= 0.32 && phase < 0.46) y = 0.5 * (1 - (phase - 0.32) / 0.14);
-    return y;
-}
-
-function drawPulse(ctx, w, h, t) {
-    const left = 36;
-    const right = w - 36;
-    const mid = h * 0.52;
-    ctx.strokeStyle = '#e1e7ec';
-    ctx.lineWidth = 1;
-    for (let y = 28; y < h - 20; y += 28) {
-        ctx.beginPath();
-        ctx.moveTo(left, y);
-        ctx.lineTo(right, y);
-        ctx.stroke();
-    }
-    ctx.strokeStyle = '#0f766e';
-    ctx.lineWidth = 2.75;
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    let dot = null;
-    for (let x = left; x <= right; x += 2) {
-        const u = (x - left) / (right - left);
-        const py = mid + beat((u * 3 + t * 0.45) % 1) * h * 0.26;
-        if (x === left) ctx.moveTo(x, py);
-        else ctx.lineTo(x, py);
-        if (Math.abs(u - 0.62) < 0.01) dot = { x, y: py };
-    }
-    ctx.stroke();
-    if (dot) {
-        ctx.fillStyle = '#0f766e';
-        ctx.beginPath();
-        ctx.arc(dot.x, dot.y, 5, 0, Math.PI * 2);
-        ctx.fill();
-    }
-    ctx.fillStyle = '#5c6b7a';
-    ctx.font = '600 13px "IBM Plex Mono", ui-monospace, monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText('PPG   180 BPM', left, 32);
-}
-
-document.querySelectorAll('canvas[data-sketch]').forEach(mountSketch);

@@ -27,8 +27,8 @@
         </div>
     </nav>
 
-    <main class="about-page">
-        <div class="about-copy">
+    <main>
+        <section class="about-intro">
             <p class="eyebrow">University of British Columbia · Electrical Engineering</p>
             <h2 class="about-title">About Me</h2>
             <p class="about-text">
@@ -44,12 +44,50 @@
                 <a href="tel:+16048319533">(604) 831-9533</a>
                 <a href="https://www.linkedin.com/in/aleksandar-cridge" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
-        </div>
-        <div class="about-stage">
-            <canvas id="motor-canvas" aria-label="Brushless motor with three stator coils and four rotor poles, spinning on a wooden plank."></canvas>
-        </div>
+        </section>
+
+        <section class="story" id="distribution">
+            <div class="story-pin">
+                <div class="story-copy">
+                    <p class="eyebrow">Distribution</p>
+                    <h2>Transmission lines and transformers</h2>
+                    <p>How power leaves the line and arrives as something a building can use. Towers, conductors, and the transformer that steps the voltage down.</p>
+                </div>
+                <div class="story-stage dist-stage">
+                    <canvas id="distribution-canvas" aria-label="Three transmission towers, conductors, and a transformer."></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="story" id="power-systems">
+            <div class="story-pin story-flip">
+                <div class="story-stage power-stage">
+                    <canvas id="motor-canvas" aria-label="Brushless motor with three stator coils and four rotor poles, spinning on a wooden plank."></canvas>
+                </div>
+                <div class="story-copy">
+                    <p class="eyebrow">Power systems</p>
+                    <h2>A machine that turns</h2>
+                    <p>A 3-stator, 4-rotor brushless motor on a wooden plank. Three phases, four neodymium poles, and a radio for speed.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="story" id="bridge">
+            <div class="story-pin">
+                <div class="story-copy">
+                    <p class="eyebrow">Enterprise</p>
+                    <h2>Where business meets engineering</h2>
+                    <p>The span between a drawing and a customer. A model a sales team can send, and a design a client can understand.</p>
+                    <div class="bridge-names"><span>Enterprise</span><span>Engineering</span></div>
+                </div>
+                <div class="story-stage bridge-stage">
+                    <canvas id="bridge-canvas" aria-label="A bridge forming between an enterprise building and an engineering machine as the page scrolls."></canvas>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script type="module" src="motor.js"></script>
+    <script type="module" src="home.js"></script>
 </body>
 </html>
