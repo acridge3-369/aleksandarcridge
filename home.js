@@ -418,20 +418,71 @@ function mountDefence(canvas) {
     scene.add(new THREE.Line(leadGeo, new THREE.LineBasicMaterial({ color: 0x2a3038 })));
 
     const drone = new THREE.Group();
-    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x23262b, metalness: 0.4, roughness: 0.4 });
-    drone.add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.045, 0.16), bodyMat));
-    const rotors = [];
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.012, 0.02), bodyMat);
-        arm.position.set(sx * 0.1, 0.02, sz * 0.1);
-        arm.rotation.y = Math.atan2(sx, sz);
-        const rotor = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.008, 0.018), metal);
-        rotor.position.set(sx * 0.18, 0.045, sz * 0.18);
-        drone.add(arm, rotor);
-        rotors.push(rotor);
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x2a3038, metalness: 0.62, roughness: 0.32 });
+    const armMat = new THREE.MeshStandardMaterial({ color: 0x3e4752, metalness: 0.55, roughness: 0.34 });
+    const propMat = new THREE.MeshStandardMaterial({
+        color: 0xe7edf2,
+        metalness: 0.15,
+        roughness: 0.28,
+        transparent: true,
+        opacity: 0.82,
+        side: THREE.DoubleSide
     });
-    drone.scale.setScalar(1.7);
-    drone.position.set(0.2, 1.55, -0.15);
+    const discMat = new THREE.MeshStandardMaterial({
+        color: 0xd5dee8,
+        metalness: 0.1,
+        roughness: 0.2,
+        transparent: true,
+        opacity: 0.28,
+        side: THREE.DoubleSide
+    });
+    const lensMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, emissive: 0x0f766e, emissiveIntensity: 0.35, roughness: 0.3 });
+    const hull = new THREE.Mesh(new THREE.SphereGeometry(0.1, 22, 16), bodyMat);
+    hull.scale.set(1.05, 0.42, 1.45);
+    drone.add(hull);
+    const deck = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.028, 16), bodyMat);
+    deck.position.y = 0.035;
+    drone.add(deck);
+    const gimbal = new THREE.Mesh(new THREE.SphereGeometry(0.032, 14, 12), bodyMat);
+    gimbal.position.set(0, -0.05, 0.09);
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.016, 0.02, 12), lensMat);
+    lens.rotation.x = Math.PI / 2;
+    lens.position.set(0, -0.05, 0.118);
+    drone.add(gimbal, lens);
+    [-0.055, 0.055].forEach((x) => {
+        const skid = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.01, 0.2), armMat);
+        skid.position.set(x, -0.07, 0);
+        const strutA = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.05, 6), armMat);
+        strutA.position.set(x, -0.045, 0.07);
+        const strutB = strutA.clone();
+        strutB.position.z = -0.07;
+        drone.add(skid, strutA, strutB);
+    });
+    const rotors = [];
+    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([sx, sz]) => {
+        const mount = new THREE.Group();
+        mount.rotation.y = Math.atan2(sx, sz);
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.014, 0.3), armMat);
+        arm.position.z = 0.15;
+        const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.03, 0.028, 12), bodyMat);
+        motor.position.set(0, 0.02, 0.3);
+        const hub = new THREE.Group();
+        hub.position.set(0, 0.04, 0.3);
+        const bladeA = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.006, 0.026), propMat);
+        const bladeB = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.006, 0.2), propMat);
+        const disc = new THREE.Mesh(new THREE.CircleGeometry(0.105, 24), discMat);
+        disc.rotation.x = -Math.PI / 2;
+        disc.position.y = 0.004;
+        hub.add(bladeA, bladeB, disc);
+        mount.add(arm, motor, hub);
+        drone.add(mount);
+        rotors.push(hub);
+    });
+    drone.scale.setScalar(1.85);
+    drone.position.set(0.35, 1.72, 0.55);
+    drone.rotation.x = 0.55;
+    drone.rotation.z = -0.08;
+    drone.rotation.y = -0.4;
     scene.add(drone);
 
     camera.position.set(0.35, 1.7, 7.2);
@@ -442,7 +493,7 @@ function mountDefence(canvas) {
             rotors.forEach((rotor, index) => {
                 rotor.rotation.y = time * (index % 2 ? 14 : -14);
             });
-            drone.position.y = 1.55 + Math.sin(time * 1.4) * 0.04;
+            drone.position.y = 1.72 + Math.sin(time * 1.4) * 0.03;
         }
         controls.update();
         renderer.render(scene, camera);
