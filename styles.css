@@ -1192,8 +1192,17 @@ input[type="checkbox"] {
     height: min(72vh, 740px);
     background: #f7f8f9;
     border: 1px solid #d5dde4;
-    cursor: pointer;
     perspective: 1400px;
+}
+
+.deck-visual[data-flip] { cursor: pointer; }
+
+.deck-visual > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
 }
 
 .visual-spin {
@@ -1230,12 +1239,15 @@ input[type="checkbox"] {
     filter: contrast(1.16) saturate(1.08);
 }
 
-.visual-back.show-full { background: #f3f4f5; }
-.visual-back.show-full img {
+.visual-back.show-full,
+.deck-visual.show-full { background: #f3f4f5; }
+.visual-back.show-full img,
+.deck-visual.show-full > img {
     object-fit: contain;
     filter: none;
 }
-.visual-back.tank-photo { background: #1a1c1f; }
+.visual-back.tank-photo,
+.deck-visual.tank-photo { background: #1a1c1f; }
 
 .motor-face { background: #e9e1d4; }
 .motor-face canvas { cursor: grab; touch-action: none; }

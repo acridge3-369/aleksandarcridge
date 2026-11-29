@@ -132,9 +132,6 @@ function mountSketch(canvas) {
         ctx.fillStyle = '#f4f6f8';
         ctx.fillRect(0, 0, box.width, box.height);
         if (kind === 'pulse') drawPulse(ctx, box.width, box.height, t);
-        if (kind === 'goggles') drawGoggles(ctx, box.width, box.height, t);
-        if (kind === 'car') drawCar(ctx, box.width, box.height, t);
-        if (kind === 'tank') drawTank(ctx, box.width, box.height, t);
     }
 
     requestAnimationFrame(frame);
@@ -191,126 +188,6 @@ function drawPulse(ctx, w, h, t) {
     ctx.font = '600 13px "IBM Plex Mono", ui-monospace, monospace';
     ctx.textAlign = 'left';
     ctx.fillText('PPG   180 BPM', left, 32);
-}
-
-function drawGoggles(ctx, w, h, t) {
-    const cx = w * 0.5;
-    const cy = h * 0.46;
-    const rw = Math.min(w * 0.2, h * 0.28);
-    const rh = rw * 0.78;
-    const gap = rw * 0.22;
-    const left = cx - (rw + gap);
-    const right = cx + (rw + gap);
-    ctx.strokeStyle = '#c2410c';
-    ctx.lineWidth = 6;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(left - rw * 0.15, cy - rh * 0.82);
-    ctx.quadraticCurveTo(left - rw * 0.9, cy - rh * 1.55, left - rw * 1.15, cy);
-    ctx.moveTo(right + rw * 0.15, cy - rh * 0.82);
-    ctx.quadraticCurveTo(right + rw * 0.9, cy - rh * 1.55, right + rw * 1.15, cy);
-    ctx.stroke();
-    ctx.lineWidth = 3;
-    for (const x of [left, right]) {
-        ctx.beginPath();
-        ctx.ellipse(x, cy, rw, rh, 0, 0, Math.PI * 2);
-        ctx.fillStyle = '#f4f6f8';
-        ctx.fill();
-        ctx.fillStyle = 'rgba(194, 65, 12, 0.1)';
-        ctx.fill();
-        ctx.stroke();
-    }
-    ctx.beginPath();
-    ctx.moveTo(left + rw - 2, cy);
-    ctx.lineTo(right - rw + 2, cy);
-    ctx.stroke();
-    ctx.save();
-    ctx.translate(cx - (rw + gap), cy);
-    ctx.rotate(t * 0.6);
-    ctx.strokeStyle = '#0f766e';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(0, 0, rh * 0.55, 0, Math.PI * 2);
-    ctx.moveTo(0, 0);
-    ctx.lineTo(0, -rh * 0.55);
-    ctx.stroke();
-    ctx.restore();
-    ctx.fillStyle = '#141a21';
-    ctx.font = '600 15px "IBM Plex Mono", ui-monospace, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('12 m/s', cx + rw + gap, cy - 6);
-    ctx.fillStyle = '#5c6b7a';
-    ctx.font = '13px "IBM Plex Mono", ui-monospace, monospace';
-    ctx.fillText('24°C', cx + rw + gap, cy + 16);
-}
-
-function drawCar(ctx, w, h, t) {
-    const top = h * 0.16;
-    const bottom = h * 0.84;
-    ctx.fillStyle = '#e7edf1';
-    ctx.beginPath();
-    ctx.moveTo(w * 0.34, top);
-    ctx.lineTo(w * 0.66, top);
-    ctx.lineTo(w * 0.9, bottom);
-    ctx.lineTo(w * 0.1, bottom);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([18, 16]);
-    ctx.lineDashOffset = -((t * 80) % 34);
-    ctx.beginPath();
-    ctx.moveTo(w * 0.5, top + 8);
-    ctx.lineTo(w * 0.5, bottom - 8);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    const y = top + (bottom - top) * (0.55 + Math.sin(t * 1.1) * 0.04);
-    const spread = (y - top) / (bottom - top);
-    const x = w * 0.5 + Math.sin(t * 1.1) * (18 + spread * 36);
-    const scale = 0.7 + spread * 0.8;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-    ctx.fillStyle = '#141a21';
-    ctx.fillRect(-16, -22, 32, 12);
-    ctx.fillStyle = '#0f766e';
-    ctx.fillRect(-26, -12, 52, 22);
-    ctx.fillStyle = '#141a21';
-    ctx.fillRect(-22, 8, 10, 8);
-    ctx.fillRect(12, 8, 10, 8);
-    ctx.restore();
-}
-
-function drawTank(ctx, w, h, t) {
-    const cx = w * 0.5;
-    const cy = h * 0.56;
-    const hw = Math.min(w * 0.34, 240);
-    const hh = Math.min(h * 0.16, 70);
-    const offset = (t * 46) % 22;
-    ctx.fillStyle = '#141a21';
-    for (const side of [-1, 1]) {
-        const y = cy + side * (hh + 16);
-        for (let x = cx - hw; x < cx + hw; x += 22) {
-            ctx.fillRect(x + offset - 14, y - 8, 14, 16);
-        }
-    }
-    ctx.fillStyle = '#d5dde3';
-    ctx.fillRect(cx - hw, cy - hh, hw * 2, hh * 2);
-    ctx.strokeStyle = '#0f766e';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(cx - hw, cy - hh, hw * 2, hh * 2);
-    ctx.beginPath();
-    ctx.arc(cx + hw * 0.15, cy, hh * 0.72, 0, Math.PI * 2);
-    ctx.fillStyle = '#eef2f5';
-    ctx.fill();
-    ctx.stroke();
-    ctx.strokeStyle = '#141a21';
-    ctx.lineWidth = 8;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(cx + hw * 0.15, cy);
-    ctx.lineTo(cx + hw + 54, cy - 10);
-    ctx.stroke();
 }
 
 document.querySelectorAll('canvas[data-sketch]').forEach(mountSketch);
