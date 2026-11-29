@@ -177,57 +177,9 @@ function mountDistribution(canvas) {
     });
 }
 
-function mountBridge(canvas) {
-    const renderer = rendererFor(canvas);
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf4f6f8);
-    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-    const key = new THREE.DirectionalLight(0xfff6ea, 2);
-    key.position.set(4, 6, 5);
-    scene.add(key);
-
-    const stone = new THREE.MeshStandardMaterial({ color: 0xd5dbe2, metalness: 0.15, roughness: 0.55 });
-    const iron = new THREE.MeshStandardMaterial({ color: 0x2a3038, metalness: 0.7, roughness: 0.34 });
-    const copper = new THREE.MeshStandardMaterial({ color: 0xb87333, metalness: 0.55, roughness: 0.32 });
-    const deckMat = new THREE.MeshStandardMaterial({ color: 0x243038, metalness: 0.4, roughness: 0.45 });
-
-    const block = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.45, 0.7), stone);
-    block.position.set(-1.85, 0.78, 0);
-    scene.add(block);
-    for (let index = 0; index < 5; index += 1) {
-        const floor = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.045, 0.78), stone);
-        floor.position.set(-1.85, 0.16 + index * 0.3, 0);
-        scene.add(floor);
-    }
-
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.065, 12, 32), iron);
-    ring.rotation.y = Math.PI / 2;
-    ring.position.set(1.85, 0.85, 0);
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.15, 16), copper);
-    shaft.rotation.z = Math.PI / 2;
-    shaft.position.copy(ring.position);
-    scene.add(ring, shaft);
-
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.08, 0.5), deckMat);
-    deck.position.y = 0.62;
-    scene.add(deck);
-
-    const count = 18;
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i += 1) {
-        const t = i / (count - 1);
-        positions[i * 3] = -1.35 + 3.1 * t;
-        positions[i * 3 + 1] = 1.5 - Math.sin(Math.PI * t) * 0.12;
-        positions[i * 3 + 2] = 0.2;
-    }
-    const cableGeo = new THREE.BufferGeometry();
-    cableGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    scene.add(new THREE.Line(cableGeo, new THREE.LineBasicMaterial({ color: 0x5c6b7a })));
-
-    camera.position.set(0.1, 1.7, 7.4);
+function look(camera, canvas, target) {
     const controls = new OrbitControls(camera, canvas);
-    controls.target.set(0, 0.8, 0);
+    controls.target.copy(target);
     controls.enablePan = false;
     controls.enableZoom = false;
     controls.enableDamping = true;
@@ -235,12 +187,203 @@ function mountBridge(canvas) {
     controls.rotateSpeed = 0.65;
     controls.autoRotate = !reduced;
     controls.autoRotateSpeed = 0.45;
-    controls.minDistance = 4.5;
-    controls.maxDistance = 14;
-    controls.minPolarAngle = 0.5;
-    controls.maxPolarAngle = Math.PI * 0.5;
+    controls.minDistance = 4.2;
+    controls.maxDistance = 12;
+    controls.minPolarAngle = 0.55;
+    controls.maxPolarAngle = Math.PI * 0.48;
     controls.update();
+    return controls;
+}
 
+function figure(role) {
+    const group = new THREE.Group();
+    const skin = new THREE.MeshStandardMaterial({ color: 0xd7b89a, roughness: 0.72 });
+    const engineer = role === 'engineer';
+    const cloth = new THREE.MeshStandardMaterial({ color: engineer ? 0x355e56 : 0x1b2330, roughness: 0.62 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x14181e, roughness: 0.5 });
+    const add = (mesh, x, y, z) => {
+        mesh.position.set(x, y, z);
+        group.add(mesh);
+        return mesh;
+    };
+    [-0.08, 0.08].forEach((x) => {
+        add(new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.4, 4, 8), dark), x, 0.28, 0);
+    });
+    add(new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.36, 4, 8), cloth), 0, 0.74, 0);
+    add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 14), skin), 0, 1.12, 0);
+    const leftArm = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.26, 3, 8), cloth), -0.18, 0.68, 0);
+    leftArm.rotation.z = 0.15;
+    const rightArm = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.26, 3, 8), cloth), 0.18, 0.66, 0.02);
+    rightArm.rotation.z = -0.22;
+    if (engineer) {
+        const hat = new THREE.MeshStandardMaterial({ color: 0xe2b13c, roughness: 0.42 });
+        add(new THREE.Mesh(new THREE.SphereGeometry(0.135, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), hat), 0, 1.2, 0);
+        add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.028, 18), hat), 0, 1.19, 0);
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.015), new THREE.MeshStandardMaterial({ color: 0xf4f1e8, roughness: 0.8 })), 0.28, 0.62, 0.08);
+    } else {
+        add(new THREE.Mesh(new THREE.SphereGeometry(0.125, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), dark), 0, 1.2, 0);
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.2, 0.02), new THREE.MeshStandardMaterial({ color: 0xf7f7f5, roughness: 0.5 })), 0, 0.86, 0.14);
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.2, 0.02), new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.45 })), 0, 0.74, 0.155);
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.14, 0.07), dark), 0.3, 0.38, 0.02);
+    }
+    return group;
+}
+
+function mountBridge(canvas) {
+    const renderer = rendererFor(canvas);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf4f6f8);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const key = new THREE.DirectionalLight(0xfff6ea, 2.1);
+    key.position.set(3, 6, 5);
+    scene.add(key);
+
+    const stone = new THREE.MeshStandardMaterial({ color: 0xd5dbe2, metalness: 0.12, roughness: 0.58 });
+    const deckMat = new THREE.MeshStandardMaterial({ color: 0x243038, metalness: 0.4, roughness: 0.45 });
+    const water = new THREE.Mesh(
+        new THREE.PlaneGeometry(16, 8),
+        new THREE.MeshStandardMaterial({ color: 0xc5d4dc, roughness: 0.35, metalness: 0.08 })
+    );
+    water.rotation.x = -Math.PI / 2;
+    water.position.y = -0.42;
+    scene.add(water);
+
+    [-2.15, 2.15].forEach((x) => {
+        const pier = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.7, 0.85), stone);
+        pier.position.set(x, -0.02, 0);
+        scene.add(pier);
+    });
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.08, 0.62), deckMat);
+    deck.position.y = 0.3;
+    scene.add(deck);
+    [-0.24, 0.24].forEach((z) => {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.025, 0.03), deckMat);
+        rail.position.set(0, 0.52, z);
+        scene.add(rail);
+    });
+    [-1.7, 1.7].forEach((x) => {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.85, 8), deckMat);
+        post.position.set(x, 0.72, 0.28);
+        scene.add(post);
+    });
+    const count = 20;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i += 1) {
+        const t = i / (count - 1);
+        positions[i * 3] = -1.7 + 3.4 * t;
+        positions[i * 3 + 1] = 1.15 - Math.sin(Math.PI * t) * 0.16;
+        positions[i * 3 + 2] = 0.28;
+    }
+    const cable = new THREE.BufferGeometry();
+    cable.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    scene.add(new THREE.Line(cable, new THREE.LineBasicMaterial({ color: 0x5c6b7a })));
+
+    const engineer = figure('engineer');
+    engineer.position.set(-2.15, 0.33, 0);
+    engineer.rotation.y = -0.65;
+    const business = figure('business');
+    business.position.set(2.15, 0.33, 0);
+    business.rotation.y = 0.65;
+    scene.add(engineer, business);
+
+    camera.position.set(0.2, 1.85, 6.6);
+    const controls = look(camera, canvas, new THREE.Vector3(0, 0.7, 0));
+    play(canvas, () => {
+        if (!fit(renderer, camera)) return;
+        controls.update();
+        renderer.render(scene, camera);
+    });
+}
+
+function mountDefence(canvas) {
+    const renderer = rendererFor(canvas);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xe4e6dc);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.62));
+    const sun = new THREE.DirectionalLight(0xfff4e4, 2.1);
+    sun.position.set(5, 8, 4);
+    scene.add(sun);
+
+    const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(20, 12),
+        new THREE.MeshStandardMaterial({ color: 0xc9cbb8, roughness: 1 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    scene.add(ground);
+
+    const sand = new THREE.MeshStandardMaterial({ color: 0xc4a36a, roughness: 0.78 });
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0x6d5b3e, roughness: 0.55 });
+    const shelter = new THREE.Group();
+    const shell = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.7, 0.92), sand);
+    shell.position.y = 0.52;
+    shelter.add(shell);
+    for (let i = 0; i < 5; i += 1) {
+        const rib = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.76, 0.98), frameMat);
+        rib.position.set(-0.84 + i * 0.42, 0.52, 0);
+        shelter.add(rib);
+    }
+    const endWall = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.76, 0.98), frameMat);
+    endWall.position.set(1.08, 0.52, 0);
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.46, 0.32), new THREE.MeshStandardMaterial({ color: 0x3c342b, roughness: 0.7 }));
+    door.position.set(1.12, 0.4, 0);
+    shelter.add(endWall, door);
+    [[-1.08, 0.88], [-1.08, 0.16], [1.08, 0.88], [1.08, 0.16]].forEach(([x, y]) => {
+        [-0.46, 0.46].forEach((z) => {
+            const casting = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), frameMat);
+            casting.position.set(x, y, z);
+            shelter.add(casting);
+        });
+    });
+    shelter.position.set(-1.05, 0, 0.05);
+    shelter.rotation.y = 0.2;
+    scene.add(shelter);
+
+    const olive = new THREE.MeshStandardMaterial({ color: 0x3e4634, metalness: 0.28, roughness: 0.52 });
+    const trackMat = new THREE.MeshStandardMaterial({ color: 0x23262b, metalness: 0.45, roughness: 0.46 });
+    const tank = new THREE.Group();
+    [-0.4, 0.4].forEach((z) => {
+        [0.08, 0.34].forEach((y) => {
+            const band = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.06, 0.12), trackMat);
+            band.position.set(0, y, z);
+            tank.add(band);
+        });
+        [-0.72, 0.72].forEach((x) => {
+            const end = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.32, 0.12), trackMat);
+            end.position.set(x, 0.21, z);
+            tank.add(end);
+        });
+        for (let i = 0; i < 5; i += 1) {
+            const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 14), trackMat);
+            wheel.rotation.x = Math.PI / 2;
+            wheel.position.set(-0.5 + i * 0.25, 0.2, z);
+            tank.add(wheel);
+        }
+    });
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.24, 0.62), olive);
+    hull.position.y = 0.48;
+    tank.add(hull);
+    const nose = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.16, 0.62), olive);
+    nose.position.set(0.7, 0.4, 0);
+    nose.rotation.z = -0.35;
+    tank.add(nose);
+    const skirt = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.16, 0.02), olive);
+    skirt.position.set(0, 0.32, 0.47);
+    tank.add(skirt);
+    const turret = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.18, 16), olive);
+    turret.position.set(-0.08, 0.68, 0);
+    tank.add(turret);
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.72, 10), olive);
+    barrel.rotation.z = Math.PI / 2;
+    barrel.position.set(0.48, 0.7, 0);
+    tank.add(barrel);
+    tank.position.set(1.25, 0, -0.05);
+    tank.rotation.y = -0.5;
+    scene.add(tank);
+
+    camera.position.set(0.2, 1.85, 7.4);
+    const controls = look(camera, canvas, new THREE.Vector3(0, 0.55, 0));
     play(canvas, () => {
         if (!fit(renderer, camera)) return;
         controls.update();
@@ -252,6 +395,8 @@ const distribution = document.getElementById('distribution-canvas');
 if (distribution) mountDistribution(distribution);
 const bridge = document.getElementById('bridge-canvas');
 if (bridge) mountBridge(bridge);
+const defence = document.getElementById('defence-canvas');
+if (defence) mountDefence(defence);
 
 const panels = [...document.querySelectorAll('.page-about main > section')];
 const dots = document.getElementById('reel-dots');
