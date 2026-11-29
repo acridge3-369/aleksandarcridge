@@ -1,25 +1,24 @@
 # Aleksandar Cridge - Portfolio
 
-Professional portfolio website for Aleksandar Cridge, 4th year Electrical Engineering student at UBC.
+Professional portfolio website for Aleksandar Cridge, Electrical Engineering student at UBC.
 
 ## Features
 
-- Interactive figures for each project: brushless motor, pulse scope, goggle HUD, lane-following car, TRECC shelter, and tank treads
-- Responsive layout
+- A 3D brushless-motor model in the introduction. Drag to turn it.
+- Projects sit below the resume and scroll sideways, one at a time. TRECC is first.
+- TRECC loads `trecc.glb` from the site folder when that file is present, and shows the configurator photo until then.
 - Resume and contact information
 
 ## Sections
 
-1. **Home** — Bio and an interactive brushless motor
-2. **Projects** — Six running models, with the hardware photos and writeups
-3. **Resume** — Education, experience, and skills
+1. **Home** — Bio and the brushless-motor model
+2. **Resume** — Education, experience, projects, and skills
+3. **Projects** — TRECC, then the motor, pulse circuit, goggles, car, and tank
 4. **Contact** — Email, phone, and LinkedIn in the header
 
-## Design
+Open `index.html` in a browser. No build step. The motor is drawn with Three.js from a CDN.
 
-A light page with dark instrument panels. The hero is a brushless motor you can spin; the project stage swaps in the other five models. Hardware photos sit beside the writeups.
-
-Open `index.html` in a browser. No build step.
+To show the TRECC model, add `trecc.glb` next to `index.html`.
 
 ## Contact Information
 
@@ -30,23 +29,12 @@ Open `index.html` in a browser. No build step.
 
 ## Customization
 
-To update your information:
-
 1. **Personal info:** Edit the hero copy in `index.html`
-2. **Projects:** Edit the project panels in `index.html`. The drawings live in `visuals.js`
-3. **Colors:** Adjust the CSS variables at the top of `styles.css`
-4. **Resume:** Edit the resume section in `index.html`
+2. **Projects:** Edit the slides in `index.html`
+3. **TRECC model:** Add `trecc.glb` beside `index.html`
+4. **Colors:** Adjust the CSS variables at the top of `styles.css`
+5. **Resume:** Edit the resume section in `index.html`
 
 ## Deployment
 
-This portfolio is ready to deploy on:
-- GitHub Pages
-- Netlify
-- Vercel
-- Any static hosting service
-
-Simply upload the files or connect your repository to the hosting platform.
-
-## License
-
-Free to use and modify for personal use.
+This portfolio is a static site. Connect the repository to Vercel, Netlify, or GitHub Pages and publish the files as they are.

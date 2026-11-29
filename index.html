@@ -6,6 +6,14 @@
     <title>Aleksandar Cridge | Electrical Engineering</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
 </head>
 <body>
     <!-- Navigation Header -->
@@ -64,240 +72,13 @@
                 </p>
                 <a href="#resume" class="resume-button">Resume</a>
             </div>
-            <div class="hero-stage instrument">
-                <div class="viewport hero-viewport">
-                    <canvas id="hero-canvas" role="application" aria-roledescription="interactive diagram" aria-label="Interactive brushless DC motor. Drag the rotor to spin it."></canvas>
-                    <div class="view-kicker">BLDC · 3-phase · 4-pole</div>
-                    <div class="live-pill"><i></i>Live</div>
-                </div>
-                <div class="toolbar" id="hero-toolbar">
-                    <label>RPM
-                        <input data-rpm type="range" min="-3600" max="3600" step="10" value="900" aria-label="Rotor speed in RPM">
-                    </label>
-                    <span class="readout" data-rpm-text>900 RPM</span>
-                    <span class="readout" data-hz-text>30.0 Hz</span>
-                    <span class="phases" aria-hidden="true">
-                        <span class="ph a" data-va>A 0.00</span>
-                        <span class="ph b" data-vb>B 0.00</span>
-                        <span class="ph c" data-vc>C 0.00</span>
-                    </span>
-                    <label class="check"><input data-field type="checkbox" checked> Field</label>
-                    <span class="hint">Grab the rotor and flick it</span>
+            <div class="hero-stage">
+                <div class="motor-frame">
+                    <canvas id="motor-canvas" aria-label="Three-dimensional model of a brushless DC motor. Drag to turn it."></canvas>
+                    <p class="motor-caption">Brushless motor · drag to turn</p>
                 </div>
             </div>
         </main>
-
-        <section id="projects" class="projects-section">
-            <h2 class="projects-title">Projects</h2>
-            <p class="lede">Six builds, running in the browser. Spin the motor, catch a heartbeat, push the car off its lane.</p>
-
-            <div class="instrument">
-                <div class="viewport stage-viewport">
-                    <canvas id="stage-canvas" role="application" aria-roledescription="interactive diagram" aria-label="Heartbeat scope"></canvas>
-                    <div class="view-kicker" id="stage-kicker">PPG scope · 5 V · 167 ms</div>
-                    <div class="live-pill"><i></i>Live</div>
-                </div>
-
-                <div class="toolbar" data-toolbar="bldc" hidden>
-                    <label>RPM
-                        <input data-rpm type="range" min="-3600" max="3600" step="10" value="900" aria-label="Rotor speed in RPM">
-                    </label>
-                    <span class="readout" data-rpm-text>900 RPM</span>
-                    <span class="readout" data-hz-text>30.0 Hz</span>
-                    <span class="phases" aria-hidden="true">
-                        <span class="ph a" data-va>A 0.00</span>
-                        <span class="ph b" data-vb>B 0.00</span>
-                        <span class="ph c" data-vc>C 0.00</span>
-                    </span>
-                    <label class="check"><input data-field type="checkbox" checked> Field</label>
-                    <span class="hint">Grab the rotor and flick it</span>
-                </div>
-
-                <div class="toolbar" data-toolbar="pulse">
-                    <label>BPM
-                        <input data-bpm type="range" min="40" max="180" step="1" value="72" aria-label="Heart rate in beats per minute">
-                    </label>
-                    <label>Trigger
-                        <input data-threshold type="range" min="15" max="110" step="1" value="55" aria-label="Comparator trigger level">
-                    </label>
-                    <span class="readout" data-pulse-text>72 BPM · 5 V</span>
-                    <span class="hint">Drag the trace to scrub it. The LED holds for 167 ms.</span>
-                </div>
-
-                <div class="toolbar" data-toolbar="goggles" hidden>
-                    <div class="seg" role="group" aria-label="Field conditions">
-                        <button type="button" data-scene="patrol" aria-pressed="true">Patrol</button>
-                        <button type="button" data-scene="shift" aria-pressed="false">Wind shift</button>
-                        <button type="button" data-scene="heat" aria-pressed="false">Heat</button>
-                    </div>
-                    <span class="readout" data-goggle-text></span>
-                    <span class="hint">Drag the lens to look around</span>
-                </div>
-
-                <div class="toolbar" data-toolbar="car" hidden>
-                    <button type="button" class="ghost" data-reset>Reset car</button>
-                    <span class="readout">Validation MSE 69.9757</span>
-                    <span class="hint">Drag the car off the lane and let it steer back</span>
-                </div>
-
-                <div class="toolbar" data-toolbar="shelter" hidden>
-                    <div class="seg" role="group" aria-label="Fabric colour">
-                        <button type="button" data-color="desert" aria-pressed="true"><i class="dot" style="background:#c4a36a"></i>CARC tan</button>
-                        <button type="button" data-color="green" aria-pressed="false"><i class="dot" style="background:#5d6a46"></i>Green</button>
-                        <button type="button" data-color="arctic" aria-pressed="false"><i class="dot" style="background:#e4e0d8"></i>Arctic</button>
-                    </div>
-                    <button type="button" class="ghost" data-deploy aria-pressed="true">Deployed</button>
-                    <span class="hint">Drag to orbit</span>
-                </div>
-
-                <div class="toolbar" data-toolbar="tread" hidden>
-                    <label>Speed
-                        <input data-speed type="range" min="0" max="100" step="1" value="42" aria-label="Track speed">
-                    </label>
-                    <label class="check"><input data-skirt type="checkbox" checked> Skirt</label>
-                    <span class="readout" data-speed-text></span>
-                    <span class="hint">Drag the track to turn it</span>
-                </div>
-            </div>
-
-            <div class="picker" role="tablist" aria-label="Projects">
-                <button class="pick" type="button" role="tab" data-pick="bldc" aria-selected="false" tabindex="-1" aria-controls="panel-bldc">
-                    <canvas data-mini="bldc" aria-hidden="true"></canvas>
-                    <span>Brushless motor</span>
-                </button>
-                <button class="pick" type="button" role="tab" data-pick="pulse" aria-selected="true" aria-controls="panel-pulse">
-                    <canvas data-mini="pulse" aria-hidden="true"></canvas>
-                    <span>Pulse circuit</span>
-                </button>
-                <button class="pick" type="button" role="tab" data-pick="goggles" aria-selected="false" tabindex="-1" aria-controls="panel-goggles">
-                    <canvas data-mini="goggles" aria-hidden="true"></canvas>
-                    <span>Firefighting goggles</span>
-                </button>
-                <button class="pick" type="button" role="tab" data-pick="car" aria-selected="false" tabindex="-1" aria-controls="panel-car">
-                    <canvas data-mini="car" aria-hidden="true"></canvas>
-                    <span>Neural-network car</span>
-                </button>
-                <button class="pick" type="button" role="tab" data-pick="shelter" aria-selected="false" tabindex="-1" aria-controls="panel-shelter">
-                    <canvas data-mini="shelter" aria-hidden="true"></canvas>
-                    <span>TRECC shelter</span>
-                </button>
-                <button class="pick" type="button" role="tab" data-pick="tread" aria-selected="false" tabindex="-1" aria-controls="panel-tread">
-                    <canvas data-mini="tread" aria-hidden="true"></canvas>
-                    <span>Tank treads</span>
-                </button>
-            </div>
-
-            <article class="stage-copy" id="panel-bldc" role="tabpanel" data-panel="bldc" hidden>
-                <figure>
-                    <img src="screenshotofbldcmotor.png" alt="Bench prototype of the brushless motor, with copper windings on a wooden mount">
-                    <figcaption>Bench prototype</figcaption>
-                </figure>
-                <div>
-                    <h3>Brushless DC Motor</h3>
-                    <p class="meta">March 2025</p>
-                    <p>Designed and prototyped a BLDC motor with a 3-phase wye-configured stator and a 4-pole neodymium rotor, optimized for magnetic flux linkage.</p>
-                    <ul>
-                        <li>Optimized rotor geometry and magnet placement to ensure balance and minimize vibration at high speeds</li>
-                        <li>Integrated a 40A ESC and Fly Sky FS-T6 transmitter for wireless speed control</li>
-                        <li>Conducted dynamic system testing and performance analysis</li>
-                    </ul>
-                    <div class="tags"><span>LTSpice</span><span>Fusion 360</span><span>Motor design</span><span>Magnetic analysis</span></div>
-                </div>
-            </article>
-
-            <article class="stage-copy" id="panel-pulse" role="tabpanel" data-panel="pulse">
-                <figure>
-                    <img src="car.png" alt="Breadboard pulse-detection circuit with oscilloscope probes attached">
-                    <figcaption>ENGR 305 breadboard</figcaption>
-                </figure>
-                <div>
-                    <h3>Pulse Detection Circuit for PPG Sensor</h3>
-                    <p class="meta">April 2025 · ENGR 305</p>
-                    <p>Designed and implemented a discrete-component circuit to detect heartbeats from a PPG sensor signal. The circuit generates a fixed-width output pulse for each heartbeat and drives an LED indicator.</p>
-                    <ul>
-                        <li>Built and tested the monostable multivibrator using BJTs (Q1, Q2, Q3)</li>
-                        <li>Designed the edge detection circuit using a differentiator and diode isolation</li>
-                        <li>Validated timing in LTspice at about 167 ms on-time, then on the oscilloscope</li>
-                        <li>Responds reliably up to 180 BPM from a 5 V supply</li>
-                    </ul>
-                    <div class="tags"><span>LTspice</span><span>BJT transistors</span><span>PPG sensor</span><span>Oscilloscope</span></div>
-                </div>
-            </article>
-
-            <article class="stage-copy" id="panel-goggles" role="tabpanel" data-panel="goggles" hidden>
-                <figure>
-                    <img src="goggles.png" alt="SOLIDWORKS render of wildfire-fighting goggles with an amber lens">
-                    <figcaption>SOLIDWORKS model</figcaption>
-                </figure>
-                <div>
-                    <h3>Firefighting Goggles with OLED Display and RFID Tags</h3>
-                    <p class="meta">Team of 6</p>
-                    <p>Goggles for Kelowna firefighters, with an OLED readout of wind, temperature, and compass direction, plus an RFID tag that logs conditions around the wearer.</p>
-                    <ul>
-                        <li>Contacted the Kelowna Fire Department about the hardest parts of wildfire fighting</li>
-                        <li>Designed the OLED display for wind speed, temperature, and compass direction</li>
-                        <li>3D printed a model with a working flashlight and a compartment for the RFID chip</li>
-                        <li>Programmed the tag to record and send time and temperature</li>
-                    </ul>
-                    <div class="tags"><span>SOLIDWORKS</span><span>3D printing</span><span>OLED</span><span>RFID</span></div>
-                </div>
-            </article>
-
-            <article class="stage-copy" id="panel-car" role="tabpanel" data-panel="car" hidden>
-                <figure>
-                    <img src="picat.png" alt="Green Raspberry Pi car on a wood floor, with a camera mounted over the chassis">
-                    <figcaption>Raspberry Pi car</figcaption>
-                </figure>
-                <div>
-                    <h3>Machine Learning Neural Network Car</h3>
-                    <p class="meta">January 2023 – April 2023</p>
-                    <p>Trained a convolutional network in Keras so a Pi camera could steer the car along a lane. Lowest validation loss in the class.</p>
-                    <ul>
-                        <li>Trained a CNN on a steering-angle dataset for autonomous lane-following</li>
-                        <li>Tuned convolutional and dense layers to cut parameters and validation loss</li>
-                        <li>Mean squared error on the validation set: 69.9757</li>
-                    </ul>
-                    <div class="tags"><span>Python</span><span>Keras</span><span>Raspberry Pi</span><span>Computer vision</span></div>
-                </div>
-            </article>
-
-            <article class="stage-copy" id="panel-shelter" role="tabpanel" data-panel="shelter" hidden>
-                <figure>
-                    <img src="picture%20of%20config.png" alt="TRECC shelter configurator showing a tan shelter, colour options, and a scale figure">
-                    <figcaption>Live configurator</figcaption>
-                </figure>
-                <div>
-                    <h3>Weatherhaven 3D Web Configurator</h3>
-                    <p class="meta">July 2025 – October 2025</p>
-                    <p>Built a 3D web configurator for TRECC military shelters and deployed it on Vercel with GitHub CI.</p>
-                    <ul>
-                        <li>Modelled the shelter in Autodesk Inventor and 3ds Max, from an onsite dimensional survey</li>
-                        <li>Interactive viewer with colourways, stowed and deployed states, and multilingual copy</li>
-                        <li>Request-quote form that routes submissions to the sales team</li>
-                    </ul>
-                    <div class="tags"><span>Next.js</span><span>TypeScript</span><span>3ds Max</span><span>Vercel</span></div>
-                    <a class="text-btn" href="https://configurator-ecru.vercel.app/" target="_blank" rel="noopener noreferrer">Open the live configurator</a>
-                </div>
-            </article>
-
-            <article class="stage-copy" id="panel-tread" role="tabpanel" data-panel="tread" hidden>
-                <figure>
-                    <img src="solidworks.png" alt="SOLIDWORKS render of a modern military tank">
-                    <figcaption>SOLIDWORKS render</figcaption>
-                </figure>
-                <div>
-                    <h3>SOLIDWORKS Modern Tank</h3>
-                    <p class="meta">June 2024 – August 2024 · Team of 6</p>
-                    <p>Tank treads and the engine-to-tread connection: sprocket geometry, chain path, and a sheet-metal skirt that keeps debris out of the linkage.</p>
-                    <ul>
-                        <li>Path mates, gear mates, and a chain pattern to build the tread and sprocket</li>
-                        <li>Sprocket tooth profile shaped so the chain turns quickly for each revolution</li>
-                        <li>Sheet-metal skirt over the run, and a double sprocket tying the engine chain to the treads</li>
-                    </ul>
-                    <div class="tags"><span>SOLIDWORKS</span><span>Sheet metal</span><span>Gear mates</span><span>Chain path</span></div>
-                </div>
-            </article>
-        </section>
 
         <!-- Resume Section -->
         <section id="resume" class="resume-section">
@@ -464,9 +245,140 @@
                 </div>
             </div>
         </section>
+
+        <section id="projects" class="projects-section">
+            <div class="projects-bar">
+                <div>
+                    <h2 class="projects-title">Projects</h2>
+                    <p class="lede">Scroll right for the next project.</p>
+                </div>
+                <div class="project-nav">
+                    <span id="project-count">1 / 6</span>
+                    <button type="button" id="project-prev" aria-label="Previous project">←</button>
+                    <button type="button" id="project-next" aria-label="Next project">→</button>
+                </div>
+            </div>
+            <div class="project-jumps" role="tablist" aria-label="Projects">
+                <button class="project-jump" type="button" data-index="0">TRECC</button>
+                <button class="project-jump" type="button" data-index="1">Brushless motor</button>
+                <button class="project-jump" type="button" data-index="2">Pulse circuit</button>
+                <button class="project-jump" type="button" data-index="3">Firefighting goggles</button>
+                <button class="project-jump" type="button" data-index="4">Neural-network car</button>
+                <button class="project-jump" type="button" data-index="5">Tank treads</button>
+            </div>
+            <div class="project-scroller" id="project-scroller" tabindex="0" aria-label="Project slides. Use the arrow keys or scroll sideways.">
+                <article class="project-slide">
+                    <div class="slide-visual" id="trecc-frame">
+                        <canvas id="trecc-canvas" hidden aria-label="TRECC shelter, three-dimensional model"></canvas>
+                        <img id="trecc-fallback" src="picture%20of%20config.png" alt="TRECC shelter configurator showing a tan shelter, colour options, and a scale figure">
+                        <p id="trecc-note" class="model-note">Add <code>trecc.glb</code> next to <code>index.html</code>. You can also drop the file onto this frame.</p>
+                    </div>
+                    <div class="slide-copy">
+                        <h3>Weatherhaven 3D Web Configurator</h3>
+                        <p class="meta">July 2025 – October 2025</p>
+                        <p>Built a 3D web configurator for TRECC military shelters and deployed it on Vercel with GitHub CI.</p>
+                        <ul>
+                            <li>Modelled the shelter in Autodesk Inventor and 3ds Max, from an onsite dimensional survey</li>
+                            <li>Interactive viewer with colourways, stowed and deployed states, and multilingual copy</li>
+                            <li>Request-quote form that routes submissions to the sales team</li>
+                        </ul>
+                        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>3ds Max</span><span>Vercel</span></div>
+                        <a class="text-btn" href="https://configurator-ecru.vercel.app/" target="_blank" rel="noopener noreferrer">Open the live configurator</a>
+                    </div>
+                </article>
+
+                <article class="project-slide">
+                    <div class="slide-visual">
+                        <img src="screenshotofbldcmotor.png" alt="Bench prototype of the brushless motor, with copper windings on a wooden mount">
+                    </div>
+                    <div class="slide-copy">
+                        <h3>Brushless DC Motor</h3>
+                        <p class="meta">March 2025</p>
+                        <p>Designed and prototyped a BLDC motor with a 3-phase wye-configured stator and a 4-pole neodymium rotor, optimized for magnetic flux linkage.</p>
+                        <ul>
+                            <li>Optimized rotor geometry and magnet placement to ensure balance and minimize vibration at high speeds</li>
+                            <li>Integrated a 40A ESC and Fly Sky FS-T6 transmitter for wireless speed control</li>
+                            <li>Conducted dynamic system testing and performance analysis</li>
+                        </ul>
+                        <div class="tags"><span>LTSpice</span><span>Fusion 360</span><span>Motor design</span><span>Magnetic analysis</span></div>
+                    </div>
+                </article>
+
+                <article class="project-slide">
+                    <div class="slide-visual">
+                        <img src="car.png" alt="Breadboard pulse-detection circuit with oscilloscope probes attached">
+                    </div>
+                    <div class="slide-copy">
+                        <h3>Pulse Detection Circuit for PPG Sensor</h3>
+                        <p class="meta">April 2025 · ENGR 305</p>
+                        <p>Designed and implemented a discrete-component circuit to detect heartbeats from a PPG sensor signal. The circuit generates a fixed-width output pulse for each heartbeat and drives an LED indicator.</p>
+                        <ul>
+                            <li>Built and tested the monostable multivibrator using BJTs (Q1, Q2, Q3)</li>
+                            <li>Designed the edge detection circuit using a differentiator and diode isolation</li>
+                            <li>Validated timing in LTspice at about 167 ms on-time, then on the oscilloscope</li>
+                            <li>Responds reliably up to 180 BPM from a 5 V supply</li>
+                        </ul>
+                        <div class="tags"><span>LTspice</span><span>BJT transistors</span><span>PPG sensor</span><span>Oscilloscope</span></div>
+                    </div>
+                </article>
+
+                <article class="project-slide">
+                    <div class="slide-visual">
+                        <img src="goggles.png" alt="SOLIDWORKS render of wildfire-fighting goggles with an amber lens">
+                    </div>
+                    <div class="slide-copy">
+                        <h3>Firefighting Goggles with OLED Display and RFID Tags</h3>
+                        <p class="meta">Team of 6</p>
+                        <p>Goggles for Kelowna firefighters, with an OLED readout of wind, temperature, and compass direction, plus an RFID tag that logs conditions around the wearer.</p>
+                        <ul>
+                            <li>Contacted the Kelowna Fire Department about the hardest parts of wildfire fighting</li>
+                            <li>Designed the OLED display for wind speed, temperature, and compass direction</li>
+                            <li>3D printed a model with a working flashlight and a compartment for the RFID chip</li>
+                            <li>Programmed the tag to record and send time and temperature</li>
+                        </ul>
+                        <div class="tags"><span>SOLIDWORKS</span><span>3D printing</span><span>OLED</span><span>RFID</span></div>
+                    </div>
+                </article>
+
+                <article class="project-slide">
+                    <div class="slide-visual">
+                        <img src="picat.png" alt="Green Raspberry Pi car on a wood floor, with a camera mounted over the chassis">
+                    </div>
+                    <div class="slide-copy">
+                        <h3>Machine Learning Neural Network Car</h3>
+                        <p class="meta">January 2023 – April 2023</p>
+                        <p>Trained a convolutional network in Keras so a Pi camera could steer the car along a lane. Lowest validation loss in the class.</p>
+                        <ul>
+                            <li>Trained a CNN on a steering-angle dataset for autonomous lane-following</li>
+                            <li>Tuned convolutional and dense layers to cut parameters and validation loss</li>
+                            <li>Mean squared error on the validation set: 69.9757</li>
+                        </ul>
+                        <div class="tags"><span>Python</span><span>Keras</span><span>Raspberry Pi</span><span>Computer vision</span></div>
+                    </div>
+                </article>
+
+                <article class="project-slide">
+                    <div class="slide-visual">
+                        <img src="solidworks.png" alt="SOLIDWORKS render of a modern military tank">
+                    </div>
+                    <div class="slide-copy">
+                        <h3>SOLIDWORKS Modern Tank</h3>
+                        <p class="meta">June 2024 – August 2024 · Team of 6</p>
+                        <p>Tank treads and the engine-to-tread connection: sprocket geometry, chain path, and a sheet-metal skirt that keeps debris out of the linkage.</p>
+                        <ul>
+                            <li>Path mates, gear mates, and a chain pattern to build the tread and sprocket</li>
+                            <li>Sprocket tooth profile shaped so the chain turns quickly for each revolution</li>
+                            <li>Sheet-metal skirt over the run, and a double sprocket tying the engine chain to the treads</li>
+                        </ul>
+                        <div class="tags"><span>SOLIDWORKS</span><span>Sheet metal</span><span>Gear mates</span><span>Chain path</span></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
     </div>
 
-    <script src="visuals.js"></script>
+    <script type="module" src="motor.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

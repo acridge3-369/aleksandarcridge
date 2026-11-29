@@ -742,11 +742,12 @@ input[type="checkbox"] {
         gap: 1.4rem;
     }
 
-    .hero-stage { order: -1; }
-    .hero-viewport { height: 400px; }
+    .motor-frame,
+    #motor-canvas { height: 400px; }
 }
 
 @media (max-width: 760px) {
+    .project-slide { grid-template-columns: 1fr; }
     .stage-copy { grid-template-columns: 1fr; }
     .stage-viewport { height: 420px; }
     .hint { margin-left: 0; flex-basis: 100%; }
@@ -765,7 +766,8 @@ input[type="checkbox"] {
 
 @media (max-width: 560px) {
     .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hero-viewport { height: 340px; }
+    .motor-frame,
+    #motor-canvas { height: 320px; }
     .contact-header {
         flex-direction: column;
         align-items: flex-start;
@@ -780,5 +782,229 @@ input[type="checkbox"] {
     .hero-stage,
     .live-pill i {
         animation: none;
+    }
+
+    .project-scroller { scroll-behavior: auto; }
+}
+
+.motor-frame {
+    background: linear-gradient(180deg, #f8fafb 0%, #e6ebf0 100%);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+#motor-canvas {
+    display: block;
+    width: 100%;
+    height: 460px;
+    cursor: grab;
+    touch-action: none;
+}
+
+#motor-canvas:active { cursor: grabbing; }
+
+.motor-caption {
+    padding: 0.15rem 1rem 0.85rem;
+    color: var(--text-muted);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.projects-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.projects-bar .projects-title,
+.projects-bar .lede {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.projects-bar .lede {
+    margin-top: 0.3rem;
+    margin-bottom: 0;
+}
+
+.project-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+#project-count {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    min-width: 3.2rem;
+    text-align: right;
+    margin-right: 0.25rem;
+}
+
+.project-nav button {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.project-nav button:hover,
+.project-nav button:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.project-nav button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.project-jumps {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    margin-bottom: 0.85rem;
+}
+
+.project-jump {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-secondary);
+    border-radius: 999px;
+    padding: 0.32rem 0.75rem;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.project-jump[aria-current="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.project-scroller {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    border-radius: 18px;
+    outline: none;
+}
+
+.project-scroller:focus-visible {
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.project-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.25rem;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1rem;
+    min-height: 420px;
+}
+
+.slide-visual {
+    position: relative;
+    background: #eef2f5;
+    border-radius: 12px;
+    min-height: 340px;
+    height: 100%;
+    overflow: hidden;
+}
+
+.slide-visual img,
+.slide-visual canvas {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: contain;
+    display: block;
+}
+
+.slide-visual [hidden] { display: none !important; }
+
+.model-note {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 10px;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.model-note code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.78rem;
+    color: var(--text-primary);
+}
+
+.slide-copy h3 {
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.2rem;
+}
+
+.slide-copy p {
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+}
+
+.slide-copy ul { list-style: none; }
+
+.slide-copy li {
+    position: relative;
+    padding-left: 1rem;
+    margin-bottom: 0.45rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
+
+.slide-copy li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+@media (max-width: 760px) {
+    .projects-bar {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
