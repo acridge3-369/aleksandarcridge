@@ -176,5 +176,77 @@ function mountDistribution(canvas) {
     });
 }
 
+function mountBridge(canvas) {
+    const renderer = rendererFor(canvas);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf4f6f8);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+    const key = new THREE.DirectionalLight(0xfff6ea, 2);
+    key.position.set(4, 6, 5);
+    scene.add(key);
+
+    const stone = new THREE.MeshStandardMaterial({ color: 0xd5dbe2, metalness: 0.15, roughness: 0.55 });
+    const iron = new THREE.MeshStandardMaterial({ color: 0x2a3038, metalness: 0.7, roughness: 0.34 });
+    const copper = new THREE.MeshStandardMaterial({ color: 0xb87333, metalness: 0.55, roughness: 0.32 });
+    const deckMat = new THREE.MeshStandardMaterial({ color: 0x243038, metalness: 0.4, roughness: 0.45 });
+
+    const block = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.45, 0.7), stone);
+    block.position.set(-1.85, 0.78, 0);
+    scene.add(block);
+    for (let index = 0; index < 5; index += 1) {
+        const floor = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.045, 0.78), stone);
+        floor.position.set(-1.85, 0.16 + index * 0.3, 0);
+        scene.add(floor);
+    }
+
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.065, 12, 32), iron);
+    ring.rotation.y = Math.PI / 2;
+    ring.position.set(1.85, 0.85, 0);
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.15, 16), copper);
+    shaft.rotation.z = Math.PI / 2;
+    shaft.position.copy(ring.position);
+    scene.add(ring, shaft);
+
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.08, 0.5), deckMat);
+    deck.position.y = 0.62;
+    scene.add(deck);
+
+    const count = 18;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i += 1) {
+        const t = i / (count - 1);
+        positions[i * 3] = -1.35 + 3.1 * t;
+        positions[i * 3 + 1] = 1.5 - Math.sin(Math.PI * t) * 0.12;
+        positions[i * 3 + 2] = 0.2;
+    }
+    const cableGeo = new THREE.BufferGeometry();
+    cableGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    scene.add(new THREE.Line(cableGeo, new THREE.LineBasicMaterial({ color: 0x5c6b7a })));
+
+    camera.position.set(0.1, 1.7, 7.4);
+    const controls = new OrbitControls(camera, canvas);
+    controls.target.set(0, 0.8, 0);
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.65;
+    controls.autoRotate = !reduced;
+    controls.autoRotateSpeed = 0.45;
+    controls.minDistance = 4.5;
+    controls.maxDistance = 14;
+    controls.minPolarAngle = 0.5;
+    controls.maxPolarAngle = Math.PI * 0.5;
+    controls.update();
+
+    play(canvas, () => {
+        if (!fit(renderer, camera)) return;
+        controls.update();
+        renderer.render(scene, camera);
+    });
+}
+
 const distribution = document.getElementById('distribution-canvas');
 if (distribution) mountDistribution(distribution);
+const bridge = document.getElementById('bridge-canvas');
+if (bridge) mountBridge(bridge);

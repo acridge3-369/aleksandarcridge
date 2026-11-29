@@ -1165,8 +1165,17 @@ input[type="checkbox"] {
 }
 
 .dist-stage { background: #e7eef3; }
-.dist-stage canvas { cursor: grab; touch-action: none; }
-.dist-stage canvas:active { cursor: grabbing; }
+.power-stage { background: #e9e1d4; }
+.bridge-stage { background: #f4f6f8; }
+.dist-stage canvas,
+.bridge-stage canvas { cursor: grab; touch-action: none; }
+.dist-stage canvas:active,
+.bridge-stage canvas:active { cursor: grabbing; }
+
+.power-stage #motor-canvas {
+    width: 100%;
+    height: 100%;
+}
 
 .drag-note {
     margin-top: 1rem;
