@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -20,14 +21,6 @@ function fit(renderer, camera) {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     return true;
-}
-
-function sectionProgress(section) {
-    if (reduced) return 1;
-    const rect = section.getBoundingClientRect();
-    const span = rect.height - window.innerHeight;
-    if (span <= 0) return 1;
-    return Math.min(1, Math.max(0, -rect.top / span));
 }
 
 function play(canvas, draw) {
@@ -161,96 +154,27 @@ function mountDistribution(canvas) {
     scene.add(transformer);
     scene.add(wire(new THREE.Vector3(spots[2], hang, 0), new THREE.Vector3(5.5, 1.22, 0), 0.55));
 
-    const section = canvas.closest('.story');
-    play(canvas, (time) => {
+    camera.position.set(1.1, 2.8, 11.5);
+    const controls = new OrbitControls(camera, canvas);
+    controls.target.set(1.1, 1.2, 0);
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.65;
+    controls.autoRotate = !reduced;
+    controls.autoRotateSpeed = 0.55;
+    controls.minDistance = 6.5;
+    controls.maxDistance = 18;
+    controls.minPolarAngle = 0.35;
+    controls.maxPolarAngle = Math.PI * 0.48;
+    controls.update();
+
+    play(canvas, () => {
         if (!fit(renderer, camera)) return;
-        const progress = sectionProgress(section);
-        const sway = reduced ? 0 : Math.sin(time * 0.25) * 0.2;
-        const along = -1 + progress * 3.4;
-        camera.position.set(along + sway, 3.1, 12.5 - progress * 1.4);
-        camera.lookAt(0.6 + progress * 2.2, 1.25, 0);
-        renderer.render(scene, camera);
-    });
-}
-
-function mountBridge(canvas) {
-    const renderer = rendererFor(canvas);
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf4f6f8);
-    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-    camera.position.set(0, 2.1, 8.4);
-    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
-    const key = new THREE.DirectionalLight(0xfff6ea, 2);
-    key.position.set(4, 6, 5);
-    scene.add(key);
-
-    const stone = new THREE.MeshStandardMaterial({ color: 0xd5dbe2, metalness: 0.15, roughness: 0.55 });
-    const iron = new THREE.MeshStandardMaterial({ color: 0x2a3038, metalness: 0.7, roughness: 0.34 });
-    const copper = new THREE.MeshStandardMaterial({ color: 0xb87333, metalness: 0.55, roughness: 0.32 });
-    const deckMat = new THREE.MeshStandardMaterial({ color: 0x243038, metalness: 0.4, roughness: 0.45 });
-    const glow = new THREE.MeshStandardMaterial({ color: 0x0f766e, emissive: 0x0f766e, emissiveIntensity: 0.8, roughness: 0.4 });
-
-    const block = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.45, 0.7), stone);
-    block.position.set(-1.85, 0.78, 0);
-    scene.add(block);
-    const floors = [];
-    for (let index = 0; index < 5; index += 1) {
-        const floor = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.045, 0.78), stone);
-        floor.position.set(-1.85, 0.16 + index * 0.3, 0);
-        floor.userData.rest = floor.position.y;
-        floors.push(floor);
-        scene.add(floor);
-    }
-
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.065, 12, 32), iron);
-    ring.rotation.y = Math.PI / 2;
-    ring.position.set(1.85, 0.85, 0);
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.15, 16), copper);
-    shaft.rotation.z = Math.PI / 2;
-    shaft.position.copy(ring.position);
-    scene.add(ring, shaft);
-
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.08, 0.5), deckMat);
-    deck.position.y = 0.62;
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.025, 0.08), glow);
-    beam.position.y = 0.68;
-    scene.add(deck, beam);
-
-    const count = 18;
-    const positions = new Float32Array(count * 3);
-    const cableGeo = new THREE.BufferGeometry();
-    cableGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const cable = new THREE.Line(cableGeo, new THREE.LineBasicMaterial({ color: 0x5c6b7a }));
-    scene.add(cable);
-
-    const section = canvas.closest('.story');
-    play(canvas, (time) => {
-        if (!fit(renderer, camera)) return;
-        const progress = sectionProgress(section);
-        const rise = Math.min(1, progress / 0.45);
-        block.position.y = 0.78 - (1 - rise) * 0.9;
-        floors.forEach((floor) => {
-            floor.position.y = floor.userData.rest - (1 - rise) * 0.9;
-        });
-        const span = 0.12 + progress * 0.88;
-        deck.scale.x = span;
-        beam.scale.x = Math.max(0.001, (progress - 0.62) / 0.38);
-        if (!reduced) ring.rotation.z = time * 0.6;
-        const sag = 0.9 * (1 - progress) + 0.05;
-        for (let i = 0; i < count; i += 1) {
-            const t = i / (count - 1);
-            positions[i * 3] = -1.35 + 3.1 * t;
-            positions[i * 3 + 1] = 1.55 - Math.sin(Math.PI * t) * sag;
-            positions[i * 3 + 2] = 0.2;
-        }
-        cableGeo.attributes.position.needsUpdate = true;
-        camera.position.set(0, 1.9 + progress * 0.25, 8.2);
-        camera.lookAt(0, 0.75, 0);
+        controls.update();
         renderer.render(scene, camera);
     });
 }
 
 const distribution = document.getElementById('distribution-canvas');
 if (distribution) mountDistribution(distribution);
-const bridge = document.getElementById('bridge-canvas');
-if (bridge) mountBridge(bridge);

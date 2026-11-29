@@ -4,7 +4,7 @@ Portfolio for Aleksandar Cridge, Electrical Engineering at UBC.
 
 ## Pages
 
-- **About** (`index.html`) — bio, then three scroll sections: Distribution (transmission lines and a transformer), Power systems (the brushless motor), and Enterprise (a bridge between business and engineering)
+- **About** (`index.html`) — bio, then Distribution: a 3D model of transmission lines and a transformer. Drag to look around.
 - **Projects** (`projects.html`) — full-screen cards. Swipe sideways, one project at a time. TRECC is first and shows the closed shelter; click it for the photograph. The other cards show their photographs.
 - **Capstone** (`capstone.html`) — the brushless motor
 

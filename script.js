@@ -14,39 +14,72 @@ function paint() {
     if (next) next.disabled = index === cards.length - 1;
 }
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let glideFrame = 0;
+
 function go(nextIndex) {
     if (!cards.length) return;
     cards[index]?.classList.remove('is-current');
     index = Math.max(0, Math.min(cards.length - 1, nextIndex));
     scrollingTo = index;
     cards[index]?.classList.add('is-current');
-    deck.scrollTo({ left: cards[index].offsetLeft, behavior: 'smooth' });
+    const left = cards[index].offsetLeft;
     paint();
+    if (reducedMotion) {
+        deck.scrollLeft = left;
+        scrollingTo = null;
+        return;
+    }
+    const start = deck.scrollLeft;
+    const change = left - start;
+    const duration = 980;
+    const began = performance.now();
+    cancelAnimationFrame(glideFrame);
+    deck.classList.add('is-gliding');
+    function step(now) {
+        const t = Math.min(1, (now - began) / duration);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        deck.scrollLeft = start + change * eased;
+        if (t < 1) glideFrame = requestAnimationFrame(step);
+        else {
+            deck.classList.remove('is-gliding');
+            scrollingTo = null;
+        }
+    }
+    glideFrame = requestAnimationFrame(step);
 }
 
 if (deck && cards.length) {
     prev?.addEventListener('click', () => go(index - 1));
     next?.addEventListener('click', () => go(index + 1));
 
-    function depth() {
+    const followed = cards.map(() => ({ shift: 0, ax: 0, ay: 0 }));
+    function follow() {
         const width = deck.clientWidth || 1;
-        cards.forEach((card) => {
+        const mix = reducedMotion ? 1 : 0.14;
+        cards.forEach((card, i) => {
             const shift = (card.offsetLeft - deck.scrollLeft) / width;
-            const amount = Math.min(Math.abs(shift), 1);
+            const aim = pointer.get(card) || { x: 0, y: 0 };
+            const state = followed[i];
+            state.shift += (shift - state.shift) * mix;
+            state.ax += (aim.x - state.ax) * mix;
+            state.ay += (aim.y - state.ay) * mix;
+            const amount = Math.min(Math.abs(state.shift), 1);
             const visual = card.querySelector('.deck-visual');
             const copy = card.querySelector('.deck-copy');
-            const aim = pointer.get(card) || { x: 0, y: 0 };
             if (visual) {
-                visual.style.setProperty('--mx', `${(50 + aim.x * 46).toFixed(1)}%`);
-                visual.style.setProperty('--my', `${(42 + aim.y * 40).toFixed(1)}%`);
-                visual.style.transform = `translate3d(${(shift * -96).toFixed(1)}px, ${(amount * 22).toFixed(1)}px, 0) rotateY(${(shift * -16 + aim.x * 7).toFixed(2)}deg) rotateX(${(aim.y * -6).toFixed(2)}deg) scale(${(1 - amount * 0.12).toFixed(3)})`;
+                visual.style.setProperty('--mx', `${(50 + state.ax * 46).toFixed(1)}%`);
+                visual.style.setProperty('--my', `${(42 + state.ay * 40).toFixed(1)}%`);
+                visual.style.transform = `translate3d(${(state.shift * -42).toFixed(1)}px, 0, 0) rotateY(${(state.shift * -7 + state.ax * 4.5).toFixed(2)}deg) rotateX(${(state.ay * -3.5).toFixed(2)}deg) scale(${(1 - amount * 0.045).toFixed(3)})`;
             }
             if (copy) {
-                copy.style.opacity = (1 - amount * 0.45).toFixed(3);
-                copy.style.transform = `translate3d(${(shift * 64 + aim.x * -12).toFixed(1)}px, ${(aim.y * 8).toFixed(1)}px, 0)`;
+                copy.style.opacity = (1 - amount * 0.28).toFixed(3);
+                copy.style.transform = `translate3d(${(state.shift * 28 + state.ax * -8).toFixed(1)}px, 0, 0)`;
             }
         });
+        requestAnimationFrame(follow);
     }
+    follow();
 
     deck.addEventListener('scroll', () => {
         const width = cards[0].getBoundingClientRect().width || 1;
@@ -59,7 +92,6 @@ if (deck && cards.length) {
             cards[index]?.classList.add('is-current');
             paint();
         }
-        depth();
     }, { passive: true });
 
     cards[0]?.classList.add('is-current');
@@ -70,14 +102,11 @@ if (deck && cards.length) {
                 x: (event.clientX - rect.left) / rect.width * 2 - 1,
                 y: (event.clientY - rect.top) / rect.height * 2 - 1
             });
-            depth();
         });
         card.addEventListener('pointerleave', () => {
             pointer.set(card, { x: 0, y: 0 });
-            depth();
         });
     });
-    depth();
 
     window.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowRight') {
@@ -101,11 +130,11 @@ if (deck && cards.length) {
         }
         if (event.deltaY > 12 && index < cards.length - 1) {
             event.preventDefault();
-            wheelLock = now + 680;
+            wheelLock = now + 1040;
             go(index + 1);
         } else if (event.deltaY < -12 && index > 0) {
             event.preventDefault();
-            wheelLock = now + 680;
+            wheelLock = now + 1040;
             go(index - 1);
         }
     }, { passive: false });

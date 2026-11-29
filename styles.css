@@ -1114,29 +1114,30 @@ input[type="checkbox"] {
     letter-spacing: -0.05em;
 }
 
-.story { height: 180vh; }
+.story { min-height: 100vh; }
 
 .story-pin {
-    position: sticky;
-    top: 0;
-    height: 100vh;
+    min-height: 100vh;
     display: grid;
     grid-template-columns: minmax(240px, 0.72fr) minmax(320px, 1.28fr);
     align-items: center;
     gap: 2.2rem;
     padding: 6.2rem 4.5vw 2.4rem;
-    background: #f3f5f7;
+    background: #e7edf2;
 }
 
-#distribution .story-pin,
-#bridge .story-pin { background: #e7edf2; }
-
-.power-stage #motor-canvas {
-    width: 100%;
-    height: 100%;
+@supports (animation-timeline: view()) {
+    .story-pin {
+        animation: story-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+    }
 }
 
-.story-flip { grid-template-columns: minmax(320px, 1.28fr) minmax(240px, 0.72fr); }
+@keyframes story-in {
+    from { opacity: 0; transform: translateY(36px); }
+    to { opacity: 1; transform: none; }
+}
 
 .story-copy h2 {
     font-size: clamp(2rem, 4vw, 3.3rem);
@@ -1164,14 +1165,11 @@ input[type="checkbox"] {
 }
 
 .dist-stage { background: #e7eef3; }
-.power-stage { background: #e9e1d4; }
-.bridge-stage { background: #f4f6f8; }
+.dist-stage canvas { cursor: grab; touch-action: none; }
+.dist-stage canvas:active { cursor: grabbing; }
 
-.bridge-names {
-    display: flex;
-    justify-content: space-between;
-    max-width: 16rem;
-    margin-top: 1.2rem;
+.drag-note {
+    margin-top: 1rem;
     font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 0.75rem;
     letter-spacing: 0.08em;
@@ -1245,9 +1243,11 @@ input[type="checkbox"] {
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     overscroll-behavior-x: contain;
 }
+
+.deck.is-gliding { scroll-snap-type: none; }
 
 .deck-card {
     flex: 0 0 100%;
@@ -1448,12 +1448,7 @@ input[type="checkbox"] {
         align-content: center;
     }
 
-    .story { height: auto; }
-    .story-pin {
-        position: static;
-        height: auto;
-        padding: 5.5rem 1.2rem 2.4rem;
-    }
+    .story-pin { padding: 5.5rem 1.2rem 2.4rem; }
 
     .story-stage { height: 46vh; min-height: 240px; }
 
@@ -1473,7 +1468,6 @@ input[type="checkbox"] {
 @media (prefers-reduced-motion: reduce) {
     .deck { scroll-behavior: auto; }
     .visual-spin { transition: none; }
-    .story { height: auto; }
-    .story-pin { position: static; height: auto; }
+    .story-pin { animation: none; }
     .deck-card.is-current .deck-visual:not([data-flip])::before { animation: none; }
 }
