@@ -1176,6 +1176,7 @@ input[type="checkbox"] {
     height: 100vh;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+    overflow: hidden;
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
     gap: 2.4rem;
@@ -1191,15 +1192,60 @@ input[type="checkbox"] {
     height: min(72vh, 740px);
     background: #f7f8f9;
     border: 1px solid #d5dde4;
-    overflow: hidden;
+    cursor: pointer;
+    perspective: 1400px;
 }
 
-.deck-visual img,
+.visual-spin {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.deck-visual.is-open .visual-spin { transform: rotateY(180deg); }
+
+.visual-front,
+.visual-back {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.visual-back { transform: rotateY(180deg); background: #111; }
+
+.visual-front canvas,
+.visual-back img,
 .deck-visual canvas {
     width: 100%;
     height: 100%;
-    object-fit: contain;
     display: block;
+}
+
+.visual-back img {
+    object-fit: cover;
+    object-position: center;
+    filter: contrast(1.16) saturate(1.08);
+}
+
+.motor-face { background: #e9e1d4; }
+.motor-face canvas { cursor: grab; touch-action: none; }
+
+.visual-cue {
+    position: absolute;
+    z-index: 3;
+    left: 0.8rem;
+    bottom: 0.8rem;
+    padding: 0.28rem 0.55rem;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--text-primary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
 }
 
 .page-projects .trecc-viewer,
@@ -1288,4 +1334,5 @@ input[type="checkbox"] {
 
 @media (prefers-reduced-motion: reduce) {
     .deck { scroll-behavior: auto; }
+    .visual-spin { transition: none; }
 }
