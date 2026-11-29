@@ -467,20 +467,34 @@ function mountDefence(canvas) {
     const glass = new THREE.MeshStandardMaterial({ color: 0x1d4e89, metalness: 0.55, roughness: 0.22 });
     const cabinetMat = new THREE.MeshStandardMaterial({ color: 0x3d4a3a, metalness: 0.3, roughness: 0.5 });
     const array = new THREE.Group();
-    for (let i = 0; i < 3; i += 1) {
-        const panel = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.035, 0.4), glass);
-        panel.position.x = (i - 1) * 0.7;
-        const rim = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.02, 0.44), metal);
-        rim.position.set(panel.position.x, -0.02, 0);
-        array.add(panel, rim);
+    const panels = new THREE.Group();
+    const cell = new THREE.MeshStandardMaterial({ color: 0x163a66, metalness: 0.4, roughness: 0.3 });
+    for (let row = 0; row < 2; row += 1) {
+        for (let col = 0; col < 3; col += 1) {
+            const panel = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.028, 0.34), glass);
+            panel.position.set((col - 1) * 0.58, 0, (row - 0.5) * 0.4);
+            const rim = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.016, 0.38), metal);
+            rim.position.set(panel.position.x, -0.012, panel.position.z);
+            panels.add(panel, rim);
+            for (let line = 0; line < 2; line += 1) {
+                const groove = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.006, 0.008), cell);
+                groove.position.set(panel.position.x, 0.018, panel.position.z + (line - 0.5) * 0.12);
+                panels.add(groove);
+            }
+        }
     }
-    [-0.7, 0.7].forEach((x) => {
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.55, 8), metal);
-        leg.position.set(x, -0.28, 0);
+    panels.rotation.x = 0.95;
+    panels.position.y = 0.78;
+    array.add(panels);
+    [-0.85, 0.85].forEach((x) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.7, 8), metal);
+        leg.position.set(x, 0.35, 0);
         array.add(leg);
     });
-    array.rotation.x = -0.5;
-    array.position.set(1.2, 0.72, 0.15);
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.025, 0.04), metal);
+    rail.position.y = 0.68;
+    array.add(rail);
+    array.position.set(1.2, 0, 0.7);
     scene.add(array);
 
     const cabinet = new THREE.Group();
