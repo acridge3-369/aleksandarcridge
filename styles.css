@@ -1230,6 +1230,13 @@ input[type="checkbox"] {
     filter: contrast(1.16) saturate(1.08);
 }
 
+.visual-back.show-full { background: #f3f4f5; }
+.visual-back.show-full img {
+    object-fit: contain;
+    filter: none;
+}
+.visual-back.tank-photo { background: #1a1c1f; }
+
 .motor-face { background: #e9e1d4; }
 .motor-face canvas { cursor: grab; touch-action: none; }
 
