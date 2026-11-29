@@ -204,21 +204,36 @@ function figure(role) {
         return mesh;
     };
     if (role === 'engineer') {
-        const cloth = new THREE.MeshStandardMaterial({ color: 0x355e56, roughness: 0.62 });
-        const dark = new THREE.MeshStandardMaterial({ color: 0x14181e, roughness: 0.5 });
-        [-0.08, 0.08].forEach((x) => {
-            add(new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.4, 4, 8), dark), x, 0.28, 0);
+        const cloth = new THREE.MeshStandardMaterial({ color: 0x2c5c56, roughness: 0.66 });
+        const vest = new THREE.MeshStandardMaterial({ color: 0xe2b13c, roughness: 0.5 });
+        const boot = new THREE.MeshStandardMaterial({ color: 0x1a1c1e, roughness: 0.55 });
+        const hatMat = new THREE.MeshStandardMaterial({ color: 0xf0c14a, roughness: 0.36, metalness: 0.08 });
+        const paper = new THREE.MeshStandardMaterial({ color: 0xf7f4ea, roughness: 0.82 });
+        const eye = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.35 });
+        [-0.09, 0.09].forEach((x) => {
+            add(new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.07, 0.2), boot), x, 0.035, 0.03);
+            add(new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.4, 4, 10), cloth), x, 0.32, 0);
         });
-        add(new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.36, 4, 8), cloth), 0, 0.74, 0);
-        add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 14), skin), 0, 1.12, 0);
-        const leftArm = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.26, 3, 8), cloth), -0.18, 0.68, 0);
-        leftArm.rotation.z = 0.15;
-        const rightArm = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.26, 3, 8), cloth), 0.18, 0.66, 0.02);
-        rightArm.rotation.z = -0.22;
-        const hat = new THREE.MeshStandardMaterial({ color: 0xe2b13c, roughness: 0.42 });
-        add(new THREE.Mesh(new THREE.SphereGeometry(0.135, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), hat), 0, 1.2, 0);
-        add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.028, 18), hat), 0, 1.19, 0);
-        add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.015), new THREE.MeshStandardMaterial({ color: 0xf4f1e8, roughness: 0.8 })), 0.28, 0.62, 0.08);
+        add(new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.15, 0.4, 14), cloth), 0, 0.76, 0);
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.3, 0.02), vest), 0, 0.78, 0.13);
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.028, 0.012), new THREE.MeshStandardMaterial({ color: 0xf6e7a8, roughness: 0.4 })), 0, 0.86, 0.145);
+        const armL = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.038, 0.28, 4, 8), cloth), -0.2, 0.74, 0.02);
+        armL.rotation.z = 0.08;
+        const armR = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.038, 0.28, 4, 8), cloth), 0.2, 0.72, 0.04);
+        armR.rotation.z = -0.18;
+        add(new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), skin), -0.22, 0.54, 0.04);
+        add(new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), skin), 0.26, 0.58, 0.1);
+        add(new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.07, 10), skin), 0, 1.02, 0);
+        add(new THREE.Mesh(new THREE.SphereGeometry(0.11, 22, 16), skin), 0, 1.15, 0.01);
+        [-0.038, 0.038].forEach((x) => {
+            add(new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 8), eye), x, 1.17, 0.105);
+        });
+        add(new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), skin), 0, 1.14, 0.11);
+        add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), hatMat), 0, 1.24, 0);
+        add(new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.025, 18), hatMat), 0, 1.23, 0);
+        const board = add(new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.012), paper), 0.24, 0.62, 0.14);
+        board.rotation.z = -0.12;
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.012, 0.008), new THREE.MeshStandardMaterial({ color: 0x8aa0ad, roughness: 0.5 })), 0.24, 0.68, 0.15);
         return group;
     }
 
@@ -288,46 +303,86 @@ function mountBridge(canvas) {
     water.position.y = -0.42;
     scene.add(water);
 
-    [-2.15, 2.15].forEach((x) => {
-        const pier = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.7, 0.85), stone);
-        pier.position.set(x, -0.02, 0);
-        scene.add(pier);
+    [-2.25, 2.25].forEach((x) => {
+        const pier = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.72, 1.05), stone);
+        pier.position.set(x, 0.08, 0);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.08, 1.18), stone);
+        cap.position.set(x, 0.48, 0);
+        scene.add(pier, cap);
     });
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.08, 0.62), deckMat);
-    deck.position.y = 0.3;
-    scene.add(deck);
-    [-0.24, 0.24].forEach((z) => {
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.025, 0.03), deckMat);
-        rail.position.set(0, 0.52, z);
-        scene.add(rail);
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(3.55, 0.1, 0.72), deckMat);
+    deck.position.y = 0.5;
+    const walk = new THREE.Mesh(
+        new THREE.BoxGeometry(3.4, 0.025, 0.5),
+        new THREE.MeshStandardMaterial({ color: 0x4d5966, roughness: 0.55 })
+    );
+    walk.position.y = 0.56;
+    scene.add(deck, walk);
+    [-0.28, 0.28].forEach((z) => {
+        const girder = new THREE.Mesh(new THREE.BoxGeometry(3.55, 0.16, 0.05), deckMat);
+        girder.position.set(0, 0.36, z);
+        scene.add(girder);
     });
-    [-1.7, 1.7].forEach((x) => {
-        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.85, 8), deckMat);
-        post.position.set(x, 0.72, 0.28);
-        scene.add(post);
-    });
-    const count = 20;
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i += 1) {
-        const t = i / (count - 1);
-        positions[i * 3] = -1.7 + 3.4 * t;
-        positions[i * 3 + 1] = 1.15 - Math.sin(Math.PI * t) * 0.16;
-        positions[i * 3 + 2] = 0.28;
+    const railMat = new THREE.MeshStandardMaterial({ color: 0x1c242c, metalness: 0.55, roughness: 0.35 });
+    for (let i = 0; i <= 8; i += 1) {
+        const x = -1.7 + i * 0.425;
+        [-0.32, 0.32].forEach((z) => {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.42, 8), railMat);
+            post.position.set(x, 0.78, z);
+            scene.add(post);
+        });
     }
-    const cable = new THREE.BufferGeometry();
-    cable.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    scene.add(new THREE.Line(cable, new THREE.LineBasicMaterial({ color: 0x5c6b7a })));
+    [-0.32, 0.32].forEach((z) => {
+        [0.98, 0.72].forEach((y) => {
+            const rail = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.02, 0.02), railMat);
+            rail.position.set(0, y, z);
+            scene.add(rail);
+        });
+    });
+    [-1.72, 1.72].forEach((x) => {
+        [-0.32, 0.32].forEach((z) => {
+            const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.024, 0.85, 8), railMat);
+            tower.position.set(x, 1.0, z);
+            scene.add(tower);
+        });
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 0.7), railMat);
+        beam.position.set(x, 1.4, 0);
+        scene.add(beam);
+    });
+    [-0.32, 0.32].forEach((z) => {
+        const count = 16;
+        const positions = new Float32Array(count * 3);
+        const hangers = [];
+        for (let i = 0; i < count; i += 1) {
+            const t = i / (count - 1);
+            const x = -1.72 + 3.44 * t;
+            const y = 1.4 - Math.sin(Math.PI * t) * 0.42;
+            positions[i * 3] = x;
+            positions[i * 3 + 1] = y;
+            positions[i * 3 + 2] = z;
+            if (i > 1 && i < count - 2 && i % 2 === 0) hangers.push([x, y]);
+        }
+        const cable = new THREE.BufferGeometry();
+        cable.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        scene.add(new THREE.Line(cable, new THREE.LineBasicMaterial({ color: 0x5c6b7a })));
+        hangers.forEach(([x, y]) => {
+            const drop = new Float32Array([x, y, z, x, 0.98, z]);
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(drop, 3));
+            scene.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x8b97a3 })));
+        });
+    });
 
     const engineer = figure('engineer');
-    engineer.position.set(-2.15, 0.33, 0);
-    engineer.rotation.y = 0.4;
+    engineer.position.set(-2.25, 0.52, 0);
+    engineer.rotation.y = 0.32;
     const business = figure('business');
-    business.position.set(2.15, 0.33, 0);
-    business.rotation.y = -0.35;
+    business.position.set(2.25, 0.52, 0);
+    business.rotation.y = -0.32;
     scene.add(engineer, business);
 
-    camera.position.set(0.85, 1.45, 6.2);
-    const controls = look(camera, canvas, new THREE.Vector3(0.15, 0.85, 0));
+    camera.position.set(0.15, 1.7, 6.6);
+    const controls = look(camera, canvas, new THREE.Vector3(0, 0.9, 0));
     controls.autoRotate = false;
     play(canvas, () => {
         if (!fit(renderer, camera)) return;
