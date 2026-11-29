@@ -675,12 +675,39 @@ function mountReel() {
         frame = requestAnimationFrame(step);
     }
 
+    function bioFrame() {
+        return panels[index]?.querySelector('.about-frame');
+    }
+
+    function bioCanTake(delta) {
+        const frameEl = bioFrame();
+        if (!frameEl) return false;
+        const max = frameEl.scrollHeight - frameEl.clientHeight;
+        if (max <= 2) return false;
+        if (delta > 0) return frameEl.scrollTop < max - 1;
+        return frameEl.scrollTop > 1;
+    }
+
     window.addEventListener('wheel', (event) => {
         event.preventDefault();
-        const now = performance.now();
-        if (now < wheelLock || busy) return;
         const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
         const delta = event.deltaY * scale;
+        if (Math.abs(delta) < 4) return;
+        const frameEl = bioFrame();
+        if (frameEl) {
+            const max = frameEl.scrollHeight - frameEl.clientHeight;
+            const before = frameEl.scrollTop;
+            const atEnd = delta > 0 && before >= max - 1;
+            const atStart = delta < 0 && before <= 1;
+            if (max > 2 && !atEnd && !atStart) {
+                frameEl.scrollTop = Math.max(0, Math.min(max, before + delta));
+                const landed = (delta > 0 && frameEl.scrollTop >= max - 1) || (delta < 0 && frameEl.scrollTop <= 1);
+                if (landed) wheelLock = performance.now() + 700;
+                return;
+            }
+        }
+        const now = performance.now();
+        if (now < wheelLock || busy) return;
         if (Math.abs(delta) < 12) return;
         wheelLock = now + 980;
         go(index + (delta > 0 ? 1 : -1));
@@ -717,15 +744,35 @@ function mountReel() {
             return;
         }
         const point = event.touches[0];
-        touch = { x: point.clientX, y: point.clientY };
+        const frameEl = event.target.closest('.about-frame');
+        touch = {
+            x: point.clientX,
+            y: point.clientY,
+            frame: frameEl,
+            top: frameEl ? frameEl.scrollTop : 0
+        };
     }, { passive: true });
+    window.addEventListener('touchmove', (event) => {
+        if (!touch?.frame) return;
+        const point = event.touches[0];
+        const dy = touch.y - point.clientY;
+        if (!bioCanTake(dy)) return;
+        event.preventDefault();
+        const frameEl = touch.frame;
+        const max = frameEl.scrollHeight - frameEl.clientHeight;
+        frameEl.scrollTop = Math.max(0, Math.min(max, touch.top + (touch.y - point.clientY)));
+    }, { passive: false });
     window.addEventListener('touchend', (event) => {
         if (!touch) return;
         const point = event.changedTouches[0];
         const dx = point.clientX - touch.x;
         const dy = point.clientY - touch.y;
+        const frameEl = touch.frame;
+        const started = touch.top;
         touch = null;
         if (Math.abs(dy) < 48 || Math.abs(dy) < Math.abs(dx)) return;
+        if (frameEl && Math.abs(frameEl.scrollTop - started) > 4) return;
+        if (frameEl && bioCanTake(dy < 0 ? 1 : -1)) return;
         go(index + (dy < 0 ? 1 : -1));
     }, { passive: true });
 

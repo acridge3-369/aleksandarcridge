@@ -1143,24 +1143,31 @@ input[type="checkbox"] {
     background: #f3f5f7;
     display: grid;
     grid-template-columns: minmax(320px, 1.15fr) minmax(240px, 0.72fr);
-    align-items: center;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
     gap: 2.4rem;
     padding: 6.2rem 5.5rem 2.6rem 7vw;
 }
 
 .about-frame {
-    height: 100%;
+    height: auto;
+    max-height: 100%;
+    min-height: 0;
     max-width: none;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 0;
+    justify-content: safe center;
+    padding: 0.2rem 0.2rem 0.2rem 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
 }
 
 .about-portrait {
     display: flex;
     align-items: center;
     justify-content: center;
+    align-self: center;
 }
 
 .about-portrait img {
@@ -1581,7 +1588,7 @@ body.is-first-slide .reel-hint {
     }
 
     .about-intro { display: block; padding: 5.1rem 1.2rem 2.4rem; }
-    .about-frame { padding: 0; height: 100%; }
+    .about-frame { height: 100%; max-height: none; padding: 0 112px 1.6rem 0; }
     .about-portrait {
         position: absolute;
         top: 5.25rem;
@@ -1590,7 +1597,7 @@ body.is-first-slide .reel-hint {
     }
     .about-portrait img { width: 104px; border-radius: 16px; }
     .about-intro .eyebrow,
-    .about-intro .about-title { padding-right: 116px; }
+    .about-intro .about-title { padding-right: 0; }
     .about-intro .about-title { font-size: 2.15rem; margin-bottom: 0.55rem; }
     .about-text { font-size: 0.98rem; line-height: 1.55; margin-bottom: 0.65rem; }
     .about-audiences { grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 0.7rem; }
@@ -1638,10 +1645,9 @@ body.is-first-slide .reel-hint {
 
 @media (max-width: 860px) and (max-height: 720px) {
     .about-intro { padding: 4.3rem 1.05rem 2.15rem; }
+    .about-frame { padding-right: 80px; }
     .about-portrait { top: 4.4rem; right: 0.85rem; width: 72px; }
     .about-portrait img { width: 72px; border-radius: 12px; }
-    .about-intro .eyebrow,
-    .about-intro .about-title { padding-right: 82px; }
     .about-intro .about-title { font-size: 1.8rem; }
     .about-text { font-size: 0.9rem; line-height: 1.42; margin-bottom: 0.4rem; }
     .about-audiences { gap: 0.45rem; margin: 0.1rem 0 0.45rem; }
