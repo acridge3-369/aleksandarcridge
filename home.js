@@ -353,31 +353,59 @@ function mountDefence(canvas) {
     ground.rotation.x = -Math.PI / 2;
     scene.add(ground);
 
-    const sand = new THREE.MeshStandardMaterial({ color: 0xc4a36a, roughness: 0.78 });
-    const frameMat = new THREE.MeshStandardMaterial({ color: 0x6d5b3e, roughness: 0.55 });
+    const tan = new THREE.MeshStandardMaterial({ color: 0xd8c4a0, roughness: 0.84 });
+    const seam = new THREE.MeshStandardMaterial({ color: 0xb89a72, roughness: 0.72 });
+    const hardware = new THREE.MeshStandardMaterial({ color: 0x5a5348, metalness: 0.42, roughness: 0.42 });
+    const doorMat = new THREE.MeshStandardMaterial({ color: 0xc9ae84, roughness: 0.7 });
+    const roofUnitMat = new THREE.MeshStandardMaterial({ color: 0x3c434c, metalness: 0.35, roughness: 0.4 });
+    const pane = new THREE.MeshStandardMaterial({ color: 0x9aafbe, metalness: 0.25, roughness: 0.18 });
     const shelter = new THREE.Group();
-    const shell = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.7, 0.92), sand);
-    shell.position.y = 0.52;
-    shelter.add(shell);
-    for (let i = 0; i < 5; i += 1) {
-        const rib = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.76, 0.98), frameMat);
-        rib.position.set(-0.84 + i * 0.42, 0.52, 0);
-        shelter.add(rib);
-    }
-    const endWall = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.76, 0.98), frameMat);
-    endWall.position.set(1.08, 0.52, 0);
-    const door = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.46, 0.32), new THREE.MeshStandardMaterial({ color: 0x3c342b, roughness: 0.7 }));
-    door.position.set(1.12, 0.4, 0);
-    shelter.add(endWall, door);
-    [[-1.08, 0.88], [-1.08, 0.16], [1.08, 0.88], [1.08, 0.16]].forEach(([x, y]) => {
-        [-0.46, 0.46].forEach((z) => {
-            const casting = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), frameMat);
-            casting.position.set(x, y, z);
+    const length = 2.25;
+    const height = 0.92;
+    const depth = 1.12;
+    const base = 0.08;
+    const skid = new THREE.Mesh(new THREE.BoxGeometry(length + 0.04, 0.05, depth + 0.02), hardware);
+    skid.position.y = 0.025;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(length, height, depth), tan);
+    body.position.y = base + height / 2;
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(length + 0.1, 0.045, depth + 0.1), seam);
+    roof.position.y = base + height + 0.02;
+    shelter.add(skid, body, roof);
+    [-0.74, -0.25, 0.25, 0.74].forEach((x) => {
+        [1, -1].forEach((side) => {
+            const strip = new THREE.Mesh(new THREE.BoxGeometry(0.018, height * 0.9, 0.012), seam);
+            strip.position.set(x, base + height / 2, side * (depth / 2 + 0.004));
+            shelter.add(strip);
+        });
+    });
+    const hx = length / 2;
+    const hz = depth / 2;
+    [[-hx, base], [hx, base], [-hx, base + height], [hx, base + height]].forEach(([x, y]) => {
+        [-hz, hz].forEach((z) => {
+            const casting = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), hardware);
+            casting.position.set(Math.sign(x) * (hx + 0.02), y, Math.sign(z) * (hz + 0.02));
             shelter.add(casting);
         });
     });
-    shelter.position.set(-1.05, 0, 0.05);
-    shelter.rotation.y = 0.2;
+    [[-hx + 0.1, -hz + 0.08], [hx - 0.1, -hz + 0.08], [-hx + 0.1, hz - 0.08], [hx - 0.1, hz - 0.08]].forEach(([x, z]) => {
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.034, 0.05, 8), hardware);
+        foot.position.set(x, 0.02, z);
+        shelter.add(foot);
+    });
+    const hatch = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 0.38), roofUnitMat);
+    hatch.position.set(-0.2, base + height + 0.07, 0);
+    shelter.add(hatch);
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.62, 0.02), hardware);
+    frame.position.set(0.18, base + 0.38, hz + 0.008);
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.52, 0.014), doorMat);
+    door.position.set(0.18, base + 0.36, hz + 0.018);
+    const handle = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.08, 0.012), hardware);
+    handle.position.set(0.3, base + 0.38, hz + 0.028);
+    const vent = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.14, 0.012), pane);
+    vent.position.set(-0.55, base + 0.58, hz + 0.008);
+    shelter.add(frame, door, handle, vent);
+    shelter.position.set(-0.95, 0, 0.02);
+    shelter.rotation.y = 0.42;
     scene.add(shelter);
 
     const metal = new THREE.MeshStandardMaterial({ color: 0x8d97a1, metalness: 0.55, roughness: 0.35 });
@@ -409,9 +437,9 @@ function mountDefence(canvas) {
     cabinet.position.set(0.15, 0, 0.85);
     scene.add(cabinet);
     const lead = new Float32Array([
-        0.15, 0.2, 0.85,
-        -0.2, 0.15, 0.7,
-        -0.7, 0.2, 0.35
+        0.15, 0.22, 0.72,
+        -0.15, 0.2, 0.62,
+        -0.55, 0.32, 0.62
     ]);
     const leadGeo = new THREE.BufferGeometry();
     leadGeo.setAttribute('position', new THREE.BufferAttribute(lead, 3));
