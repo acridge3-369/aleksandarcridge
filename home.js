@@ -197,35 +197,71 @@ function look(camera, canvas, target) {
 
 function figure(role) {
     const group = new THREE.Group();
-    const skin = new THREE.MeshStandardMaterial({ color: 0xd7b89a, roughness: 0.72 });
-    const engineer = role === 'engineer';
-    const cloth = new THREE.MeshStandardMaterial({ color: engineer ? 0x355e56 : 0x1b2330, roughness: 0.62 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x14181e, roughness: 0.5 });
+    const skin = new THREE.MeshStandardMaterial({ color: 0xc9956b, roughness: 0.62 });
     const add = (mesh, x, y, z) => {
         mesh.position.set(x, y, z);
         group.add(mesh);
         return mesh;
     };
-    [-0.08, 0.08].forEach((x) => {
-        add(new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.4, 4, 8), dark), x, 0.28, 0);
-    });
-    add(new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.36, 4, 8), cloth), 0, 0.74, 0);
-    add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 14), skin), 0, 1.12, 0);
-    const leftArm = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.26, 3, 8), cloth), -0.18, 0.68, 0);
-    leftArm.rotation.z = 0.15;
-    const rightArm = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.26, 3, 8), cloth), 0.18, 0.66, 0.02);
-    rightArm.rotation.z = -0.22;
-    if (engineer) {
+    if (role === 'engineer') {
+        const cloth = new THREE.MeshStandardMaterial({ color: 0x355e56, roughness: 0.62 });
+        const dark = new THREE.MeshStandardMaterial({ color: 0x14181e, roughness: 0.5 });
+        [-0.08, 0.08].forEach((x) => {
+            add(new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.4, 4, 8), dark), x, 0.28, 0);
+        });
+        add(new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.36, 4, 8), cloth), 0, 0.74, 0);
+        add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 14), skin), 0, 1.12, 0);
+        const leftArm = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.26, 3, 8), cloth), -0.18, 0.68, 0);
+        leftArm.rotation.z = 0.15;
+        const rightArm = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.26, 3, 8), cloth), 0.18, 0.66, 0.02);
+        rightArm.rotation.z = -0.22;
         const hat = new THREE.MeshStandardMaterial({ color: 0xe2b13c, roughness: 0.42 });
         add(new THREE.Mesh(new THREE.SphereGeometry(0.135, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), hat), 0, 1.2, 0);
         add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.028, 18), hat), 0, 1.19, 0);
         add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.015), new THREE.MeshStandardMaterial({ color: 0xf4f1e8, roughness: 0.8 })), 0.28, 0.62, 0.08);
-    } else {
-        add(new THREE.Mesh(new THREE.SphereGeometry(0.125, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), dark), 0, 1.2, 0);
-        add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.2, 0.02), new THREE.MeshStandardMaterial({ color: 0xf7f7f5, roughness: 0.5 })), 0, 0.86, 0.14);
-        add(new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.2, 0.02), new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.45 })), 0, 0.74, 0.155);
-        add(new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.14, 0.07), dark), 0.3, 0.38, 0.02);
+        return group;
     }
+
+    const suit = new THREE.MeshStandardMaterial({ color: 0x1a2744, roughness: 0.42, metalness: 0.06 });
+    const suitDark = new THREE.MeshStandardMaterial({ color: 0x10182a, roughness: 0.5 });
+    const shirt = new THREE.MeshStandardMaterial({ color: 0xf7f8fa, roughness: 0.38 });
+    const tieMat = new THREE.MeshStandardMaterial({ color: 0xb42334, roughness: 0.35 });
+    const hairMat = new THREE.MeshStandardMaterial({ color: 0x1a120e, roughness: 0.72 });
+    const shoe = new THREE.MeshStandardMaterial({ color: 0x0c0c0e, roughness: 0.32, metalness: 0.18 });
+    const leather = new THREE.MeshStandardMaterial({ color: 0x3a2a1c, roughness: 0.45 });
+    const eye = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.35 });
+
+    [-0.09, 0.09].forEach((x) => {
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.055, 0.18), shoe), x, 0.03, 0.03);
+        add(new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.4, 4, 10), suit), x, 0.3, 0);
+    });
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.155, 0.4, 14), suit), 0, 0.76, 0);
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.07, 0.2), suit), 0, 0.94, 0);
+    const lapelL = add(new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.2, 0.016), suitDark), -0.045, 0.82, 0.12);
+    lapelL.rotation.z = 0.28;
+    const lapelR = add(new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.2, 0.016), suitDark), 0.045, 0.82, 0.12);
+    lapelR.rotation.z = -0.28;
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.16, 0.012), shirt), 0, 0.86, 0.12);
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.04, 0.02), tieMat), 0, 0.84, 0.14);
+    const tie = add(new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.24, 0.016), tieMat), 0, 0.7, 0.145);
+    tie.rotation.x = 0.05;
+    const armL = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.038, 0.28, 4, 8), suit), -0.2, 0.74, 0.02);
+    armL.rotation.z = 0.06;
+    const armR = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.038, 0.28, 4, 8), suit), 0.2, 0.74, 0.03);
+    armR.rotation.z = -0.12;
+    add(new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), skin), -0.22, 0.54, 0.04);
+    add(new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), skin), 0.24, 0.52, 0.06);
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.07, 10), skin), 0, 1.02, 0);
+    add(new THREE.Mesh(new THREE.SphereGeometry(0.112, 22, 16), skin), 0, 1.16, 0.01);
+    const hair = add(new THREE.Mesh(new THREE.SphereGeometry(0.116, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.48), hairMat), 0, 1.2, -0.03);
+    hair.rotation.x = 0.15;
+    [-0.038, 0.038].forEach((x) => {
+        add(new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 8), eye), x, 1.18, 0.108);
+    });
+    add(new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), skin), 0, 1.145, 0.112);
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 0.04), leather), 0.26, 0.32, 0.1);
+    const handle = add(new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.006, 6, 12), leather), 0.26, 0.39, 0.1);
+    handle.rotation.x = Math.PI / 2;
     return group;
 }
 
@@ -235,9 +271,12 @@ function mountBridge(canvas) {
     scene.background = new THREE.Color(0xf4f6f8);
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
     scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-    const key = new THREE.DirectionalLight(0xfff6ea, 2.1);
-    key.position.set(3, 6, 5);
+    const key = new THREE.DirectionalLight(0xfff6ea, 1.8);
+    key.position.set(2, 5, 6);
     scene.add(key);
+    const fill = new THREE.DirectionalLight(0xe7eef6, 0.85);
+    fill.position.set(-2, 2, 5);
+    scene.add(fill);
 
     const stone = new THREE.MeshStandardMaterial({ color: 0xd5dbe2, metalness: 0.12, roughness: 0.58 });
     const deckMat = new THREE.MeshStandardMaterial({ color: 0x243038, metalness: 0.4, roughness: 0.45 });
@@ -281,14 +320,15 @@ function mountBridge(canvas) {
 
     const engineer = figure('engineer');
     engineer.position.set(-2.15, 0.33, 0);
-    engineer.rotation.y = -0.65;
+    engineer.rotation.y = 0.4;
     const business = figure('business');
     business.position.set(2.15, 0.33, 0);
-    business.rotation.y = 0.65;
+    business.rotation.y = -0.35;
     scene.add(engineer, business);
 
-    camera.position.set(0.2, 1.85, 6.6);
-    const controls = look(camera, canvas, new THREE.Vector3(0, 0.7, 0));
+    camera.position.set(0.85, 1.45, 6.2);
+    const controls = look(camera, canvas, new THREE.Vector3(0.15, 0.85, 0));
+    controls.autoRotate = false;
     play(canvas, () => {
         if (!fit(renderer, camera)) return;
         controls.update();
@@ -340,52 +380,70 @@ function mountDefence(canvas) {
     shelter.rotation.y = 0.2;
     scene.add(shelter);
 
-    const olive = new THREE.MeshStandardMaterial({ color: 0x3e4634, metalness: 0.28, roughness: 0.52 });
-    const trackMat = new THREE.MeshStandardMaterial({ color: 0x23262b, metalness: 0.45, roughness: 0.46 });
-    const tank = new THREE.Group();
-    [-0.4, 0.4].forEach((z) => {
-        [0.08, 0.34].forEach((y) => {
-            const band = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.06, 0.12), trackMat);
-            band.position.set(0, y, z);
-            tank.add(band);
-        });
-        [-0.72, 0.72].forEach((x) => {
-            const end = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.32, 0.12), trackMat);
-            end.position.set(x, 0.21, z);
-            tank.add(end);
-        });
-        for (let i = 0; i < 5; i += 1) {
-            const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 14), trackMat);
-            wheel.rotation.x = Math.PI / 2;
-            wheel.position.set(-0.5 + i * 0.25, 0.2, z);
-            tank.add(wheel);
-        }
+    const metal = new THREE.MeshStandardMaterial({ color: 0x8d97a1, metalness: 0.55, roughness: 0.35 });
+    const glass = new THREE.MeshStandardMaterial({ color: 0x1d4e89, metalness: 0.55, roughness: 0.22 });
+    const cabinetMat = new THREE.MeshStandardMaterial({ color: 0x3d4a3a, metalness: 0.3, roughness: 0.5 });
+    const array = new THREE.Group();
+    for (let i = 0; i < 3; i += 1) {
+        const panel = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.035, 0.4), glass);
+        panel.position.x = (i - 1) * 0.7;
+        const rim = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.02, 0.44), metal);
+        rim.position.set(panel.position.x, -0.02, 0);
+        array.add(panel, rim);
+    }
+    [-0.7, 0.7].forEach((x) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.55, 8), metal);
+        leg.position.set(x, -0.28, 0);
+        array.add(leg);
     });
-    const hull = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.24, 0.62), olive);
-    hull.position.y = 0.48;
-    tank.add(hull);
-    const nose = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.16, 0.62), olive);
-    nose.position.set(0.7, 0.4, 0);
-    nose.rotation.z = -0.35;
-    tank.add(nose);
-    const skirt = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.16, 0.02), olive);
-    skirt.position.set(0, 0.32, 0.47);
-    tank.add(skirt);
-    const turret = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.18, 16), olive);
-    turret.position.set(-0.08, 0.68, 0);
-    tank.add(turret);
-    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.72, 10), olive);
-    barrel.rotation.z = Math.PI / 2;
-    barrel.position.set(0.48, 0.7, 0);
-    tank.add(barrel);
-    tank.position.set(1.25, 0, -0.05);
-    tank.rotation.y = -0.5;
-    scene.add(tank);
+    array.rotation.x = -0.5;
+    array.position.set(1.2, 0.72, 0.15);
+    scene.add(array);
 
-    camera.position.set(0.2, 1.85, 7.4);
-    const controls = look(camera, canvas, new THREE.Vector3(0, 0.55, 0));
-    play(canvas, () => {
+    const cabinet = new THREE.Group();
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.52, 0.28), cabinetMat);
+    box.position.y = 0.26;
+    const meter = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.02), glass);
+    meter.position.set(0, 0.36, 0.15);
+    cabinet.add(box, meter);
+    cabinet.position.set(0.15, 0, 0.85);
+    scene.add(cabinet);
+    const lead = new Float32Array([
+        0.15, 0.2, 0.85,
+        -0.2, 0.15, 0.7,
+        -0.7, 0.2, 0.35
+    ]);
+    const leadGeo = new THREE.BufferGeometry();
+    leadGeo.setAttribute('position', new THREE.BufferAttribute(lead, 3));
+    scene.add(new THREE.Line(leadGeo, new THREE.LineBasicMaterial({ color: 0x2a3038 })));
+
+    const drone = new THREE.Group();
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x23262b, metalness: 0.4, roughness: 0.4 });
+    drone.add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.045, 0.16), bodyMat));
+    const rotors = [];
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.012, 0.02), bodyMat);
+        arm.position.set(sx * 0.1, 0.02, sz * 0.1);
+        arm.rotation.y = Math.atan2(sx, sz);
+        const rotor = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.008, 0.018), metal);
+        rotor.position.set(sx * 0.18, 0.045, sz * 0.18);
+        drone.add(arm, rotor);
+        rotors.push(rotor);
+    });
+    drone.scale.setScalar(1.7);
+    drone.position.set(0.2, 1.55, -0.15);
+    scene.add(drone);
+
+    camera.position.set(0.35, 1.7, 7.2);
+    const controls = look(camera, canvas, new THREE.Vector3(0.1, 0.6, 0));
+    play(canvas, (time) => {
         if (!fit(renderer, camera)) return;
+        if (!reduced) {
+            rotors.forEach((rotor, index) => {
+                rotor.rotation.y = time * (index % 2 ? 14 : -14);
+            });
+            drone.position.y = 1.55 + Math.sin(time * 1.4) * 0.04;
+        }
         controls.update();
         renderer.render(scene, camera);
     });
