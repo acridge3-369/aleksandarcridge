@@ -1,81 +1,85 @@
-// Simple smooth scrolling for any anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
+        const id = anchor.getAttribute('href');
+        if (!id || id === '#') return;
+        const target = document.querySelector(id);
+        if (!target) return;
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 });
 
-// Modal Functions
-function openModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.style.display = 'block';
-        document.body.style.overflow = 'hidden';
-    }
+const ORDER = ['bldc', 'pulse', 'goggles', 'car', 'shelter', 'tread'];
+const KICKERS = {
+    bldc: 'BLDC · 3-phase · 4-pole',
+    pulse: 'PPG scope · 5 V · 167 ms',
+    goggles: 'OLED hud · wind · RFID',
+    car: 'CNN · lane follow',
+    shelter: 'TRECC · colour · deploy',
+    tread: 'Sprocket · skirt · chain'
+};
+const LABELS = {
+    bldc: 'Interactive brushless DC motor. Drag the rotor to spin it.',
+    pulse: 'Heartbeat scope. Drag the trace to scrub, or change the rate and trigger.',
+    goggles: 'Firefighting goggle HUD. Drag the lens to look around.',
+    car: 'Lane-following car. Drag it off the lane and it steers back.',
+    shelter: 'TRECC shelter. Drag to orbit, then change colour or stow it.',
+    tread: 'Tank tread and sprocket. Drag the track or change its speed.'
+};
+
+let stageMount = null;
+let current = 'pulse';
+
+function selectProject(id, focus) {
+    if (ORDER.indexOf(id) === -1) return;
+    current = id;
+    document.querySelectorAll('[data-toolbar]').forEach(function (el) {
+        el.hidden = el.dataset.toolbar !== id;
+    });
+    document.querySelectorAll('[data-panel]').forEach(function (el) {
+        el.hidden = el.dataset.panel !== id;
+    });
+    document.querySelectorAll('[data-pick]').forEach(function (el) {
+        const on = el.dataset.pick === id;
+        el.setAttribute('aria-selected', on ? 'true' : 'false');
+        el.tabIndex = on ? 0 : -1;
+        if (on && focus) el.focus();
+    });
+    const kicker = document.getElementById('stage-kicker');
+    if (kicker) kicker.textContent = KICKERS[id];
+    const canvas = document.getElementById('stage-canvas');
+    if (canvas) canvas.setAttribute('aria-label', LABELS[id]);
+    if (stageMount) stageMount.destroy();
+    const toolbar = document.querySelector('[data-toolbar="' + id + '"]');
+    stageMount = window.Viz.mount(canvas, id, { interactive: true, toolbar: toolbar });
 }
 
-function closeModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    }
+const picker = document.querySelector('.picker');
+if (picker) {
+    picker.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-pick]');
+        if (btn) selectProject(btn.dataset.pick);
+    });
+    picker.addEventListener('keydown', function (e) {
+        const i = ORDER.indexOf(current);
+        let next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % ORDER.length;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + ORDER.length) % ORDER.length;
+        if (e.key === 'Home') next = 0;
+        if (e.key === 'End') next = ORDER.length - 1;
+        if (next == null) return;
+        e.preventDefault();
+        selectProject(ORDER[next], true);
+    });
 }
 
-// Close modal when clicking outside of it
-window.onclick = function(event) {
-    if (event.target.classList.contains('modal')) {
-        event.target.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    }
-}
-
-// Close modal with Escape key
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-        const modals = document.querySelectorAll('.modal');
-        modals.forEach(modal => {
-            if (modal.style.display === 'block') {
-                modal.style.display = 'none';
-                document.body.style.overflow = 'auto';
-            }
-        });
-    }
+window.Viz.mount(document.getElementById('hero-canvas'), 'bldc', {
+    interactive: true,
+    toolbar: document.getElementById('hero-toolbar')
 });
 
-// Add subtle hover effects
-document.addEventListener('DOMContentLoaded', function() {
-    // Add hover effect to profile image
-    const profileImage = document.querySelector('.profile-image');
-    if (profileImage) {
-        profileImage.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.02)';
-            this.style.transition = 'transform 0.3s ease';
-        });
-        
-        profileImage.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1)';
-        });
-    }
-
-    // Add click effect to resume button
-    const resumeButton = document.querySelector('.resume-button');
-    if (resumeButton) {
-        resumeButton.addEventListener('click', function(e) {
-            // Add a subtle click animation
-            this.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                this.style.transform = 'scale(1)';
-            }, 150);
-        });
-    }
+document.querySelectorAll('canvas[data-mini]').forEach(function (canvas) {
+    window.Viz.mount(canvas, canvas.dataset.mini, { preview: true });
 });
 
-console.log('Portfolio loaded! 🎓');
+selectProject('pulse');

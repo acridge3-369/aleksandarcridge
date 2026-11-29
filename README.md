@@ -4,28 +4,22 @@ Professional portfolio website for Aleksandar Cridge, 4th year Electrical Engine
 
 ## Features
 
-- 🎨 Warm beige professional design
-- 📱 Fully responsive layout
-- 👔 Job-focused presentation
-- 📧 Direct contact information
-- 🎓 Education and experience showcase
-- 💼 Project portfolio
+- Interactive figures for each project: brushless motor, pulse scope, goggle HUD, lane-following car, TRECC shelter, and tank treads
+- Responsive layout
+- Resume and contact information
 
 ## Sections
 
-1. **Home** - Profile picture, bio, skills, and education
-2. **Experience** - Work history and internships
-3. **Projects** - Technical projects and achievements
-4. **Contact** - Direct contact methods
+1. **Home** — Bio and an interactive brushless motor
+2. **Projects** — Six running models, with the hardware photos and writeups
+3. **Resume** — Education, experience, and skills
+4. **Contact** — Email, phone, and LinkedIn in the header
 
 ## Design
 
-The portfolio features a warm, professional beige color scheme designed specifically for engineering career opportunities. The layout emphasizes:
+A light page with dark instrument panels. The hero is a brushless motor you can spin; the project stage swaps in the other five models. Hardware photos sit beside the writeups.
 
-- Clear presentation of qualifications
-- Easy-to-read project descriptions
-- Professional appearance suitable for recruiters
-- Mobile-friendly design
+Open `index.html` in a browser. No build step.
 
 ## Contact Information
 
@@ -38,11 +32,10 @@ The portfolio features a warm, professional beige color scheme designed specific
 
 To update your information:
 
-1. **Personal Info:** Edit the hero section in `index.html`
-2. **Experience:** Update the timeline items in the experience section
-3. **Projects:** Modify project cards with your actual projects
-4. **Colors:** Adjust CSS variables in `styles.css` (lines 10-19)
-5. **Profile Picture:** Replace the `.image-placeholder` with an actual `<img>` tag
+1. **Personal info:** Edit the hero copy in `index.html`
+2. **Projects:** Edit the project panels in `index.html`. The drawings live in `visuals.js`
+3. **Colors:** Adjust the CSS variables at the top of `styles.css`
+4. **Resume:** Edit the resume section in `index.html`
 
 ## Deployment
 
