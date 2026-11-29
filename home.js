@@ -479,21 +479,19 @@ function mountDefence(canvas) {
         rotors.push(hub);
     });
     drone.scale.setScalar(1.85);
-    drone.position.set(0.35, 1.72, 0.55);
-    drone.rotation.x = 0.55;
-    drone.rotation.z = -0.08;
-    drone.rotation.y = -0.4;
+    drone.position.set(0.95, 1.62, 1.15);
+    drone.rotation.set(0, 0, 0);
     scene.add(drone);
 
-    camera.position.set(0.35, 1.7, 7.2);
-    const controls = look(camera, canvas, new THREE.Vector3(0.1, 0.6, 0));
+    camera.position.set(0.25, 3.15, 6.3);
+    const controls = look(camera, canvas, new THREE.Vector3(0.15, 0.45, 0));
     play(canvas, (time) => {
         if (!fit(renderer, camera)) return;
         if (!reduced) {
             rotors.forEach((rotor, index) => {
                 rotor.rotation.y = time * (index % 2 ? 14 : -14);
             });
-            drone.position.y = 1.72 + Math.sin(time * 1.4) * 0.03;
+            drone.position.y = 1.62 + Math.sin(time * 1.4) * 0.03;
         }
         controls.update();
         renderer.render(scene, camera);
