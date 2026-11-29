@@ -1201,8 +1201,13 @@ input[type="checkbox"] {
 }
 
 .about-intro .about-title {
-    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-size: clamp(2.15rem, 4.2vw, 3.55rem);
     letter-spacing: -0.05em;
+    line-height: 1.02;
+}
+
+.about-intro .about-title span {
+    display: block;
 }
 
 .story {
