@@ -478,8 +478,8 @@ function mountDefence(canvas) {
         drone.add(mount);
         rotors.push(hub);
     });
-    drone.scale.setScalar(1.85);
-    drone.position.set(0.95, 1.62, 1.15);
+    drone.scale.setScalar(1.05);
+    drone.position.set(-0.85, 1.48, 0.2);
     drone.rotation.set(0, 0, 0);
     scene.add(drone);
 
@@ -491,7 +491,7 @@ function mountDefence(canvas) {
             rotors.forEach((rotor, index) => {
                 rotor.rotation.y = time * (index % 2 ? 14 : -14);
             });
-            drone.position.y = 1.62 + Math.sin(time * 1.4) * 0.03;
+            drone.position.y = 1.48 + Math.sin(time * 1.4) * 0.025;
         }
         controls.update();
         renderer.render(scene, camera);
