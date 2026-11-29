@@ -6,7 +6,7 @@ Professional portfolio website for Aleksandar Cridge, Electrical Engineering stu
 
 - A 3D brushless-motor model in the introduction. Drag to turn it.
 - Projects sit below the resume and scroll sideways, one at a time. TRECC is first.
-- TRECC loads `trecc.glb` from the site folder when that file is present, and shows the configurator photo until then.
+- TRECC is a rectangular 3D viewer. It opens on the stowed shelter, and Open loads the deployed model.
 - Resume and contact information
 
 ## Sections
@@ -18,7 +18,7 @@ Professional portfolio website for Aleksandar Cridge, Electrical Engineering stu
 
 Open `index.html` in a browser. No build step. The motor is drawn with Three.js from a CDN.
 
-To show the TRECC model, add `trecc.glb` next to `index.html`.
+The open and stowed TRECC models are `Greenmodelopen.glb` and `Greenstowedreduced.glb`, beside `index.html`.
 
 ## Contact Information
 
@@ -31,7 +31,7 @@ To show the TRECC model, add `trecc.glb` next to `index.html`.
 
 1. **Personal info:** Edit the hero copy in `index.html`
 2. **Projects:** Edit the slides in `index.html`
-3. **TRECC model:** Add `trecc.glb` beside `index.html`
+3. **TRECC model:** Replace `Greenmodelopen.glb` or `Greenstowedreduced.glb` beside `index.html`
 4. **Colors:** Adjust the CSS variables at the top of `styles.css`
 5. **Resume:** Edit the resume section in `index.html`
 

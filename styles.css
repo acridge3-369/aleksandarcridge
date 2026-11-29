@@ -970,6 +970,86 @@ input[type="checkbox"] {
     color: var(--text-primary);
 }
 
+.trecc-block {
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+}
+
+.trecc-viewer {
+    position: relative;
+    flex: 1;
+    background: #f6f7f8;
+    border: 1px solid #d5dde4;
+    min-height: 420px;
+    overflow: hidden;
+}
+
+.trecc-viewer canvas,
+.trecc-viewer img {
+    width: 100%;
+    height: 420px;
+    min-height: 420px;
+    display: block;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+#trecc-canvas {
+    cursor: grab;
+    touch-action: none;
+}
+
+#trecc-canvas:active { cursor: grabbing; }
+
+.trecc-viewer [hidden] { display: none !important; }
+
+.trecc-status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.trecc-status[hidden] { display: none !important; }
+
+.trecc-modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #d5dde4;
+    border-top: 0;
+}
+
+.trecc-modes button {
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    color: var(--text-secondary);
+    padding: 0.7rem 0.5rem;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.trecc-modes button + button {
+    border-left: 1px solid #d5dde4;
+}
+
+.trecc-modes button[aria-pressed="true"] {
+    background: var(--text-primary);
+    color: #fff;
+}
+
+.trecc-modes button:disabled {
+    cursor: default;
+}
+
 .slide-copy h3 {
     font-size: 1.35rem;
     letter-spacing: -0.03em;

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
@@ -185,51 +186,86 @@ function mountMotor(canvas) {
     });
 }
 
-const GLB_CANDIDATES = ['trecc.glb'];
+const TRECC_MODELS = [
+    { url: 'Greenstowedreduced.glb', label: 'Stowed' },
+    { url: 'Greenmodelopen.glb', label: 'Open' }
+];
 
-async function firstAvailable(urls) {
-    for (const url of urls) {
-        try {
-            const response = await fetch(url, { method: 'HEAD' });
-            if (response.ok) return url;
-        } catch (err) {
-            /* try the next name */
-        }
+async function exists(url) {
+    try {
+        const response = await fetch(url, { method: 'HEAD' });
+        return response.ok;
+    } catch (err) {
+        return false;
     }
-    return null;
 }
 
 function mountGlb(canvas, url) {
     const renderer = rendererFor(canvas);
     const scene = studio(renderer);
+    scene.background = new THREE.Color(0xf6f7f8);
     const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
     const controls = new OrbitControls(camera, canvas);
     controls.enablePan = false;
     controls.enableDamping = true;
-    controls.autoRotate = !reduced;
-    controls.autoRotateSpeed = 0.45;
-    controls.maxPolarAngle = Math.PI * 0.92;
+    controls.dampingFactor = 0.08;
+    controls.rotateSpeed = 0.65;
+    controls.zoomSpeed = 0.7;
+    controls.autoRotate = false;
+    controls.minPolarAngle = 0.2;
+    controls.maxPolarAngle = Math.PI * 0.48;
 
     const loader = new GLTFLoader();
+    const draco = new DRACOLoader();
+    draco.setDecoderPath('https://unpkg.com/three@0.170.0/examples/jsm/libs/draco/gltf/');
+    loader.setDRACOLoader(draco);
     function place(gltf) {
         const previous = scene.getObjectByName('loaded-model');
-        if (previous) scene.remove(previous);
+        if (previous) {
+            scene.remove(previous);
+            previous.traverse((obj) => {
+                if (obj.geometry) obj.geometry.dispose();
+                if (obj.material) {
+                    const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+                    materials.forEach((material) => material.dispose());
+                }
+            });
+        }
         const model = gltf.scene;
         model.name = 'loaded-model';
+        const extras = [];
+        model.traverse((obj) => {
+            if (obj.isLight || obj.isCamera) extras.push(obj);
+        });
+        extras.forEach((obj) => obj.parent && obj.parent.remove(obj));
         scene.add(model);
-        frameObject(camera, controls, model, 1.2);
+        frameObject(camera, controls, model, 1.25);
+        canvas.dataset.state = 'ready';
+        canvas.dispatchEvent(new CustomEvent('glb-ready'));
+        dirty = true;
+        resize(renderer, camera);
+        renderer.render(scene, camera);
     }
-    loader.load(url, place, undefined, () => {
+    loader.load(url, place, undefined, (error) => {
+        console.error(error);
+        canvas.dataset.state = 'error';
         canvas.dispatchEvent(new CustomEvent('glb-error'));
     });
+    canvas.dataset.state = 'loading';
 
     let running = true;
+    let dirty = true;
+    controls.addEventListener('change', () => {
+        dirty = true;
+    });
     function tick() {
         if (!running) return;
         requestAnimationFrame(tick);
         controls.update();
+        if (!dirty) return;
         resize(renderer, camera);
         renderer.render(scene, camera);
+        dirty = false;
     }
     resize(renderer, camera);
     tick();
@@ -243,7 +279,9 @@ function mountGlb(canvas, url) {
     });
     return {
         load(nextUrl) {
-            loader.load(nextUrl, place);
+            loader.load(nextUrl, place, undefined, (error) => {
+                console.error(error);
+            });
         }
     };
 }
@@ -255,8 +293,8 @@ async function boot() {
     const trecc = document.getElementById('trecc-canvas');
     const fallback = document.getElementById('trecc-fallback');
     const note = document.getElementById('trecc-note');
+    const switcher = document.getElementById('trecc-switch');
     if (!trecc) return;
-    trecc.addEventListener('glb-error', () => showFallback());
 
     const frame = trecc.parentElement;
     let viewer = null;
@@ -269,15 +307,45 @@ async function boot() {
     function showFallback() {
         trecc.hidden = true;
         if (fallback) fallback.hidden = false;
-        if (note) note.hidden = false;
+        if (note) {
+            note.hidden = false;
+            note.textContent = 'The shelter model did not load.';
+        }
     }
 
-    const found = await firstAvailable(GLB_CANDIDATES);
-    if (found) {
-        showModel();
-        viewer = mountGlb(trecc, found);
+    trecc.addEventListener('glb-ready', showModel);
+    trecc.addEventListener('glb-error', showFallback);
+
+    const available = [];
+    for (const model of TRECC_MODELS) {
+        if (await exists(model.url)) available.push(model);
+    }
+
+    if (available.length) {
+        const start = available.find((model) => model.url === 'Greenstowedreduced.glb') || available[0];
+        viewer = mountGlb(trecc, start.url);
+        if (switcher) {
+            switcher.querySelectorAll('button').forEach((button) => {
+                const known = available.some((model) => model.url === button.dataset.trecc);
+                button.hidden = !known;
+                button.setAttribute('aria-pressed', button.dataset.trecc === start.url ? 'true' : 'false');
+                button.addEventListener('click', () => {
+                    if (button.disabled || button.getAttribute('aria-pressed') === 'true') return;
+                    switcher.querySelectorAll('button').forEach((other) => {
+                        other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+                    });
+                    viewer.load(button.dataset.trecc);
+                });
+            });
+            trecc.addEventListener('glb-ready', () => {
+                switcher.querySelectorAll('button').forEach((button) => {
+                    if (!button.hidden) button.disabled = false;
+                });
+            }, { once: true });
+        }
     } else {
         showFallback();
+        if (note) note.textContent = 'Add the shelter files next to index.html.';
     }
 
     if (!frame) return;
@@ -289,7 +357,6 @@ async function boot() {
         const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
         if (!file || !/\.glb$/i.test(file.name)) return;
         const url = URL.createObjectURL(file);
-        showModel();
         if (!viewer) viewer = mountGlb(trecc, url);
         else viewer.load(url);
     });

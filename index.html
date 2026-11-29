@@ -268,10 +268,16 @@
             </div>
             <div class="project-scroller" id="project-scroller" tabindex="0" aria-label="Project slides. Use the arrow keys or scroll sideways.">
                 <article class="project-slide">
-                    <div class="slide-visual" id="trecc-frame">
-                        <canvas id="trecc-canvas" hidden aria-label="TRECC shelter, three-dimensional model"></canvas>
-                        <img id="trecc-fallback" src="picture%20of%20config.png" alt="TRECC shelter configurator showing a tan shelter, colour options, and a scale figure">
-                        <p id="trecc-note" class="model-note">Add <code>trecc.glb</code> next to <code>index.html</code>. You can also drop the file onto this frame.</p>
+                    <div class="trecc-block">
+                        <div class="trecc-viewer" id="trecc-frame">
+                            <canvas id="trecc-canvas" hidden aria-label="TRECC shelter. Drag to look around."></canvas>
+                            <img id="trecc-fallback" hidden src="picture%20of%20config.png" alt="TRECC shelter configurator showing a tan shelter, colour options, and a scale figure">
+                            <p id="trecc-note" class="trecc-status">Loading shelter</p>
+                        </div>
+                        <div class="trecc-modes" id="trecc-switch">
+                            <button type="button" data-trecc="Greenstowedreduced.glb" aria-pressed="true" disabled>Stowed</button>
+                            <button type="button" data-trecc="Greenmodelopen.glb" aria-pressed="false" disabled>Open</button>
+                        </div>
                     </div>
                     <div class="slide-copy">
                         <h3>Weatherhaven 3D Web Configurator</h3>
