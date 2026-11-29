@@ -158,6 +158,7 @@ function mountDistribution(canvas) {
     const controls = new OrbitControls(camera, canvas);
     controls.target.set(1.1, 1.2, 0);
     controls.enablePan = false;
+    controls.enableZoom = false;
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.rotateSpeed = 0.65;
@@ -228,6 +229,7 @@ function mountBridge(canvas) {
     const controls = new OrbitControls(camera, canvas);
     controls.target.set(0, 0.8, 0);
     controls.enablePan = false;
+    controls.enableZoom = false;
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.rotateSpeed = 0.65;
@@ -250,3 +252,135 @@ const distribution = document.getElementById('distribution-canvas');
 if (distribution) mountDistribution(distribution);
 const bridge = document.getElementById('bridge-canvas');
 if (bridge) mountBridge(bridge);
+
+const panels = [...document.querySelectorAll('.page-about main > section')];
+const dots = document.getElementById('reel-dots');
+
+function mountReel() {
+    if (panels.length < 2 || !dots) return;
+    let index = 0;
+    let shown = 0;
+    let frame = 0;
+    let busy = false;
+    let wheelLock = 0;
+
+    panels.forEach((panel) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = panel.dataset.label || '';
+        button.addEventListener('click', () => go(panels.indexOf(panel)));
+        dots.appendChild(button);
+    });
+    const buttons = [...dots.children];
+
+    function paint() {
+        panels.forEach((panel, i) => {
+            const delta = i - shown;
+            const distance = Math.min(Math.abs(delta), 1);
+            const frameEl = panel.querySelector('.about-frame, .story-pin');
+            panel.style.transform = `translate3d(0, ${(delta * 100).toFixed(3)}%, 0)`;
+            if (frameEl) {
+                frameEl.style.transform = `scale(${(1 - distance * 0.045).toFixed(4)})`;
+                frameEl.style.opacity = (1 - distance * 0.22).toFixed(3);
+            }
+            const copy = panel.querySelector('.story-copy');
+            const stage = panel.querySelector('.story-stage');
+            if (copy) copy.style.transform = `translate3d(0, ${(delta * 42).toFixed(1)}px, 0)`;
+            if (stage) stage.style.transform = `translate3d(0, ${(delta * -28).toFixed(1)}px, 0)`;
+        });
+        buttons.forEach((button, i) => {
+            const on = i === index;
+            button.classList.toggle('is-current', on);
+            button.setAttribute('aria-current', on ? 'true' : 'false');
+        });
+        document.body.classList.toggle('is-first-slide', index === 0);
+    }
+
+    function go(nextIndex) {
+        const target = Math.max(0, Math.min(panels.length - 1, nextIndex));
+        if (busy || target === index) return;
+        index = target;
+        if (reduced) {
+            shown = target;
+            paint();
+            return;
+        }
+        busy = true;
+        const start = shown;
+        const change = target - start;
+        const duration = 860 + Math.min(2, Math.abs(change) - 1) * 140;
+        const began = performance.now();
+        cancelAnimationFrame(frame);
+        function step(now) {
+            const t = Math.min(1, (now - began) / duration);
+            const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            shown = start + change * eased;
+            paint();
+            if (t < 1) frame = requestAnimationFrame(step);
+            else {
+                shown = target;
+                busy = false;
+                paint();
+            }
+        }
+        frame = requestAnimationFrame(step);
+    }
+
+    window.addEventListener('wheel', (event) => {
+        event.preventDefault();
+        const now = performance.now();
+        if (now < wheelLock || busy) return;
+        const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+        const delta = event.deltaY * scale;
+        if (Math.abs(delta) < 12) return;
+        wheelLock = now + 980;
+        go(index + (delta > 0 ? 1 : -1));
+    }, { passive: false });
+
+    window.addEventListener('keydown', (event) => {
+        const map = {
+            ArrowDown: 1,
+            PageDown: 1,
+            ' ': 1,
+            ArrowUp: -1,
+            PageUp: -1
+        };
+        if (event.key === 'Home') {
+            event.preventDefault();
+            go(0);
+            return;
+        }
+        if (event.key === 'End') {
+            event.preventDefault();
+            go(panels.length - 1);
+            return;
+        }
+        if (!(event.key in map) || event.repeat) return;
+        if (event.target.closest('input, textarea, a, button')) return;
+        event.preventDefault();
+        go(index + map[event.key]);
+    });
+
+    let touch = null;
+    window.addEventListener('touchstart', (event) => {
+        if (event.target.closest('canvas, a, button')) {
+            touch = null;
+            return;
+        }
+        const point = event.touches[0];
+        touch = { x: point.clientX, y: point.clientY };
+    }, { passive: true });
+    window.addEventListener('touchend', (event) => {
+        if (!touch) return;
+        const point = event.changedTouches[0];
+        const dx = point.clientX - touch.x;
+        const dy = point.clientY - touch.y;
+        touch = null;
+        if (Math.abs(dy) < 48 || Math.abs(dy) < Math.abs(dx)) return;
+        go(index + (dy < 0 ? 1 : -1));
+    }, { passive: true });
+
+    paint();
+}
+
+mountReel();

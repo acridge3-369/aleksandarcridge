@@ -28,25 +28,27 @@
     </nav>
 
     <main>
-        <section class="about-intro">
-            <p class="eyebrow">University of British Columbia · Electrical Engineering</p>
-            <h2 class="about-title">About Me</h2>
-            <p class="about-text">
-                I'm an Electrical Engineering student at the University of British Columbia with a passion for
-                <span class="highlight">power systems, circuit design, and embedded technology</span>. I thrive at the intersection of
-                <span class="highlight">technical design and practical implementation</span>, where engineering decisions directly impact real-world performance and sustainability.
-            </p>
-            <p class="about-text">
-                Whether it's developing industrial control systems, designing energy-efficient power infrastructure, or bridging hardware and software in embedded applications, I'm driven by solving complex problems that combine creativity with precision. My goal is to grow into a well-rounded engineer who contributes to smart, sustainable infrastructure and industrial design, delivering high-impact solutions that improve reliability, efficiency, and user experience across sectors.
-            </p>
-            <div class="about-links">
-                <a href="mailto:acridge3@gmail.com">acridge3@gmail.com</a>
-                <a href="tel:+16048319533">(604) 831-9533</a>
-                <a href="https://www.linkedin.com/in/aleksandar-cridge" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <section class="about-intro" data-label="About">
+            <div class="about-frame">
+                <p class="eyebrow">University of British Columbia · Electrical Engineering</p>
+                <h2 class="about-title">About Me</h2>
+                <p class="about-text">
+                    I'm an Electrical Engineering student at the University of British Columbia with a passion for
+                    <span class="highlight">power systems, circuit design, and embedded technology</span>. I thrive at the intersection of
+                    <span class="highlight">technical design and practical implementation</span>, where engineering decisions directly impact real-world performance and sustainability.
+                </p>
+                <p class="about-text">
+                    Whether it's developing industrial control systems, designing energy-efficient power infrastructure, or bridging hardware and software in embedded applications, I'm driven by solving complex problems that combine creativity with precision. My goal is to grow into a well-rounded engineer who contributes to smart, sustainable infrastructure and industrial design, delivering high-impact solutions that improve reliability, efficiency, and user experience across sectors.
+                </p>
+                <div class="about-links">
+                    <a href="mailto:acridge3@gmail.com">acridge3@gmail.com</a>
+                    <a href="tel:+16048319533">(604) 831-9533</a>
+                    <a href="https://www.linkedin.com/in/aleksandar-cridge" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </div>
             </div>
         </section>
 
-        <section class="story" id="distribution">
+        <section class="story" id="distribution" data-label="Distribution">
             <div class="story-pin">
                 <div class="story-copy">
                     <p class="eyebrow">Distribution</p>
@@ -60,7 +62,7 @@
             </div>
         </section>
 
-        <section class="story" id="power-systems">
+        <section class="story" id="power-systems" data-label="Power systems">
             <div class="story-pin">
                 <div class="story-stage power-stage">
                     <canvas id="motor-canvas" aria-label="Brushless motor with three stator coils and four rotor poles on a wooden plank. Drag to look around."></canvas>
@@ -74,7 +76,7 @@
             </div>
         </section>
 
-        <section class="story" id="bridge">
+        <section class="story" id="bridge" data-label="Enterprise">
             <div class="story-pin">
                 <div class="story-copy">
                     <p class="eyebrow">Enterprise</p>
@@ -88,6 +90,9 @@
             </div>
         </section>
     </main>
+
+    <nav class="reel-dots" id="reel-dots" aria-label="Sections"></nav>
+    <p class="reel-hint">Scroll</p>
 
     <script type="module" src="motor.js"></script>
     <script type="module" src="home.js"></script>

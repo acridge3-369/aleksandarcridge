@@ -74,6 +74,7 @@ function mountMotor(canvas) {
 
     const controls = new OrbitControls(camera, canvas);
     controls.enablePan = false;
+    controls.enableZoom = !document.body.classList.contains('page-about');
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.autoRotate = !reduced;
