@@ -7,6 +7,9 @@ const next = document.getElementById('project-next');
 let index = 0;
 let wheelLock = 0;
 let scrollingTo = null;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const slideMs = 420;
+let slideFrame = 0;
 
 function paint() {
     if (count) count.textContent = `${index + 1} / ${cards.length}`;
@@ -21,9 +24,31 @@ function go(nextIndex) {
     index = Math.max(0, Math.min(cards.length - 1, nextIndex));
     scrollingTo = index;
     cards[index]?.classList.add('is-current');
-    deck.scrollLeft = cards[index].offsetLeft;
-    scrollingTo = null;
+    const left = cards[index].offsetLeft;
     paint();
+    const start = deck.scrollLeft;
+    const change = left - start;
+    if (reducedMotion || Math.abs(change) < 1) {
+        deck.scrollLeft = left;
+        scrollingTo = null;
+        deck.classList.remove('is-sliding');
+        return;
+    }
+    const began = performance.now();
+    cancelAnimationFrame(slideFrame);
+    deck.classList.add('is-sliding');
+    function step(now) {
+        const t = Math.min(1, (now - began) / slideMs);
+        const eased = 1 - Math.pow(1 - t, 3);
+        deck.scrollLeft = start + change * eased;
+        if (t < 1) slideFrame = requestAnimationFrame(step);
+        else {
+            deck.scrollLeft = left;
+            deck.classList.remove('is-sliding');
+            scrollingTo = null;
+        }
+    }
+    slideFrame = requestAnimationFrame(step);
 }
 
 if (deck && cards.length) {
@@ -67,11 +92,11 @@ if (deck && cards.length) {
         }
         if (event.deltaY > 12 && index < cards.length - 1) {
             event.preventDefault();
-            wheelLock = now + 420;
+            wheelLock = now + slideMs + 40;
             go(index + 1);
         } else if (event.deltaY < -12 && index > 0) {
             event.preventDefault();
-            wheelLock = now + 420;
+            wheelLock = now + slideMs + 40;
             go(index - 1);
         }
     }, { passive: false });

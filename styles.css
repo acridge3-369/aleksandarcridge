@@ -1393,6 +1393,8 @@ body.is-first-slide .reel-hint {
     overscroll-behavior-x: contain;
 }
 
+.deck.is-sliding { scroll-snap-type: none; }
+
 .deck-card {
     flex: 0 0 100%;
     height: 100vh;
