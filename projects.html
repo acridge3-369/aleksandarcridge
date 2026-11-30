@@ -23,7 +23,6 @@
             <div class="nav-buttons">
                 <a href="index.html" class="nav-button">About</a>
                 <a href="projects.html" class="nav-button is-current">Projects</a>
-                <a href="capstone.html" class="nav-button">Capstone</a>
                 <a href="project-entry.html" class="nav-button">Project Entry</a>
                 <a href="reflection.html" class="nav-button">Reflection</a>
                 <a href="resume.html" class="nav-button">Resume</a>
@@ -44,7 +43,7 @@
                         <img src="picture%20of%20config.png" alt="TRECC shelter configurator showing a tan shelter, colour options, and a scale figure">
                     </div>
                 </div>
-                <span class="visual-cue">Photo</span>
+                <button type="button" class="visual-cue">Photo</button>
             </div>
             <div class="deck-copy">
                 <p class="meta">July 2025 – October 2025</p>
@@ -149,9 +148,16 @@
     </div>
 
     <div class="deck-hud">
-        <button type="button" id="project-prev" aria-label="Previous project">←</button>
-        <span id="project-count">1 / 6</span>
-        <button type="button" id="project-next" aria-label="Next project">→</button>
+        <button type="button" id="project-prev" aria-label="Previous project">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="deck-hud-label">
+            <span id="project-name">Weatherhaven 3D Web Configurator</span>
+            <span id="project-count">1 / 6</span>
+        </p>
+        <button type="button" id="project-next" aria-label="Next project">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
     </div>
 
     <script type="module" src="motor.js"></script>

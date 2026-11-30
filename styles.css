@@ -1524,14 +1524,23 @@ body.is-first-slide .reel-hint {
     z-index: 3;
     left: 0.8rem;
     bottom: 0.8rem;
-    padding: 0.28rem 0.55rem;
-    background: rgba(255, 255, 255, 0.92);
+    padding: 0.42rem 0.75rem;
+    background: rgba(255, 255, 255, 0.94);
     color: var(--text-primary);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    pointer-events: none;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+}
+
+.visual-cue:hover,
+.visual-cue:focus-visible {
+    background: var(--text-primary);
+    color: white;
 }
 
 .page-projects .trecc-viewer,
@@ -1570,31 +1579,71 @@ body.is-first-slide .reel-hint {
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 0.55rem;
-    background: rgba(255, 255, 255, 0.92);
+    gap: 0.35rem;
+    max-width: calc(100% - 1.5rem);
+    background: rgba(255, 255, 255, 0.94);
     border: 1px solid var(--border);
-    padding: 0.3rem 0.35rem 0.3rem 0.85rem;
+    border-radius: 999px;
+    padding: 0.35rem;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
 }
 
-.deck-hud span {
+.deck-hud-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 0.85rem;
+    line-height: 1.15;
+}
+
+#project-name {
+    max-width: 16rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+#project-count {
     font-variant-numeric: tabular-nums;
-    font-size: 0.85rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
     color: var(--text-muted);
-    min-width: 3rem;
-    text-align: center;
 }
 
 .deck-hud button {
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2.65rem;
+    height: 2.65rem;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
     border: 0;
-    border-left: 1px solid var(--border);
-    background: transparent;
-    font-size: 1.05rem;
+    border-radius: 50%;
+    background: var(--text-primary);
+    color: white;
     cursor: pointer;
 }
 
-.deck-hud button:disabled { opacity: 0.3; cursor: default; }
+.deck-hud button svg {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.deck-hud button:hover:not(:disabled),
+.deck-hud button:focus-visible:not(:disabled) {
+    background: var(--accent);
+}
+
+.deck-hud button:disabled {
+    background: #e6ebf0;
+    color: #8b97a3;
+    cursor: default;
+}
 
 @media (max-width: 860px) {
     .nav-container { padding-left: 1rem; padding-right: 1rem; flex-wrap: wrap; row-gap: 0.35rem; }
@@ -1662,6 +1711,19 @@ body.is-first-slide .reel-hint {
 
     .deck-copy h2,
     .capstone-page h2 { font-size: 1.6rem; }
+    #project-name { max-width: 34vw; }
+    .page-projects .deck-card {
+        grid-template-rows: auto minmax(0, 1fr);
+        align-items: stretch;
+        align-content: stretch;
+        padding-bottom: 5.6rem;
+    }
+    .page-projects .deck-copy {
+        min-height: 0;
+        height: 100%;
+        overflow: auto;
+        padding-bottom: 0.4rem;
+    }
 }
 
 @media (max-width: 480px) {

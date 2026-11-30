@@ -1,6 +1,7 @@
 const deck = document.getElementById('deck');
 const cards = deck ? [...deck.querySelectorAll('.deck-card')] : [];
 const count = document.getElementById('project-count');
+const name = document.getElementById('project-name');
 const prev = document.getElementById('project-prev');
 const next = document.getElementById('project-next');
 let index = 0;
@@ -10,6 +11,7 @@ const pointer = new WeakMap();
 
 function paint() {
     if (count) count.textContent = `${index + 1} / ${cards.length}`;
+    if (name) name.textContent = cards[index]?.querySelector('h2')?.textContent || '';
     if (prev) prev.disabled = index === 0;
     if (next) next.disabled = index === cards.length - 1;
 }
@@ -144,16 +146,24 @@ if (deck && cards.length) {
 
 document.querySelectorAll('[data-flip]').forEach((visual) => {
     const cue = visual.querySelector('.visual-cue');
+    function setOpen(open) {
+        visual.classList.toggle('is-open', open);
+        if (cue) cue.textContent = open ? 'Model' : 'Photo';
+    }
     let start = null;
     visual.addEventListener('pointerdown', (event) => {
+        if (event.target.closest('.visual-cue')) return;
         start = { x: event.clientX, y: event.clientY };
     });
     visual.addEventListener('pointerup', (event) => {
-        if (!start) return;
+        if (!start || event.target.closest('.visual-cue')) return;
         const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
         start = null;
         if (moved > 8) return;
-        const open = visual.classList.toggle('is-open');
-        if (cue) cue.textContent = open ? 'Visual' : 'Photo';
+        setOpen(!visual.classList.contains('is-open'));
+    });
+    cue?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setOpen(!visual.classList.contains('is-open'));
     });
 });
