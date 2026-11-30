@@ -32,18 +32,10 @@
 
     <div class="deck" id="deck" tabindex="0">
         <article class="deck-card">
-            <div class="deck-visual" data-flip>
-                <div class="visual-spin">
-                    <div class="visual-front trecc-viewer" id="trecc-frame">
-                        <canvas id="trecc-canvas" hidden aria-label="Closed TRECC shelter. Drag to look around. Click for the photograph."></canvas>
-                        <img id="trecc-fallback" hidden src="picture%20of%20config.png" alt="">
-                        <p id="trecc-note" class="trecc-status">Loading shelter</p>
-                    </div>
-                    <div class="visual-back">
-                        <img src="picture%20of%20config.png" alt="TRECC shelter configurator showing a tan shelter, colour options, and a scale figure">
-                    </div>
-                </div>
-                <button type="button" class="visual-cue">Photo</button>
+            <div class="deck-visual trecc-viewer" id="trecc-frame">
+                <canvas id="trecc-canvas" hidden aria-label="Closed TRECC shelter. Drag to look around."></canvas>
+                <img id="trecc-fallback" hidden src="picture%20of%20config.png" alt="">
+                <p id="trecc-note" class="trecc-status">Loading shelter</p>
             </div>
             <div class="deck-copy">
                 <p class="meta">July 2025 – October 2025</p>

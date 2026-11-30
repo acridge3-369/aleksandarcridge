@@ -78,27 +78,3 @@ if (deck && cards.length) {
 
     paint();
 }
-
-document.querySelectorAll('[data-flip]').forEach((visual) => {
-    const cue = visual.querySelector('.visual-cue');
-    function setOpen(open) {
-        visual.classList.toggle('is-open', open);
-        if (cue) cue.textContent = open ? 'Model' : 'Photo';
-    }
-    let start = null;
-    visual.addEventListener('pointerdown', (event) => {
-        if (event.target.closest('.visual-cue')) return;
-        start = { x: event.clientX, y: event.clientY };
-    });
-    visual.addEventListener('pointerup', (event) => {
-        if (!start || event.target.closest('.visual-cue')) return;
-        const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
-        start = null;
-        if (moved > 8) return;
-        setOpen(!visual.classList.contains('is-open'));
-    });
-    cue?.addEventListener('click', (event) => {
-        event.stopPropagation();
-        setOpen(!visual.classList.contains('is-open'));
-    });
-});
