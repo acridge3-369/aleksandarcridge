@@ -1422,34 +1422,6 @@ body.is-first-slide .reel-hint {
 
 .deck-visual:not([data-flip]) { overflow: hidden; }
 
-.deck-visual::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, 0.38), transparent 58%);
-    opacity: 0;
-    transition: opacity 0.35s ease;
-}
-
-.deck-card:hover .deck-visual::after { opacity: 1; }
-
-.deck-card.is-settled .deck-visual:not([data-flip])::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
-    animation: card-sheen 0.9s ease;
-}
-
-@keyframes card-sheen {
-    from { transform: translateX(-130%); }
-    to { transform: translateX(130%); }
-}
-
 .deck-visual[data-flip] { cursor: pointer; }
 
 .deck-visual > img {
@@ -1742,5 +1714,4 @@ body.is-first-slide .reel-hint {
     .deck { scroll-behavior: auto; }
     .visual-spin { transition: none; }
     .reel-hint { transition: none; }
-    .deck-card.is-settled .deck-visual:not([data-flip])::before { animation: none; }
 }
