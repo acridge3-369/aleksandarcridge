@@ -1158,6 +1158,10 @@ input[type="checkbox"] {
     padding: 6.2rem 5.5rem 2.6rem 7vw;
 }
 
+@media (max-width: 1100px) and (min-width: 861px) {
+    .about-intro { padding-bottom: 6.2rem; }
+}
+
 .about-frame {
     height: auto;
     max-height: 100%;
@@ -1294,14 +1298,18 @@ input[type="checkbox"] {
 .reel-hint {
     position: fixed;
     left: 50%;
-    bottom: 1.15rem;
+    bottom: 1.2rem;
     z-index: 90;
     transform: translateX(-50%);
     margin: 0;
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    color: var(--text-secondary);
+    padding: 0.55rem 1.15rem 0.7rem;
+    border-radius: 999px;
+    background: var(--text-primary);
+    color: #fff;
+    box-shadow: var(--shadow);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     pointer-events: none;
     opacity: 0;
     white-space: nowrap;
@@ -1311,11 +1319,11 @@ input[type="checkbox"] {
 .reel-hint::after {
     content: "";
     display: block;
-    width: 7px;
-    height: 7px;
+    width: 9px;
+    height: 9px;
     margin: 0.28rem auto 0;
-    border-right: 1.6px solid currentColor;
-    border-bottom: 1.6px solid currentColor;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
     transform: rotate(45deg);
 }
 
@@ -1602,7 +1610,7 @@ body.is-first-slide .reel-hint {
         height: 8px;
     }
 
-    .reel-hint { bottom: 2.35rem; font-size: 0.72rem; }
+    .reel-hint { bottom: 2.55rem; font-size: 0.9rem; padding: 0.45rem 0.9rem 0.58rem; }
 
     .about-stage,
     .capstone-stage,
