@@ -16,7 +16,6 @@
     --accent: #0f766e;
     --accent-hover: #115e59;
     --accent-light: #d7f3ee;
-    --highlight: #dff6f3;
     --border: #e2e8ee;
     --border-light: #edf1f5;
     --shadow-sm: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
@@ -194,14 +193,6 @@ body.page-about {
     color: var(--text-secondary);
     line-height: 1.75;
     margin-bottom: 1rem;
-}
-
-.highlight {
-    background: var(--highlight);
-    padding: 0.05rem 0.28rem;
-    border-radius: 4px;
-    color: #115e59;
-    font-weight: 600;
 }
 
 .resume-button,
@@ -1194,10 +1185,6 @@ input[type="checkbox"] {
     object-fit: cover;
     border-radius: 22px;
     box-shadow: var(--shadow);
-}
-
-.about-intro .highlight {
-    white-space: normal;
 }
 
 .about-intro .about-title {
