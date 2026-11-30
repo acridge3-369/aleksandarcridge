@@ -17,7 +17,12 @@ function paint() {
 }
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const glideMs = 1320;
 let glideFrame = 0;
+
+function settle(card) {
+    cards.forEach((item) => item.classList.toggle('is-settled', item === card));
+}
 
 function go(nextIndex) {
     if (!cards.length) return;
@@ -27,25 +32,28 @@ function go(nextIndex) {
     cards[index]?.classList.add('is-current');
     const left = cards[index].offsetLeft;
     paint();
-    if (reducedMotion) {
+    if (reducedMotion || Math.abs(left - deck.scrollLeft) < 1) {
         deck.scrollLeft = left;
         scrollingTo = null;
+        settle(cards[index]);
         return;
     }
     const start = deck.scrollLeft;
     const change = left - start;
-    const duration = 980;
     const began = performance.now();
     cancelAnimationFrame(glideFrame);
     deck.classList.add('is-gliding');
+    cards.forEach((item) => item.classList.remove('is-settled'));
     function step(now) {
-        const t = Math.min(1, (now - began) / duration);
-        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const t = Math.min(1, (now - began) / glideMs);
+        const eased = -(Math.cos(Math.PI * t) - 1) / 2;
         deck.scrollLeft = start + change * eased;
         if (t < 1) glideFrame = requestAnimationFrame(step);
         else {
+            deck.scrollLeft = left;
             deck.classList.remove('is-gliding');
             scrollingTo = null;
+            settle(cards[index]);
         }
     }
     glideFrame = requestAnimationFrame(step);
@@ -58,30 +66,30 @@ if (deck && cards.length) {
     const followed = cards.map(() => ({ shift: 0, ax: 0, ay: 0 }));
     function follow() {
         const width = deck.clientWidth || 1;
-        const mix = reducedMotion ? 1 : 0.14;
         cards.forEach((card, i) => {
             const shift = (card.offsetLeft - deck.scrollLeft) / width;
             const aim = pointer.get(card) || { x: 0, y: 0 };
             const state = followed[i];
-            const ease = reducedMotion ? 1 : (card.querySelector('.deck-visual[data-flip]') ? 0.28 : mix);
-            state.shift += (shift - state.shift) * ease;
-            state.ax += (aim.x - state.ax) * mix;
-            state.ay += (aim.y - state.ay) * mix;
+            state.shift = shift;
+            const tilt = reducedMotion ? 1 : 0.16;
+            state.ax += (aim.x - state.ax) * tilt;
+            state.ay += (aim.y - state.ay) * tilt;
             const amount = Math.min(Math.abs(state.shift), 1);
             const visual = card.querySelector('.deck-visual');
             const copy = card.querySelector('.deck-copy');
             if (visual) {
                 visual.style.setProperty('--mx', `${(50 + state.ax * 46).toFixed(1)}%`);
                 visual.style.setProperty('--my', `${(42 + state.ay * 40).toFixed(1)}%`);
+                visual.style.opacity = (1 - amount * 0.16).toFixed(3);
                 if (visual.hasAttribute('data-flip')) {
-                    visual.style.transform = `translate3d(${(state.shift * -24).toFixed(1)}px, 0, 0)`;
+                    visual.style.transform = `translate3d(${(state.shift * -16).toFixed(1)}px, 0, 0)`;
                 } else {
-                    visual.style.transform = `translate3d(${(state.shift * -42).toFixed(1)}px, 0, 0) rotateY(${(state.shift * -7 + state.ax * 4.5).toFixed(2)}deg) rotateX(${(state.ay * -3.5).toFixed(2)}deg) scale(${(1 - amount * 0.045).toFixed(3)})`;
+                    visual.style.transform = `translate3d(${(state.shift * -20).toFixed(1)}px, 0, 0) rotateY(${(state.shift * -2.6 + state.ax * 3).toFixed(2)}deg) rotateX(${(state.ay * -2.2).toFixed(2)}deg)`;
                 }
             }
             if (copy) {
-                copy.style.opacity = (1 - amount * 0.28).toFixed(3);
-                copy.style.transform = `translate3d(${(state.shift * 28 + state.ax * -8).toFixed(1)}px, 0, 0)`;
+                copy.style.opacity = (1 - amount * 0.34).toFixed(3);
+                copy.style.transform = `translate3d(${(state.shift * 14).toFixed(1)}px, 0, 0)`;
             }
         });
         requestAnimationFrame(follow);
@@ -102,6 +110,7 @@ if (deck && cards.length) {
     }, { passive: true });
 
     cards[0]?.classList.add('is-current');
+    settle(cards[0]);
     cards.forEach((card) => {
         card.addEventListener('pointermove', (event) => {
             const rect = card.getBoundingClientRect();
@@ -137,11 +146,11 @@ if (deck && cards.length) {
         }
         if (event.deltaY > 12 && index < cards.length - 1) {
             event.preventDefault();
-            wheelLock = now + 1040;
+            wheelLock = now + glideMs + 80;
             go(index + 1);
         } else if (event.deltaY < -12 && index > 0) {
             event.preventDefault();
-            wheelLock = now + 1040;
+            wheelLock = now + glideMs + 80;
             go(index - 1);
         }
     }, { passive: false });
