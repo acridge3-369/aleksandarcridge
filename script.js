@@ -63,7 +63,8 @@ if (deck && cards.length) {
             const shift = (card.offsetLeft - deck.scrollLeft) / width;
             const aim = pointer.get(card) || { x: 0, y: 0 };
             const state = followed[i];
-            state.shift += (shift - state.shift) * mix;
+            const ease = reducedMotion ? 1 : (card.querySelector('.deck-visual[data-flip]') ? 0.28 : mix);
+            state.shift += (shift - state.shift) * ease;
             state.ax += (aim.x - state.ax) * mix;
             state.ay += (aim.y - state.ay) * mix;
             const amount = Math.min(Math.abs(state.shift), 1);
@@ -72,7 +73,11 @@ if (deck && cards.length) {
             if (visual) {
                 visual.style.setProperty('--mx', `${(50 + state.ax * 46).toFixed(1)}%`);
                 visual.style.setProperty('--my', `${(42 + state.ay * 40).toFixed(1)}%`);
-                visual.style.transform = `translate3d(${(state.shift * -42).toFixed(1)}px, 0, 0) rotateY(${(state.shift * -7 + state.ax * 4.5).toFixed(2)}deg) rotateX(${(state.ay * -3.5).toFixed(2)}deg) scale(${(1 - amount * 0.045).toFixed(3)})`;
+                if (visual.hasAttribute('data-flip')) {
+                    visual.style.transform = `translate3d(${(state.shift * -24).toFixed(1)}px, 0, 0)`;
+                } else {
+                    visual.style.transform = `translate3d(${(state.shift * -42).toFixed(1)}px, 0, 0) rotateY(${(state.shift * -7 + state.ax * 4.5).toFixed(2)}deg) rotateX(${(state.ay * -3.5).toFixed(2)}deg) scale(${(1 - amount * 0.045).toFixed(3)})`;
+                }
             }
             if (copy) {
                 copy.style.opacity = (1 - amount * 0.28).toFixed(3);

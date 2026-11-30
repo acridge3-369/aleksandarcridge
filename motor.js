@@ -204,10 +204,10 @@ function mountShelter(canvas) {
     const controls = new OrbitControls(camera, canvas);
     controls.enablePan = false;
     controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.rotateSpeed = 0.7;
+    controls.dampingFactor = 0.045;
+    controls.rotateSpeed = 0.45;
     controls.autoRotate = !reduced;
-    controls.autoRotateSpeed = 0.6;
+    controls.autoRotateSpeed = 0.28;
     controls.minPolarAngle = 0.25;
     controls.maxPolarAngle = Math.PI * 0.48;
 
@@ -232,6 +232,7 @@ function mountShelter(canvas) {
         frameObject(camera, controls, model);
         canvas.dataset.state = 'ready';
         canvas.hidden = false;
+        requestAnimationFrame(() => canvas.classList.add('is-shown'));
         const note = document.getElementById('trecc-note');
         if (note) note.hidden = true;
         dirty = true;

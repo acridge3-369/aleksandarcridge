@@ -1476,7 +1476,7 @@ body.is-first-slide .reel-hint {
     position: absolute;
     inset: 0;
     transform-style: preserve-3d;
-    transition: transform 0.75s cubic-bezier(0.77, 0, 0.18, 1);
+    transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .deck-visual.is-open .visual-spin { transform: rotateY(180deg); }
@@ -1552,7 +1552,14 @@ body.is-first-slide .reel-hint {
     border-radius: 0;
 }
 
-#trecc-canvas { cursor: grab; touch-action: none; }
+#trecc-canvas {
+    cursor: grab;
+    touch-action: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+#trecc-canvas.is-shown { opacity: 1; }
 #trecc-canvas:active,
 .about-stage canvas:active,
 .capstone-stage canvas:active { cursor: grabbing; }
