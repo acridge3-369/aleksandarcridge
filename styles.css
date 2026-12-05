@@ -1204,6 +1204,15 @@ input[type="checkbox"] {
     margin-bottom: 0.5rem;
 }
 
+@media (max-height: 920px) and (min-width: 1101px) {
+    .about-intro {
+        padding-top: 5.45rem;
+        padding-bottom: 2.85rem;
+    }
+    .about-intro .about-title { margin-bottom: 0.4rem; }
+    .about-intro .about-text { line-height: 1.42; margin-bottom: 0.28rem; }
+}
+
 .about-intro .about-title span {
     display: block;
 }
@@ -1297,39 +1306,53 @@ input[type="checkbox"] {
 
 .reel-hint {
     position: fixed;
-    left: 50%;
-    bottom: 1.35rem;
+    left: 7vw;
+    right: 5.5rem;
+    bottom: 1.15rem;
     z-index: 90;
-    transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.9rem;
     margin: 0;
-    padding: 0.48rem 0.8rem 0.48rem 0.95rem;
-    border-radius: 999px;
-    background: #fff;
-    color: var(--text-primary);
-    border: 1px solid #cfd8e0;
-    box-shadow: 0 10px 24px -18px rgba(16, 24, 40, 0.6);
-    font-size: 0.84rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
     line-height: 1;
     pointer-events: none;
     opacity: 0;
-    white-space: nowrap;
     transition: opacity 0.35s ease;
 }
 
+.reel-hint::before,
 .reel-hint::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.45;
+}
+
+.reel-hint span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: none;
+    white-space: nowrap;
+}
+
+.reel-hint span::after {
     content: "";
     width: 6px;
     height: 6px;
     margin-bottom: 2px;
-    border-right: 1.6px solid currentColor;
-    border-bottom: 1.6px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
     transform: rotate(45deg);
-    flex: none;
 }
 
 body.is-first-slide .reel-hint {
@@ -1615,7 +1638,7 @@ body.is-first-slide .reel-hint {
         height: 8px;
     }
 
-    .reel-hint { bottom: 2.65rem; font-size: 0.8rem; padding: 0.42rem 0.7rem 0.42rem 0.82rem; }
+    .reel-hint { left: 1.2rem; right: 1.2rem; bottom: 2.55rem; font-size: 0.76rem; gap: 0.65rem; }
 
     .about-stage,
     .capstone-stage,
