@@ -634,8 +634,8 @@ function mountReel() {
             }
             const copy = panel.querySelector('.story-copy');
             const stage = panel.querySelector('.story-stage');
-            if (copy) copy.style.transform = `translate3d(0, ${(delta * 42).toFixed(1)}px, 0)`;
-            if (stage) stage.style.transform = `translate3d(0, ${(delta * -28).toFixed(1)}px, 0)`;
+            if (copy) copy.style.transform = 'none';
+            if (stage) stage.style.transform = 'none';
         });
         buttons.forEach((button, i) => {
             const on = i === index;
