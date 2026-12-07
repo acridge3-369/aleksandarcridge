@@ -1355,9 +1355,9 @@ input[type="checkbox"] {
     display: block;
 }
 
-.dist-stage { background: #e7eef3; }
-.bridge-stage { background: #f4f6f8; }
-.defence-stage { background: #e4e6dc; }
+.dist-stage { background: #1c242e; }
+.bridge-stage { background: #1c222b; }
+.defence-stage { background: #1e241c; }
 .dist-stage canvas,
 .bridge-stage canvas,
 .defence-stage canvas { cursor: grab; touch-action: none; }
