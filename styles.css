@@ -42,7 +42,7 @@ body.page-about {
     height: 100dvh;
     overflow: hidden;
     touch-action: none;
-    background: #f7f6f3;
+    background: #f3f1eb;
 }
 
 ::selection {
@@ -123,7 +123,7 @@ body.page-about {
 }
 
 .page-about .nav-header {
-    background: rgba(247, 246, 243, 0.8);
+    background: rgba(243, 241, 235, 0.82);
     border-bottom-color: transparent;
 }
 
@@ -1187,55 +1187,60 @@ input[type="checkbox"] {
 
 .about-intro {
     min-height: 0;
-    background: #f7f6f3;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 38vw);
-    grid-template-rows: minmax(0, 1fr);
-    align-items: stretch;
-    gap: 0;
+    background: #f3f1eb;
+    display: block;
     padding: 0;
 }
 
 .about-frame {
-    height: calc(100% - 3.25rem);
+    height: calc(100% - 3.4rem);
     max-height: none;
-    align-self: start;
     min-height: 0;
-    max-width: 46rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: safe center;
-    padding: 6.6rem 3.2rem 1.2rem 6.5vw;
+    max-width: none;
+    display: block;
+    padding: 5.8rem 6.5vw 0.6rem;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
 }
 
 .about-portrait {
-    display: flex;
-    align-items: stretch;
-    justify-content: stretch;
-    align-self: end;
-    height: calc(100% - 4.6rem);
-    min-height: 0;
-    background: #e4d07a;
+    position: relative;
+    float: right;
+    width: min(34vw, 390px);
+    margin: 0.2rem 0 0.8rem 2rem;
+    background: none;
+    shape-outside: margin-box;
+}
+
+.about-portrait::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 14px -14px -14px 14px;
+    border: 1.5px solid var(--accent);
+    pointer-events: none;
 }
 
 .about-portrait img {
+    position: relative;
+    z-index: 1;
+    display: block;
     width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
+    height: auto;
+    aspect-ratio: 1;
     object-fit: cover;
-    object-position: center 22%;
+    object-position: center 18%;
     border-radius: 0;
     box-shadow: none;
 }
 
 .about-intro .about-title {
-    font-size: clamp(2.15rem, 4.2vw, 3.4rem);
-    letter-spacing: -0.05em;
-    line-height: 1.02;
-    margin-bottom: 0.65rem;
+    font-size: clamp(3.4rem, 6.6vw, 6.4rem);
+    letter-spacing: -0.07em;
+    line-height: 0.86;
+    margin-bottom: 0.85rem;
+    max-width: none;
 }
 
 .about-intro .about-text {
@@ -1245,19 +1250,21 @@ input[type="checkbox"] {
 }
 
 @media (max-width: 1100px) and (min-width: 861px) {
-    .about-intro { grid-template-columns: minmax(0, 1fr) minmax(220px, 34vw); }
-    .about-frame { height: calc(100% - 5.4rem); }
-    .reel-hint { right: calc(34vw + 1.5rem); }
+    .about-portrait { width: min(30vw, 280px); }
+    .about-intro .about-title { font-size: clamp(2.8rem, 5.2vw, 4.2rem); }
+}
+
+@media (max-height: 860px) and (min-width: 861px) {
+    .about-frame { padding-top: 5.3rem; }
+    .about-intro .about-text { line-height: 1.4; margin-bottom: 0.3rem; }
+    .about-portrait { width: min(30vw, 340px); }
 }
 
 @media (max-height: 800px) and (min-width: 861px) {
-    .about-frame { height: calc(100% - 5.4rem); }
-}
-
-@media (max-height: 920px) and (min-width: 1101px) {
-    .about-frame { padding-top: 5.5rem; padding-bottom: 0.8rem; }
-    .about-intro .about-title { margin-bottom: 0.4rem; }
-    .about-intro .about-text { line-height: 1.42; margin-bottom: 0.28rem; }
+    .about-frame { height: calc(100% - 4rem); }
+    .about-intro .about-title { margin-bottom: 0.4rem; font-size: clamp(2.7rem, 4.8vw, 4.2rem); }
+    .about-intro .about-text { line-height: 1.32; margin-bottom: 0.18rem; }
+    .about-portrait { width: min(24vw, 260px); }
 }
 
 .about-intro .about-title span {
@@ -1354,7 +1361,7 @@ input[type="checkbox"] {
 .reel-hint {
     position: fixed;
     left: 6.5vw;
-    right: calc(38vw + 2.4rem);
+    right: 6.5vw;
     bottom: 1.35rem;
     z-index: 90;
     display: flex;
@@ -1655,31 +1662,32 @@ body.is-first-slide .reel-hint {
     .page-about .nav-buttons { gap: 0.9rem; }
     .page-about .nav-button { font-size: 0.82rem; }
 
-    .about-intro { display: block; padding: 9rem 1.2rem 2.4rem; background: #f7f6f3; }
+    .about-intro { display: block; padding: 9rem 1.2rem 2.4rem; background: #f3f1eb; gap: 0; }
     .deck-card,
     .capstone-page,
     #resume,
     .note-page { padding-top: 9rem; }
-    .about-frame { height: calc(100% - 4.6rem); max-height: none; align-self: auto; padding: 0 112px 0.4rem 0; }
+    .about-frame { height: calc(100% - 4.6rem); max-height: none; display: block; padding: 0 0 0.4rem; }
     .about-portrait {
-        position: absolute;
-        top: 9.15rem;
-        right: 1.05rem;
-        width: 104px;
+        position: relative;
+        float: right;
+        top: auto;
+        right: auto;
+        width: 112px;
         height: auto;
-        align-self: auto;
+        margin: 0.15rem 0 0.5rem 0.85rem;
+        shape-outside: margin-box;
     }
-    .about-portrait { background: none; }
+    .about-portrait::before { inset: 6px -6px -6px 6px; }
     .about-portrait img {
-        width: 104px;
+        width: 112px;
         height: auto;
         aspect-ratio: 1;
         object-fit: cover;
-        border-radius: 4px;
     }
     .about-intro .eyebrow,
     .about-intro .about-title { padding-right: 0; }
-    .about-intro .about-title { font-size: 2.15rem; margin-bottom: 0.55rem; }
+    .about-intro .about-title { font-size: 2.45rem; margin-bottom: 0.55rem; max-width: none; line-height: 0.9; }
     .about-text { font-size: 0.98rem; line-height: 1.55; margin-bottom: 0.65rem; }
 
     .story-pin { padding: 8.8rem 1.2rem 2.8rem; }
@@ -1735,11 +1743,11 @@ body.is-first-slide .reel-hint {
 }
 
 @media (max-width: 860px) and (max-height: 720px) {
-    .about-intro { padding: 8.8rem 1.05rem 2.15rem; }
-    .about-frame { padding-right: 80px; }
-    .about-portrait { top: 8.9rem; right: 0.85rem; width: 72px; }
-    .about-portrait img { width: 72px; height: auto; border-radius: 4px; }
-    .about-intro .about-title { font-size: 1.8rem; }
+    .about-intro { padding: 0; }
+    .about-frame { padding: 5.1rem 1.05rem 0.3rem; height: calc(100% - 4rem); }
+    .about-portrait { width: 84px; margin: 0 0 0.35rem 0.6rem; }
+    .about-portrait img { width: 84px; border-radius: 0; }
+    .about-intro .about-title { font-size: 1.9rem; }
     .about-text { font-size: 0.9rem; line-height: 1.42; margin-bottom: 0.4rem; }
     .story-pin { padding: 8.6rem 1.05rem 2.3rem; gap: 0.5rem; }
     .story-stage { height: 30vh; min-height: 150px; }
