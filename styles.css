@@ -76,11 +76,21 @@ body.page-about {
 }
 
 .nav-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
     font-size: 1.05rem;
     font-weight: 700;
     color: var(--text-primary);
     letter-spacing: -0.03em;
     text-decoration: none;
+}
+
+.four-c {
+    width: 1.85em;
+    height: 1.85em;
+    flex: none;
+    display: block;
 }
 
 .nav-buttons {
