@@ -177,6 +177,31 @@
                     </div>
                     <p class="challenge-aim">This process taught me the importance of balancing ideal engineering objectives with practical equipment limitations.</p>
                 </article>
+                <article class="concept-step" id="conceptual">
+                    <h3><span class="step-index">04</span>Developing the Conceptual Design</h3>
+                    <p>Following the establishment of the electrical design specifications, the next challenge was translating these numerical requirements into a practical physical design.</p>
+                    <p>I developed a series of detailed conceptual drawings to explore different configurations of the wearable IMU-based measurement system. During this process, I considered sensor positioning, component arrangement, physical dimensions, mounting methods and overall system mass.</p>
+                    <h4>Initial Concept — Dual-IMU Configuration</h4>
+                    <p>Our initial design incorporated two inertial measurement units (IMUs) to capture motion across two degrees of freedom (DOF). However, further consideration of the sensor's capabilities revealed an opportunity to simplify the design without compromising its intended measurement functionality.</p>
+                    <figure class="concept-figure">
+                        <div class="section-photo" aria-hidden="true"></div>
+                        <figcaption>Figure 1. Initial dual-IMU configuration developed to capture motion across two degrees of freedom.</figcaption>
+                    </figure>
+                    <h4>Refined Concept — Single-IMU Configuration</h4>
+                    <p>After reviewing the capabilities of the ISM330DHCX, which incorporates a three-axis accelerometer and a three-axis gyroscope, we transitioned towards a single-IMU configuration intended to measure both degrees of freedom.</p>
+                    <p>This design iteration offered several potential advantages:</p>
+                    <ul class="advantage-list">
+                        <li>Reduced overall system mass and physical dimensions.</li>
+                        <li>Reduced hardware costs and component requirements.</li>
+                        <li>Simplified wiring and electrical integration.</li>
+                        <li>Eliminated the need to synchronize two separate IMUs.</li>
+                        <li>Reduced potential interference with the motion being measured.</li>
+                    </ul>
+                    <figure class="concept-figure">
+                        <div class="section-photo" aria-hidden="true"></div>
+                        <figcaption>Figure 2. Refined single-IMU configuration designed to capture motion across two degrees of freedom while reducing system complexity.</figcaption>
+                    </figure>
+                </article>
             </div>
         </div>
     </section>
