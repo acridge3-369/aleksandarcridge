@@ -116,6 +116,23 @@ body.page-about {
     max-width: 12ch;
 }
 
+.page-note .note-page { justify-content: flex-start; }
+
+.reflection-list {
+    margin: 1.6rem 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 40rem;
+}
+
+.reflection-list li {
+    padding: 0.15rem 0 0.15rem 1.05rem;
+    border-left: 2px solid #141a21;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
 body.page-capstone {
     background: #0c0e11;
     color: #f4f1ea;
