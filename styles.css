@@ -254,11 +254,54 @@ body.page-capstone ::selection {
 #about h2,
 #concept h2 { max-width: 12ch; }
 
-#introduction .capstone-lead {
+.intro-copy {
+    grid-column: 2;
     grid-row: 2;
     align-self: center;
-    max-width: 22em;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    max-width: 34rem;
 }
+
+.intro-lead {
+    margin: 0;
+    color: #f4f1ea;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.32;
+}
+
+.intro-next {
+    margin: 0;
+    max-width: 28rem;
+    padding-top: 1.05rem;
+    border-top: 1px solid rgba(244, 241, 234, 0.16);
+    color: rgba(244, 241, 234, 0.72);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.intro-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.intro-acts li {
+    color: #f4f1ea;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 180ms ease;
+}
+
+.intro-acts li:hover { transform: translateY(-3px); }
 
 .capstone-project.is-spare .capstone-head { align-self: start; }
 
@@ -563,14 +606,16 @@ body.page-capstone ::selection {
     .step-index,
     .spec-row,
     .spec-note,
-    .challenge-points li { transition: none; }
+    .challenge-points li,
+    .intro-acts li { transition: none; }
     .section-photo:hover img,
     .role-list button:hover,
     .role-list button:focus-visible,
     .role-list button[aria-pressed="true"],
     .concept-step:hover h3,
     .spec-note,
-    .challenge-points li:hover { transform: none; }
+    .challenge-points li:hover,
+    .intro-acts li:hover { transform: none; }
 }
 
 .nav-button {
@@ -2187,6 +2232,9 @@ body.is-first-slide .reel-hint {
     .capstone-project h2 { font-size: 2.7rem; margin-bottom: 1.3rem; }
     #about h2 { font-size: 2.45rem; }
     .capstone-lead { font-size: 1.28rem; margin-bottom: 1.6rem; }
+    .intro-copy { margin-bottom: 1.5rem; }
+    .intro-lead { font-size: 1.2rem; }
+    .intro-next { font-size: 1rem; }
     .capstone-body { padding: 0.2rem 0 0; }
     .capstone-body p,
     .role-list button { font-size: 1rem; }
