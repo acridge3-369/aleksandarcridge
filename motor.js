@@ -197,9 +197,9 @@ function frameObject(camera, controls, object) {
 
 function mountShelter(canvas) {
     const renderer = rendererFor(canvas);
-    renderer.setClearColor(0xf4f6f8, 1);
+    renderer.setClearColor(0x14181d, 1);
     const scene = studio(renderer);
-    scene.background = new THREE.Color(0xf4f6f8);
+    scene.background = new THREE.Color(0x14181d);
     const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
     const controls = new OrbitControls(camera, canvas);
     controls.enablePan = false;

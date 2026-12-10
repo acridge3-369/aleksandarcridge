@@ -997,19 +997,22 @@ body.page-capstone ::selection {
 }
 
 .page-about .nav-header,
-.page-capstone .nav-header {
+.page-capstone .nav-header,
+.page-projects .nav-header {
     background: rgba(12, 14, 17, 0.86);
     border-bottom-color: rgba(244, 241, 234, 0.1);
 }
 
 .page-about .nav-container,
-.page-capstone .nav-container {
+.page-capstone .nav-container,
+.page-projects .nav-container {
     max-width: none;
     padding: 1.05rem 6vw;
 }
 
 .page-about .nav-name,
-.page-capstone .nav-name {
+.page-capstone .nav-name,
+.page-projects .nav-name {
     font-size: 0.98rem;
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -1017,10 +1020,12 @@ body.page-capstone ::selection {
 }
 
 .page-about .nav-buttons,
-.page-capstone .nav-buttons { gap: 1.35rem; }
+.page-capstone .nav-buttons,
+.page-projects .nav-buttons { gap: 1.35rem; }
 
 .page-about .nav-button,
-.page-capstone .nav-button {
+.page-capstone .nav-button,
+.page-projects .nav-button {
     padding: 0.15rem 0;
     border-radius: 0;
     background: none;
@@ -1034,13 +1039,17 @@ body.page-capstone ::selection {
 .page-about .nav-button.is-current,
 .page-capstone .nav-button:hover,
 .page-capstone .nav-button:focus-visible,
-.page-capstone .nav-button.is-current {
+.page-capstone .nav-button.is-current,
+.page-projects .nav-button:hover,
+.page-projects .nav-button:focus-visible,
+.page-projects .nav-button.is-current {
     background: none;
     color: #f4f1ea;
 }
 
 .page-about .nav-button.is-current,
-.page-capstone .nav-button.is-current {
+.page-capstone .nav-button.is-current,
+.page-projects .nav-button.is-current {
     box-shadow: inset 0 -1.5px 0 currentColor;
 }
 
@@ -2412,6 +2421,13 @@ body.is-first-slide .reel-hint {
 .page-projects {
     overflow: hidden;
     height: 100vh;
+    background: #0c0e11;
+    color: #f4f1ea;
+}
+
+.page-projects ::selection {
+    background: rgba(244, 241, 234, 0.22);
+    color: #f4f1ea;
 }
 
 .deck {
@@ -2582,6 +2598,129 @@ body.is-first-slide .reel-hint {
     cursor: default;
 }
 
+.page-projects .deck-card,
+.page-projects .deck-card:nth-child(even) {
+    background: #0c0e11;
+}
+
+.page-projects .deck-card + .deck-card {
+    box-shadow: inset 1px 0 0 rgba(244, 241, 234, 0.12);
+}
+
+.page-projects .deck-visual,
+.page-projects .deck-visual.show-full,
+.page-projects .deck-visual.tank-photo {
+    background:
+        linear-gradient(#f4f1ea, #f4f1ea) 0 0 / 1.4rem 1px no-repeat,
+        linear-gradient(#f4f1ea, #f4f1ea) 0 0 / 1px 1.4rem no-repeat,
+        linear-gradient(#f4f1ea, #f4f1ea) 100% 100% / 1.4rem 1px no-repeat,
+        linear-gradient(#f4f1ea, #f4f1ea) 100% 100% / 1px 1.4rem no-repeat,
+        #14181d;
+    border-color: rgba(244, 241, 234, 0.14);
+    transition: border-color 180ms ease;
+}
+
+.page-projects .deck-visual:hover { border-color: rgba(244, 241, 234, 0.55); }
+
+.page-projects .trecc-status { color: rgba(244, 241, 234, 0.62); }
+
+.page-projects .deck-copy h2 {
+    color: #f4f1ea;
+    font-weight: 500;
+}
+
+.page-projects .deck-copy p,
+.page-projects .deck-copy li {
+    color: rgba(244, 241, 234, 0.78);
+}
+
+.page-projects .meta {
+    color: rgba(244, 241, 234, 0.62);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.page-projects .deck-copy li {
+    padding: 0.35rem 0.2rem 0.35rem 0.9rem;
+    border-left: 1px solid rgba(244, 241, 234, 0.28);
+    transition: color 180ms ease, border-color 180ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-projects .deck-copy li::before { content: none; }
+
+.page-projects .deck-copy li:hover {
+    color: #f4f1ea;
+    border-left-color: #f4f1ea;
+    transform: translateX(6px);
+}
+
+.page-projects .tags span {
+    background: transparent;
+    color: rgba(244, 241, 234, 0.78);
+    border: 1px solid rgba(244, 241, 234, 0.22);
+    border-radius: 0;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.page-projects .text-btn {
+    margin-top: 1.15rem;
+    padding: 0.15rem 0;
+    background: none;
+    color: #f4f1ea;
+    border-radius: 0;
+    font-weight: 500;
+    box-shadow: inset 0 -1px 0 currentColor;
+}
+
+.page-projects .text-btn:hover,
+.page-projects .text-btn:focus-visible {
+    background: none;
+    color: #f4f1ea;
+}
+
+.page-projects .text-btn:focus-visible {
+    outline: 1px solid rgba(244, 241, 234, 0.7);
+    outline-offset: 4px;
+}
+
+.page-projects .deck-hud {
+    background: rgba(12, 14, 17, 0.86);
+    border-color: rgba(244, 241, 234, 0.14);
+    box-shadow: none;
+}
+
+.page-projects #project-name {
+    color: #f4f1ea;
+    font-weight: 500;
+}
+
+.page-projects #project-count {
+    color: rgba(244, 241, 234, 0.62);
+    letter-spacing: 0.14em;
+}
+
+.page-projects .deck-hud button {
+    background: transparent;
+    color: #f4f1ea;
+    border: 1px solid rgba(244, 241, 234, 0.28);
+}
+
+.page-projects .deck-hud button:hover:not(:disabled),
+.page-projects .deck-hud button:focus-visible:not(:disabled) {
+    background: rgba(244, 241, 234, 0.1);
+    color: #f4f1ea;
+}
+
+.page-projects .deck-hud button:disabled {
+    background: transparent;
+    color: rgba(244, 241, 234, 0.28);
+    border-color: rgba(244, 241, 234, 0.12);
+}
+
 @media (max-width: 860px) {
     .nav-container { padding-left: 1rem; padding-right: 1rem; flex-wrap: wrap; row-gap: 0.35rem; }
     .nav-name { font-size: 0.95rem; white-space: nowrap; }
@@ -2598,11 +2737,14 @@ body.is-first-slide .reel-hint {
     }
 
     .page-about .nav-container,
-    .page-capstone .nav-container { padding: 0.85rem 1rem; }
+    .page-capstone .nav-container,
+    .page-projects .nav-container { padding: 0.85rem 1rem; }
     .page-about .nav-buttons,
-    .page-capstone .nav-buttons { gap: 0.9rem; }
+    .page-capstone .nav-buttons,
+    .page-projects .nav-buttons { gap: 0.9rem; }
     .page-about .nav-button,
-    .page-capstone .nav-button { font-size: 0.82rem; }
+    .page-capstone .nav-button,
+    .page-projects .nav-button { font-size: 0.82rem; }
 
     .capstone::before {
         background: linear-gradient(180deg, rgba(8, 10, 12, 0.92) 0%, rgba(8, 10, 12, 0.72) 46%, rgba(8, 10, 12, 0.2) 72%, rgba(8, 10, 12, 0) 100%);
@@ -2709,6 +2851,11 @@ body.is-first-slide .reel-hint {
     .about-stage,
     .capstone-stage,
     .deck-visual {
+        height: 42vh;
+        min-height: 240px;
+    }
+
+    .page-projects .deck-visual.trecc-viewer {
         height: 42vh;
         min-height: 240px;
     }
