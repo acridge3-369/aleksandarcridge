@@ -300,6 +300,27 @@ body.page-capstone ::selection {
     color: #f4f1ea;
 }
 
+.challenge-points {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1.15rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.challenge-points li {
+    padding-left: 0.85rem;
+    border-left: 2px solid #f4f1ea;
+    color: #f4f1ea;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: transform 180ms ease;
+}
+
+.challenge-points li:hover { transform: translateX(6px); }
+
 .section-photo {
     grid-column: 1;
     grid-row: 2;
@@ -541,13 +562,15 @@ body.page-capstone ::selection {
     .concept-step h3,
     .step-index,
     .spec-row,
-    .spec-note { transition: none; }
+    .spec-note,
+    .challenge-points li { transition: none; }
     .section-photo:hover img,
     .role-list button:hover,
     .role-list button:focus-visible,
     .role-list button[aria-pressed="true"],
     .concept-step:hover h3,
-    .spec-note { transform: none; }
+    .spec-note,
+    .challenge-points li:hover { transform: none; }
 }
 
 .nav-button {
