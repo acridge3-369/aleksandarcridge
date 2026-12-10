@@ -7,7 +7,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="page-note">
+<body class="page-capstone">
     <nav class="nav-header">
         <div class="nav-container">
             <a class="nav-name" href="index.html"><svg class="four-c" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.2.8h5.6v38.4h-5.6zM.8 17.2h38.4v5.6H.8zM2.6 2.2C14.6 2.2 14.6 14.8 2.6 14.8V11.2C10.4 11.2 10.4 5.8 2.6 5.8V2.2zM37.4 2.2C25.4 2.2 25.4 14.8 37.4 14.8V11.2C29.6 11.2 29.6 5.8 37.4 5.8V2.2zM2.6 37.8C14.6 37.8 14.6 25.2 2.6 25.2v3.6C10.4 28.8 10.4 34.2 2.6 34.2v3.6zM37.4 37.8C25.4 37.8 25.4 25.2 37.4 25.2v3.6C29.6 28.8 29.6 34.2 37.4 34.2v3.6z"/></svg>Aleksandar Cridge</a>
@@ -21,9 +21,30 @@
         </div>
     </nav>
 
-    <main class="note-page">
-        <p class="eyebrow">Aleksandar Cridge · Capstone</p>
-        <h1>Project Entry Capstone</h1>
+    <main class="capstone">
+        <div class="capstone-slides" aria-hidden="true">
+            <img src="369.jpg" alt="">
+            <img src="-.jpg" alt="">
+            <img src="n.jpg" alt="">
+        </div>
+        <div class="capstone-copy">
+            <p class="eyebrow">Aleksandar Cridge · Capstone</p>
+            <h1>Project Entry Capstone</h1>
+        </div>
     </main>
+    <script>
+        (function () {
+            var slides = document.querySelectorAll('.capstone-slides img');
+            if (!slides.length) return;
+            var index = 0;
+            slides[0].classList.add('is-on');
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || slides.length < 2) return;
+            window.setInterval(function () {
+                slides[index].classList.remove('is-on');
+                index = (index + 1) % slides.length;
+                slides[index].classList.add('is-on');
+            }, 5200);
+        }());
+    </script>
 </body>
 </html>

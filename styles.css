@@ -116,6 +116,73 @@ body.page-about {
     max-width: 12ch;
 }
 
+body.page-capstone {
+    height: 100dvh;
+    overflow: hidden;
+    background: #0c0e11;
+    color: #f4f1ea;
+}
+
+.capstone {
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+    background: #0c0e11;
+}
+
+.capstone-slides {
+    position: absolute;
+    inset: 0;
+}
+
+.capstone-slides img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 32%;
+    opacity: 0;
+    transition: opacity 1.1s ease;
+}
+
+.capstone-slides img.is-on { opacity: 1; }
+
+.capstone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(8, 10, 12, 0.9) 0%, rgba(8, 10, 12, 0.66) 34%, rgba(8, 10, 12, 0.18) 58%, rgba(8, 10, 12, 0) 74%);
+}
+
+.capstone-copy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(40rem, 54%);
+    height: 100%;
+    padding: 6.4rem 2rem 4.5rem 6vw;
+}
+
+.page-capstone .eyebrow { color: rgba(244, 241, 234, 0.62); }
+
+.capstone-copy h1 {
+    max-width: 11ch;
+    font-size: clamp(2.8rem, 5.4vw, 4.6rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    color: #f4f1ea;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .capstone-slides img { transition: none; }
+}
+
 .nav-button {
     color: var(--text-secondary);
     text-decoration: none;
@@ -132,26 +199,31 @@ body.page-about {
     background: var(--accent-light);
 }
 
-.page-about .nav-header {
+.page-about .nav-header,
+.page-capstone .nav-header {
     background: rgba(12, 14, 17, 0.86);
     border-bottom-color: rgba(244, 241, 234, 0.1);
 }
 
-.page-about .nav-container {
+.page-about .nav-container,
+.page-capstone .nav-container {
     max-width: none;
     padding: 1.05rem 6vw;
 }
 
-.page-about .nav-name {
+.page-about .nav-name,
+.page-capstone .nav-name {
     font-size: 0.98rem;
     font-weight: 500;
     letter-spacing: -0.02em;
     color: #f4f1ea;
 }
 
-.page-about .nav-buttons { gap: 1.35rem; }
+.page-about .nav-buttons,
+.page-capstone .nav-buttons { gap: 1.35rem; }
 
-.page-about .nav-button {
+.page-about .nav-button,
+.page-capstone .nav-button {
     padding: 0.15rem 0;
     border-radius: 0;
     background: none;
@@ -162,12 +234,16 @@ body.page-about {
 
 .page-about .nav-button:hover,
 .page-about .nav-button:focus-visible,
-.page-about .nav-button.is-current {
+.page-about .nav-button.is-current,
+.page-capstone .nav-button:hover,
+.page-capstone .nav-button:focus-visible,
+.page-capstone .nav-button.is-current {
     background: none;
     color: #f4f1ea;
 }
 
-.page-about .nav-button.is-current {
+.page-about .nav-button.is-current,
+.page-capstone .nav-button.is-current {
     box-shadow: inset 0 -1.5px 0 currentColor;
 }
 
@@ -1697,9 +1773,22 @@ body.is-first-slide .reel-hint {
         align-content: center;
     }
 
-    .page-about .nav-container { padding: 0.85rem 1rem; }
-    .page-about .nav-buttons { gap: 0.9rem; }
-    .page-about .nav-button { font-size: 0.82rem; }
+    .page-about .nav-container,
+    .page-capstone .nav-container { padding: 0.85rem 1rem; }
+    .page-about .nav-buttons,
+    .page-capstone .nav-buttons { gap: 0.9rem; }
+    .page-about .nav-button,
+    .page-capstone .nav-button { font-size: 0.82rem; }
+
+    .capstone::before {
+        background: linear-gradient(180deg, rgba(8, 10, 12, 0.92) 0%, rgba(8, 10, 12, 0.72) 46%, rgba(8, 10, 12, 0.2) 72%, rgba(8, 10, 12, 0) 100%);
+    }
+    .capstone-copy {
+        width: 100%;
+        justify-content: flex-end;
+        padding: 6.2rem 1.2rem 2.4rem;
+    }
+    .capstone-copy h1 { font-size: 2.45rem; }
 
     .about-intro { display: block; padding: 0; background: #0c0e11; }
     .deck-card,
