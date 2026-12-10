@@ -121,6 +121,11 @@ body.page-capstone {
     color: #f4f1ea;
 }
 
+body.page-capstone ::selection {
+    background: rgba(244, 241, 234, 0.22);
+    color: #f4f1ea;
+}
+
 .capstone {
     position: relative;
     height: 100dvh;
@@ -246,7 +251,8 @@ body.page-capstone {
     color: #f4f1ea;
 }
 
-#about h2 { max-width: 11ch; }
+#about h2,
+#concept h2 { max-width: 12ch; }
 
 .capstone-project.is-spare .capstone-head { align-self: start; }
 
@@ -359,16 +365,149 @@ body.page-capstone {
 
 .capstone-body p:hover { color: #f4f1ea; }
 
+.concept-layout {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.7fr) minmax(0, 1.3fr);
+    column-gap: clamp(2.4rem, 5vw, 6rem);
+    align-items: start;
+}
+
+.concept-head {
+    position: sticky;
+    top: 6.2rem;
+}
+
+.concept-step + .concept-step {
+    margin-top: 3.4rem;
+    padding-top: 3.2rem;
+    border-top: 1px solid rgba(244, 241, 234, 0.12);
+}
+
+.concept-step h3 {
+    margin: 0 0 1.15rem;
+    color: #f4f1ea;
+    font-size: clamp(1.55rem, 2.3vw, 2.15rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    transition: transform 180ms ease;
+}
+
+.concept-step:hover h3 { transform: translateX(6px); }
+
+.step-index {
+    margin-right: 0.7rem;
+    color: rgba(244, 241, 234, 0.42);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72em;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    transition: color 180ms ease;
+}
+
+.step-index::after {
+    content: " —";
+    color: rgba(244, 241, 234, 0.28);
+}
+
+.concept-step:hover .step-index,
+.concept-step:hover .step-index::after { color: #f4f1ea; }
+
+.step-copy,
+.concept-step p {
+    max-width: 38rem;
+    color: rgba(244, 241, 234, 0.72);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.concept-step p + p { margin-top: 1rem; }
+
+.concept-step .challenge-aim {
+    color: #f4f1ea;
+    margin-top: 1.5rem;
+}
+
+.concept-figure { margin: 1.7rem 0 0; }
+
+.concept-figure .section-photo {
+    min-height: 17rem;
+    grid-column: auto;
+    grid-row: auto;
+}
+
+.concept-figure figcaption {
+    max-width: 36rem;
+    margin-top: 0.75rem;
+    color: rgba(244, 241, 234, 0.62);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+    line-height: 1.55;
+}
+
+.spec-table { margin: 1.7rem 0 0.4rem; }
+
+.spec-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(7.5rem, 0.7fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.82rem 0.35rem;
+    border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+    transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.spec-head {
+    padding-top: 0;
+    border-bottom-color: rgba(244, 241, 234, 0.28);
+}
+
+.spec-head span {
+    color: rgba(244, 241, 234, 0.46);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.spec-row span:last-child { text-align: right; }
+
+.spec-row:not(.spec-head) span:first-child {
+    color: rgba(244, 241, 234, 0.78);
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.spec-row:not(.spec-head) span:last-child {
+    color: #f4f1ea;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.92rem;
+    white-space: nowrap;
+}
+
+.spec-row:not(.spec-head):hover {
+    transform: translateX(8px);
+    background: rgba(244, 241, 234, 0.045);
+    border-bottom-color: rgba(244, 241, 234, 0.45);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .capstone-slides img,
     .section-photo,
     .section-photo img,
     .role-list button,
-    .capstone-body p { transition: none; }
+    .capstone-body p,
+    .concept-step h3,
+    .step-index,
+    .spec-row { transition: none; }
     .section-photo:hover img,
     .role-list button:hover,
     .role-list button:focus-visible,
-    .role-list button[aria-pressed="true"] { transform: none; }
+    .role-list button[aria-pressed="true"],
+    .concept-step:hover h3,
+    .spec-row:not(.spec-head):hover { transform: none; }
 }
 
 .nav-button {
@@ -1991,6 +2130,16 @@ body.is-first-slide .reel-hint {
     .section-photo { min-height: 16rem; margin: 0.4rem 0 1.8rem; }
     .capstone-project.is-spare .section-photo { min-height: 18rem; margin-bottom: 0; }
     .section-photo img { height: 16rem; min-height: 0; object-position: center 34%; }
+    .concept-layout { display: block; }
+    .concept-head { position: static; margin-bottom: 1.8rem; }
+    #concept h2 { font-size: 2.45rem; }
+    .concept-step h3 { font-size: 1.35rem; }
+    .concept-step:hover h3,
+    .spec-row:not(.spec-head):hover { transform: none; }
+    .concept-figure .section-photo { min-height: 13rem; }
+    .spec-row { gap: 0.7rem; padding: 0.72rem 0; }
+    .spec-row:not(.spec-head) span:first-child,
+    .concept-step p { font-size: 1rem; }
 
     .about-intro { display: block; padding: 0; background: #0c0e11; }
     .deck-card,
