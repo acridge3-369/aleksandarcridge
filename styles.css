@@ -436,6 +436,10 @@ body.page-capstone ::selection {
 
 .concept-figure { margin: 1.7rem 0 0; }
 
+.concept-step .role-list { margin-top: 1.35rem; }
+
+#about { scroll-margin-top: 6rem; }
+
 .concept-figure .section-photo {
     min-height: 17rem;
     grid-column: auto;
