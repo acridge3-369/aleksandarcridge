@@ -763,6 +763,34 @@ body.page-capstone ::selection {
 
 .concept-drawing:hover img { transform: none; }
 
+.concept-figure .concept-drawing.is-wide {
+    width: 100%;
+    min-height: 0;
+    padding: 0.45rem;
+}
+
+.conclusion-copy {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    max-width: 38rem;
+}
+
+#conclusion .capstone-head { align-self: start; }
+
+#conclusion h2 { max-width: 10ch; }
+
+.conclusion-copy p {
+    max-width: 38rem;
+    color: rgba(244, 241, 234, 0.72);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.conclusion-copy p + p { margin-top: 1.15rem; }
+
+.conclusion-copy .advantage-list { margin: 1.15rem 0 1.35rem; }
+
 .concept-figure figcaption {
     max-width: 36rem;
     margin-top: 0.75rem;
