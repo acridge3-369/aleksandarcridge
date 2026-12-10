@@ -45,9 +45,9 @@
                 <p class="intro-lead">Parkinson's is a neurological disorder that predominantly affects older adults, although younger individuals can also be affected by early-onset Parkinson's.</p>
                 <p class="intro-next">One common is tremors, which can significantly impact a person ability to perform everyday activities such as</p>
                 <ul class="intro-acts">
-                    <li>Eating</li>
-                    <li>Drinking</li>
-                    <li>Writing</li>
+                    <li tabindex="0" role="button" aria-pressed="false">Eating</li>
+                    <li tabindex="0" role="button" aria-pressed="false">Drinking</li>
+                    <li tabindex="0" role="button" aria-pressed="false">Writing</li>
                 </ul>
             </div>
             <figure class="section-photo tremor-stage">
@@ -201,28 +201,33 @@
             }
         }());
         (function () {
-            function bindRows(selector) {
-                var rows = document.querySelectorAll(selector);
-                rows.forEach(function (row) {
-                    row.addEventListener('click', function () {
-                        var open = row.classList.contains('is-open');
-                        rows.forEach(function (other) { other.classList.remove('is-open'); });
-                        if (!open) row.classList.add('is-open');
+            function bindToggle(selector, single) {
+                var nodes = document.querySelectorAll(selector);
+                nodes.forEach(function (node) {
+                    node.addEventListener('click', function () {
+                        var on = node.classList.contains('is-open') || node.getAttribute('aria-pressed') === 'true';
+                        if (single) {
+                            nodes.forEach(function (other) {
+                                other.classList.remove('is-open');
+                                if (other.hasAttribute('aria-pressed')) other.setAttribute('aria-pressed', 'false');
+                            });
+                        }
+                        var next = !on;
+                        node.classList.toggle('is-open', next);
+                        if (node.hasAttribute('aria-pressed')) node.setAttribute('aria-pressed', next ? 'true' : 'false');
+                    });
+                    if (node.tagName === 'BUTTON') return;
+                    node.addEventListener('keydown', function (event) {
+                        if (event.key !== 'Enter' && event.key !== ' ') return;
+                        event.preventDefault();
+                        node.click();
                     });
                 });
             }
-            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-            bindRows('.spec-row:not(.spec-head)');
-            bindRows('.challenge-points li');
-        }());
-        (function () {
-            var rows = document.querySelectorAll('.role-list button');
-            rows.forEach(function (button) {
-                button.addEventListener('click', function () {
-                    var on = button.getAttribute('aria-pressed') === 'true';
-                    button.setAttribute('aria-pressed', on ? 'false' : 'true');
-                });
-            });
+            bindToggle('.role-list button', false);
+            bindToggle('.intro-acts li', false);
+            bindToggle('.spec-row:not(.spec-head)', true);
+            bindToggle('.challenge-points li', true);
         }());
     </script>
 </body>
