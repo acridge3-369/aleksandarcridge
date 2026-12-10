@@ -139,6 +139,32 @@ body.page-about {
 
 .reflection-list li p + p { margin-top: 0.85rem; }
 
+body.page-note,
+body.page-resume {
+    background: #0c0e11;
+    color: #f4f1ea;
+}
+
+body.page-note ::selection,
+body.page-resume ::selection {
+    background: rgba(244, 241, 234, 0.22);
+    color: #f4f1ea;
+}
+
+.page-note .eyebrow {
+    color: rgba(244, 241, 234, 0.62);
+}
+
+.page-note .note-page h1 {
+    color: #f4f1ea;
+    font-weight: 500;
+}
+
+.page-note .reflection-list li {
+    border-left-color: rgba(244, 241, 234, 0.28);
+    color: rgba(244, 241, 234, 0.78);
+}
+
 body.page-capstone {
     background: #0c0e11;
     color: #f4f1ea;
@@ -1004,21 +1030,27 @@ body.page-capstone ::selection {
 
 .page-about .nav-header,
 .page-capstone .nav-header,
-.page-projects .nav-header {
+.page-projects .nav-header,
+.page-note .nav-header,
+.page-resume .nav-header {
     background: rgba(12, 14, 17, 0.86);
     border-bottom-color: rgba(244, 241, 234, 0.1);
 }
 
 .page-about .nav-container,
 .page-capstone .nav-container,
-.page-projects .nav-container {
+.page-projects .nav-container,
+.page-note .nav-container,
+.page-resume .nav-container {
     max-width: none;
     padding: 1.05rem 6vw;
 }
 
 .page-about .nav-name,
 .page-capstone .nav-name,
-.page-projects .nav-name {
+.page-projects .nav-name,
+.page-note .nav-name,
+.page-resume .nav-name {
     font-size: 0.98rem;
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -1027,11 +1059,15 @@ body.page-capstone ::selection {
 
 .page-about .nav-buttons,
 .page-capstone .nav-buttons,
-.page-projects .nav-buttons { gap: 1.35rem; }
+.page-projects .nav-buttons,
+.page-note .nav-buttons,
+.page-resume .nav-buttons { gap: 1.35rem; }
 
 .page-about .nav-button,
 .page-capstone .nav-button,
-.page-projects .nav-button {
+.page-projects .nav-button,
+.page-note .nav-button,
+.page-resume .nav-button {
     padding: 0.15rem 0;
     border-radius: 0;
     background: none;
@@ -1048,14 +1084,22 @@ body.page-capstone ::selection {
 .page-capstone .nav-button.is-current,
 .page-projects .nav-button:hover,
 .page-projects .nav-button:focus-visible,
-.page-projects .nav-button.is-current {
+.page-projects .nav-button.is-current,
+.page-note .nav-button:hover,
+.page-note .nav-button:focus-visible,
+.page-note .nav-button.is-current,
+.page-resume .nav-button:hover,
+.page-resume .nav-button:focus-visible,
+.page-resume .nav-button.is-current {
     background: none;
     color: #f4f1ea;
 }
 
 .page-about .nav-button.is-current,
 .page-capstone .nav-button.is-current,
-.page-projects .nav-button.is-current {
+.page-projects .nav-button.is-current,
+.page-note .nav-button.is-current,
+.page-resume .nav-button.is-current {
     box-shadow: inset 0 -1.5px 0 currentColor;
 }
 
@@ -1692,6 +1736,119 @@ input[type="checkbox"] {
 
 .skill-category strong {
     color: var(--text-primary);
+}
+
+.page-resume#resume {
+    max-width: 860px;
+    padding: 7rem 8vw 4.5rem;
+}
+
+.page-resume .resume-title {
+    color: #f4f1ea;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1.02;
+}
+
+.page-resume .resume-download-btn {
+    margin-top: 0;
+    padding: 0.15rem 0;
+    background: none;
+    color: #f4f1ea;
+    border-radius: 0;
+    font-weight: 500;
+    box-shadow: inset 0 -1px 0 currentColor;
+}
+
+.page-resume .resume-download-btn:hover,
+.page-resume .resume-download-btn:focus-visible {
+    background: none;
+    color: #f4f1ea;
+}
+
+.page-resume .resume-download-btn:focus-visible {
+    outline: 1px solid rgba(244, 241, 234, 0.7);
+    outline-offset: 4px;
+}
+
+.page-resume .resume-content {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.page-resume .resume-document {
+    padding: 0.4rem 0 0;
+    color: rgba(244, 241, 234, 0.78);
+}
+
+.page-resume .resume-header-info {
+    border-bottom: 1px solid rgba(244, 241, 234, 0.16);
+}
+
+.page-resume .resume-photo {
+    width: 8.5rem;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 0;
+    border: 1px solid rgba(244, 241, 234, 0.16);
+    object-position: center 14%;
+}
+
+.page-resume .resume-name {
+    color: #f4f1ea;
+    font-weight: 500;
+}
+
+.page-resume .resume-contact,
+.page-resume .resume-contact a,
+.page-resume .resume-item-location,
+.page-resume .resume-item-tech,
+.page-resume .resume-list li,
+.page-resume .skill-category {
+    color: rgba(244, 241, 234, 0.72);
+}
+
+.page-resume .resume-contact a { font-weight: 500; }
+
+.page-resume .resume-contact a:hover,
+.page-resume .resume-contact a:focus-visible { color: #f4f1ea; }
+
+.page-resume .section-title {
+    color: #f4f1ea;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    border-bottom-color: rgba(244, 241, 234, 0.16);
+}
+
+.page-resume .resume-item-header h3,
+.page-resume .skill-category strong {
+    color: #f4f1ea;
+    font-weight: 500;
+}
+
+.page-resume .date {
+    color: rgba(244, 241, 234, 0.55);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.page-resume .resume-item-role {
+    color: rgba(244, 241, 234, 0.62);
+    font-family: Inter, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: -0.011em;
+    text-transform: none;
+}
+
+.page-resume .resume-list li::before {
+    color: rgba(244, 241, 234, 0.55);
 }
 
 .hero-copy,
@@ -2744,13 +2901,19 @@ body.is-first-slide .reel-hint {
 
     .page-about .nav-container,
     .page-capstone .nav-container,
-    .page-projects .nav-container { padding: 0.85rem 1rem; }
+    .page-projects .nav-container,
+.page-note .nav-container,
+.page-resume .nav-container { padding: 0.85rem 1rem; }
     .page-about .nav-buttons,
     .page-capstone .nav-buttons,
-    .page-projects .nav-buttons { gap: 0.9rem; }
+    .page-projects .nav-buttons,
+.page-note .nav-buttons,
+.page-resume .nav-buttons { gap: 0.9rem; }
     .page-about .nav-button,
     .page-capstone .nav-button,
-    .page-projects .nav-button { font-size: 0.82rem; }
+    .page-projects .nav-button,
+.page-note .nav-button,
+.page-resume .nav-button { font-size: 0.82rem; }
 
     .capstone::before {
         background: linear-gradient(180deg, rgba(8, 10, 12, 0.92) 0%, rgba(8, 10, 12, 0.72) 46%, rgba(8, 10, 12, 0.2) 72%, rgba(8, 10, 12, 0) 100%);
@@ -2802,6 +2965,7 @@ body.is-first-slide .reel-hint {
     .capstone-page,
     #resume,
     .note-page { padding-top: 9rem; }
+    .page-resume#resume { padding-top: 9rem; }
     .about-frame {
         height: calc(100% - 8.4rem);
         max-height: none;
