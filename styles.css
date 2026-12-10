@@ -254,6 +254,12 @@ body.page-capstone ::selection {
 #about h2,
 #concept h2 { max-width: 12ch; }
 
+#introduction .capstone-lead {
+    grid-row: 2;
+    align-self: center;
+    max-width: 22em;
+}
+
 .capstone-project.is-spare .capstone-head { align-self: start; }
 
 .capstone-project.is-spare .section-photo {
