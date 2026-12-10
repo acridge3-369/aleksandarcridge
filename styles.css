@@ -117,8 +117,6 @@ body.page-about {
 }
 
 body.page-capstone {
-    height: 100dvh;
-    overflow: hidden;
     background: #0c0e11;
     color: #f4f1ea;
 }
@@ -177,6 +175,89 @@ body.page-capstone {
     letter-spacing: -0.045em;
     line-height: 0.98;
     color: #f4f1ea;
+}
+
+.capstone-index {
+    position: absolute;
+    right: 6vw;
+    bottom: 1.7rem;
+    z-index: 2;
+    margin: 0;
+    color: rgba(244, 241, 234, 0.72);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+}
+
+.capstone-index span { color: #f4f1ea; }
+
+.capstone-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 1.45rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    color: rgba(244, 241, 234, 0.9);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    line-height: 1;
+    transform: translateX(-50%);
+}
+
+.capstone-hint::after {
+    content: "";
+    width: 1px;
+    height: 36px;
+    background: currentColor;
+    opacity: 0.7;
+}
+
+.capstone-project {
+    position: relative;
+    scroll-margin-top: 5rem;
+    padding: 7.5rem 6vw 6rem;
+    background: #0c0e11;
+    border-top: 1px solid rgba(244, 241, 234, 0.12);
+}
+
+.capstone-project-copy { max-width: 40rem; }
+
+.capstone-project h2 {
+    margin-bottom: 1.1rem;
+    font-size: clamp(3rem, 6vw, 5.4rem);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    color: #f4f1ea;
+}
+
+.capstone-project p {
+    max-width: 36rem;
+    color: rgba(244, 241, 234, 0.74);
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+
+.capstone-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 3.2rem;
+}
+
+.capstone-gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1786,9 +1867,17 @@ body.is-first-slide .reel-hint {
     .capstone-copy {
         width: 100%;
         justify-content: flex-end;
-        padding: 6.2rem 1.2rem 2.4rem;
+        padding: 6.2rem 1.2rem 7.4rem;
     }
     .capstone-copy h1 { font-size: 2.45rem; }
+    .capstone-index { top: 7.4rem; right: 1.2rem; bottom: auto; }
+    .capstone-hint { bottom: 1.15rem; font-size: 0.68rem; letter-spacing: 0.14em; }
+    .capstone-hint::after { height: 22px; }
+    .capstone-project { padding: 4.2rem 1.2rem 3.2rem; }
+    .capstone-project h2 { font-size: 2.6rem; }
+    .capstone-project p { font-size: 1rem; }
+    .capstone-gallery { grid-template-columns: 1fr; gap: 0.7rem; margin-top: 2rem; }
+    .capstone-gallery img { aspect-ratio: 3 / 2; }
 
     .about-intro { display: block; padding: 0; background: #0c0e11; }
     .deck-card,
