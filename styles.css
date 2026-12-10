@@ -222,22 +222,20 @@ body.page-capstone {
 .capstone-project {
     position: relative;
     scroll-margin-top: 5rem;
-    padding: 7.5rem 6vw 5.5rem;
+    padding: 8.5rem 6vw 7.5rem;
     background: #0c0e11;
     border-top: 1px solid rgba(244, 241, 234, 0.12);
 }
 
-.challenge {
+.capstone-block {
     display: grid;
-    grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1.35fr);
-    column-gap: clamp(2rem, 5vw, 5.5rem);
-    row-gap: 2.2rem;
-    align-items: start;
+    grid-template-columns: minmax(16rem, 0.78fr) minmax(0, 1.25fr);
+    column-gap: clamp(2.4rem, 5vw, 6rem);
+    row-gap: 3.2rem;
+    align-items: stretch;
 }
 
-.challenge-head { grid-column: 1; grid-row: 1; }
-
-.challenge-lead { grid-column: 2; grid-row: 1; align-self: end; }
+.capstone-head { grid-column: 1; grid-row: 1; align-self: end; }
 
 .capstone-project h2 {
     max-width: 8ch;
@@ -248,9 +246,12 @@ body.page-capstone {
     color: #f4f1ea;
 }
 
-.challenge-lead {
+.capstone-lead {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
     max-width: 18em;
-    margin: 0.35rem 0 0;
+    margin: 0;
     color: #f4f1ea;
     font-size: clamp(1.45rem, 2.15vw, 2.05rem);
     font-weight: 500;
@@ -258,38 +259,58 @@ body.page-capstone {
     line-height: 1.28;
 }
 
-.challenge-body {
+.capstone-body {
     grid-column: 2;
     grid-row: 2;
     align-self: center;
     max-width: 36rem;
+    padding: 0.4rem 0;
 }
 
-.challenge-body p {
+.capstone-body p {
     color: rgba(244, 241, 234, 0.72);
     font-size: 1.05rem;
     line-height: 1.7;
 }
 
-.challenge-body .challenge-aim {
+.capstone-body .challenge-aim {
     margin-top: 1.35rem;
     color: #f4f1ea;
 }
 
-.challenge-still {
+.section-photo {
     grid-column: 1;
     grid-row: 2;
     margin: 0;
-    min-height: 22rem;
+    min-height: 26rem;
+    background: #14181d;
+    border: 1px solid rgba(244, 241, 234, 0.14);
 }
 
-.challenge-still img {
+.section-photo img {
     display: block;
     width: 100%;
     height: 100%;
-    min-height: 22rem;
+    min-height: 26rem;
     object-fit: cover;
     object-position: center 36%;
+}
+
+.role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.role-list li {
+    padding-left: 1rem;
+    border-left: 1px solid rgba(244, 241, 234, 0.28);
+    color: rgba(244, 241, 234, 0.78);
+    font-size: 1.05rem;
+    line-height: 1.55;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1905,13 +1926,15 @@ body.is-first-slide .reel-hint {
     .capstone-index { top: 7.4rem; right: 1.2rem; bottom: auto; }
     .capstone-hint { bottom: 1.15rem; font-size: 0.68rem; letter-spacing: 0.14em; }
     .capstone-hint::after { height: 22px; }
-    .capstone-project { padding: 4.2rem 1.2rem 2.6rem; }
-    .challenge { display: block; }
+    .capstone-project { padding: 4.6rem 1.2rem 3.4rem; }
+    .capstone-block { display: block; }
     .capstone-project h2 { font-size: 2.7rem; margin-bottom: 1.3rem; }
-    .challenge-lead { font-size: 1.28rem; margin-bottom: 1.5rem; }
-    .challenge-body p { font-size: 1rem; }
-    .challenge-still { margin: 0.2rem 0 1.6rem; min-height: 0; }
-    .challenge-still img { height: 220px; min-height: 0; object-position: center 34%; }
+    .capstone-lead { font-size: 1.28rem; margin-bottom: 1.6rem; }
+    .capstone-body { padding: 0.2rem 0 0; }
+    .capstone-body p,
+    .role-list li { font-size: 1rem; }
+    .section-photo { min-height: 15rem; margin: 0.4rem 0 1.8rem; }
+    .section-photo img { height: 15rem; min-height: 0; object-position: center 34%; }
 
     .about-intro { display: block; padding: 0; background: #0c0e11; }
     .deck-card,
