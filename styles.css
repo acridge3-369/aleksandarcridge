@@ -135,6 +135,10 @@ body.page-about {
 
 .reflection-list li + li { margin-top: 1.15rem; }
 
+.reflection-list li p { margin: 0; }
+
+.reflection-list li p + p { margin-top: 0.85rem; }
+
 body.page-capstone {
     background: #0c0e11;
     color: #f4f1ea;
