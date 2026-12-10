@@ -113,7 +113,7 @@
                     <ul class="role-list">
                         <li><button type="button" aria-pressed="false">Researched and designed requirements and quantifiable criteria that the wearable measurement must meet.</button></li>
                         <li><button type="button" aria-pressed="false">Researched sensor capabilities and went through design spec sheets.</button></li>
-                        <li><button type="button" aria-pressed="false">Created detailed conceptual drawings of the wearable IMU-based measurement system.</button></li>
+                        <li><button type="button" aria-pressed="false">Created detailed conceptual drawings of the wearable IMU (inertial measurement unit) based measurement system.</button></li>
                         <li><button type="button" aria-pressed="false">Took leadership of the Electrical Design Specifications in the Design Brief Report and Presentation.</button></li>
                         <li><button type="button" aria-pressed="false">Communicated our proposed design through presentations to a ENGR 387 class.</button></li>
                     </ul>
@@ -182,30 +182,30 @@
                 <article class="concept-step" id="conceptual">
                     <h3><span class="step-index">04</span>Developing the Conceptual Design</h3>
                     <p>Following the establishment of the electrical design specifications, the next challenge was translating these numerical requirements into a practical physical design.</p>
-                    <p>I developed a series of detailed conceptual drawings to explore different configurations of the wearable IMU-based measurement system. During this process, I considered sensor positioning, component arrangement, physical dimensions, mounting methods and overall system mass.</p>
-                    <h4>Initial Concept — Dual-IMU Configuration</h4>
+                    <p>I developed a series of detailed conceptual drawings to explore different configurations of the wearable IMU (inertial measurement unit) based measurement system. During this process, I considered sensor positioning, component arrangement, physical dimensions, mounting methods and overall system mass.</p>
+                    <h4>Initial Concept — Dual-IMU (inertial measurement unit) Configuration</h4>
                     <p>Our initial design incorporated two inertial measurement units (IMUs) to capture motion across two degrees of freedom (DOF). However, further consideration of the sensor's capabilities revealed an opportunity to simplify the design without compromising its intended measurement functionality.</p>
                     <figure class="concept-figure">
                         <div class="section-photo concept-drawing">
-                            <img src="Screenshot%202026-11-29%20211842.png" alt="Hand sketch of the initial dual-IMU design, with one sensor across the hand, one on the wrist, and an Arduino on the forearm.">
+                            <img src="Screenshot%202026-11-29%20211842.png" alt="Hand sketch of the initial dual inertial measurement unit design, with one sensor across the hand, one on the wrist, and an Arduino on the forearm.">
                         </div>
-                        <figcaption>Figure 1. Initial dual-IMU configuration developed to capture motion across two degrees of freedom.</figcaption>
+                        <figcaption>Figure 1. Initial dual-IMU (inertial measurement unit) configuration developed to capture motion across two degrees of freedom.</figcaption>
                     </figure>
-                    <h4>Refined Concept — Single-IMU Configuration</h4>
-                    <p>After reviewing the capabilities of the ISM330DHCX, which incorporates a three-axis accelerometer and a three-axis gyroscope, we transitioned towards a single-IMU configuration intended to measure both degrees of freedom.</p>
+                    <h4>Refined Concept — Single-IMU (inertial measurement unit) Configuration</h4>
+                    <p>After reviewing the capabilities of the ISM330DHCX, which incorporates a three-axis accelerometer and a three-axis gyroscope, we transitioned towards a single-IMU (inertial measurement unit) configuration intended to measure both degrees of freedom.</p>
                     <p>This design iteration offered several potential advantages:</p>
                     <ul class="advantage-list">
                         <li>Reduced overall system mass and physical dimensions.</li>
                         <li>Reduced hardware costs and component requirements.</li>
                         <li>Simplified wiring and electrical integration.</li>
-                        <li>Eliminated the need to synchronize two separate IMUs.</li>
+                        <li>Eliminated the need to synchronize two separate inertial measurement units (IMUs).</li>
                         <li>Reduced potential interference with the motion being measured.</li>
                     </ul>
                     <figure class="concept-figure">
                         <div class="section-photo concept-drawing is-wide">
-                            <img src="Arduino%20Nano%20IMU%20Wrist%20Motion%20Infographic.png" alt="Wrist-worn single-IMU module with an Arduino Nano, measuring flexion and extension and radial and ulnar deviation.">
+                            <img src="Arduino%20Nano%20IMU%20Wrist%20Motion%20Infographic.png" alt="Wrist-worn single inertial measurement unit module with an Arduino Nano, measuring flexion and extension and radial and ulnar deviation.">
                         </div>
-                        <figcaption>Figure 2. Refined single-IMU configuration designed to capture motion across two degrees of freedom while reducing system complexity.</figcaption>
+                        <figcaption>Figure 2. Refined single-IMU (inertial measurement unit) configuration designed to capture motion across two degrees of freedom while reducing system complexity.</figcaption>
                     </figure>
                 </article>
             </div>
