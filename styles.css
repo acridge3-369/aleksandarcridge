@@ -728,6 +728,25 @@ body.page-capstone ::selection {
     grid-row: auto;
 }
 
+.concept-figure .concept-drawing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 22rem);
+    min-height: 0;
+    padding: 0.35rem;
+}
+
+.concept-figure .concept-drawing img {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+}
+
+.concept-drawing:hover img { transform: none; }
+
 .concept-figure figcaption {
     max-width: 36rem;
     margin-top: 0.75rem;
