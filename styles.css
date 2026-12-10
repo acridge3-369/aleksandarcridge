@@ -246,6 +246,16 @@ body.page-capstone {
     color: #f4f1ea;
 }
 
+#about h2 { max-width: 11ch; }
+
+.capstone-project.is-spare .capstone-head { align-self: start; }
+
+.capstone-project.is-spare .section-photo {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 32rem;
+}
+
 .capstone-lead {
     grid-column: 2;
     grid-row: 1;
@@ -283,9 +293,18 @@ body.page-capstone {
     grid-row: 2;
     margin: 0;
     min-height: 26rem;
-    background: #14181d;
+    overflow: hidden;
+    background:
+        linear-gradient(#f4f1ea, #f4f1ea) 0 0 / 1.4rem 1px no-repeat,
+        linear-gradient(#f4f1ea, #f4f1ea) 0 0 / 1px 1.4rem no-repeat,
+        linear-gradient(#f4f1ea, #f4f1ea) 100% 100% / 1.4rem 1px no-repeat,
+        linear-gradient(#f4f1ea, #f4f1ea) 100% 100% / 1px 1.4rem no-repeat,
+        #14181d;
     border: 1px solid rgba(244, 241, 234, 0.14);
+    transition: border-color 180ms ease;
 }
+
+.section-photo:hover { border-color: rgba(244, 241, 234, 0.55); }
 
 .section-photo img {
     display: block;
@@ -294,27 +313,62 @@ body.page-capstone {
     min-height: 26rem;
     object-fit: cover;
     object-position: center 36%;
+    transition: transform 280ms ease;
 }
+
+.section-photo:hover img { transform: scale(1.035); }
 
 .role-list {
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
+    gap: 0.35rem;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.role-list li {
-    padding-left: 1rem;
+.role-list button {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0.72rem 0.4rem 0.72rem 1rem;
+    border: 0;
     border-left: 1px solid rgba(244, 241, 234, 0.28);
-    color: rgba(244, 241, 234, 0.78);
+    background: transparent;
+    color: rgba(244, 241, 234, 0.74);
+    font: inherit;
     font-size: 1.05rem;
-    line-height: 1.55;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 180ms ease, color 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
+.role-list button:hover,
+.role-list button:focus-visible,
+.role-list button[aria-pressed="true"] {
+    transform: translateX(8px);
+    color: #f4f1ea;
+    border-left-color: #f4f1ea;
+    background: rgba(244, 241, 234, 0.04);
+}
+
+.role-list button:focus-visible { outline: 1px solid rgba(244, 241, 234, 0.7); outline-offset: 3px; }
+
+.capstone-body p { transition: color 180ms ease; }
+
+.capstone-body p:hover { color: #f4f1ea; }
+
 @media (prefers-reduced-motion: reduce) {
-    .capstone-slides img { transition: none; }
+    .capstone-slides img,
+    .section-photo,
+    .section-photo img,
+    .role-list button,
+    .capstone-body p { transition: none; }
+    .section-photo:hover img,
+    .role-list button:hover,
+    .role-list button:focus-visible,
+    .role-list button[aria-pressed="true"] { transform: none; }
 }
 
 .nav-button {
@@ -1929,12 +1983,14 @@ body.is-first-slide .reel-hint {
     .capstone-project { padding: 4.6rem 1.2rem 3.4rem; }
     .capstone-block { display: block; }
     .capstone-project h2 { font-size: 2.7rem; margin-bottom: 1.3rem; }
+    #about h2 { font-size: 2.45rem; }
     .capstone-lead { font-size: 1.28rem; margin-bottom: 1.6rem; }
     .capstone-body { padding: 0.2rem 0 0; }
     .capstone-body p,
-    .role-list li { font-size: 1rem; }
-    .section-photo { min-height: 15rem; margin: 0.4rem 0 1.8rem; }
-    .section-photo img { height: 15rem; min-height: 0; object-position: center 34%; }
+    .role-list button { font-size: 1rem; }
+    .section-photo { min-height: 16rem; margin: 0.4rem 0 1.8rem; }
+    .capstone-project.is-spare .section-photo { min-height: 18rem; margin-bottom: 0; }
+    .section-photo img { height: 16rem; min-height: 0; object-position: center 34%; }
 
     .about-intro { display: block; padding: 0; background: #0c0e11; }
     .deck-card,

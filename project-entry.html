@@ -35,23 +35,13 @@
         <a class="capstone-hint" href="#introduction"><span>Scroll for the introduction</span></a>
     </main>
 
-    <section class="capstone-project" id="introduction">
+    <section class="capstone-project is-spare" id="introduction">
         <div class="capstone-block">
             <div class="capstone-head">
                 <p class="eyebrow">01</p>
                 <h2>Introduction</h2>
             </div>
-            <p class="capstone-lead">As a member of the electrical engineering team. My role has been designing and creating specifications for the wearable measuring system tremor.</p>
             <figure class="section-photo" aria-hidden="true"></figure>
-            <div class="capstone-body">
-                <ul class="role-list">
-                    <li>Researched and designed requirements and quantifiable criteria that the wearable measurement must meet.</li>
-                    <li>Researched sensor capabilities and went through design spec sheets.</li>
-                    <li>Created detailed conceptual drawings of the wearable IMU based thing</li>
-                    <li>Took leadership of the Electrical Design Specifications in the Design Brief Report and Presentation.</li>
-                    <li>Communicated our proposed design through presentations to a ENGR 387 class.</li>
-                </ul>
-            </div>
         </div>
     </section>
 
@@ -71,6 +61,26 @@
             </div>
         </div>
     </section>
+
+    <section class="capstone-project" id="about">
+        <div class="capstone-block">
+            <div class="capstone-head">
+                <p class="eyebrow">03</p>
+                <h2>About Aleksandar</h2>
+            </div>
+            <p class="capstone-lead">As a member of the electrical engineering team. My role has been designing and creating specifications for the wearable measuring system tremor.</p>
+            <figure class="section-photo" aria-hidden="true"></figure>
+            <div class="capstone-body">
+                <ul class="role-list">
+                    <li><button type="button" aria-pressed="false">Researched and designed requirements and quantifiable criteria that the wearable measurement must meet.</button></li>
+                    <li><button type="button" aria-pressed="false">Researched sensor capabilities and went through design spec sheets.</button></li>
+                    <li><button type="button" aria-pressed="false">Created detailed conceptual drawings of the wearable IMU based thing</button></li>
+                    <li><button type="button" aria-pressed="false">Took leadership of the Electrical Design Specifications in the Design Brief Report and Presentation.</button></li>
+                    <li><button type="button" aria-pressed="false">Communicated our proposed design through presentations to a ENGR 387 class.</button></li>
+                </ul>
+            </div>
+        </div>
+    </section>
     <script>
         (function () {
             var slides = document.querySelectorAll('.capstone-slides img');
@@ -84,10 +94,20 @@
                 slides[index].classList.add('is-on');
                 if (indexEl) indexEl.textContent = String(index + 1).padStart(2, '0');
             }
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || slides.length < 2) return;
-            window.setInterval(function () {
-                show((index + 1) % slides.length);
-            }, 5200);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && slides.length > 1) {
+                window.setInterval(function () {
+                    show((index + 1) % slides.length);
+                }, 5200);
+            }
+        }());
+        (function () {
+            var rows = document.querySelectorAll('.role-list button');
+            rows.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var on = button.getAttribute('aria-pressed') === 'true';
+                    button.setAttribute('aria-pressed', on ? 'false' : 'true');
+                });
+            });
         }());
     </script>
 </body>
