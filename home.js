@@ -648,13 +648,20 @@ function mountReel() {
             const distance = Math.min(Math.abs(delta), 1);
             const frameEl = panel.querySelector('.about-frame, .story-pin');
             panel.style.transform = `translate3d(0, ${(delta * 100).toFixed(3)}%, 0)`;
+            const textFade = Math.max(0, 1 - distance / 0.28);
             if (frameEl) {
                 frameEl.style.transform = `scale(${(1 - distance * 0.045).toFixed(4)})`;
-                frameEl.style.opacity = (1 - distance * 0.22).toFixed(3);
+                const pinFade = frameEl.classList.contains('about-frame')
+                    ? textFade
+                    : Math.max(0.2, 1 - distance * 0.35);
+                frameEl.style.opacity = pinFade.toFixed(3);
             }
             const copy = panel.querySelector('.story-copy');
             const stage = panel.querySelector('.story-stage');
-            if (copy) copy.style.transform = 'none';
+            if (copy) {
+                copy.style.transform = 'none';
+                copy.style.opacity = textFade.toFixed(3);
+            }
             if (stage) stage.style.transform = 'none';
         });
         buttons.forEach((button, i) => {
@@ -662,7 +669,7 @@ function mountReel() {
             button.classList.toggle('is-current', on);
             button.setAttribute('aria-current', on ? 'true' : 'false');
         });
-        document.body.classList.toggle('is-first-slide', index === 0);
+        document.body.classList.toggle('is-first-slide', index === 0 && Math.abs(shown) < 0.05);
     }
 
     function go(nextIndex) {
