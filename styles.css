@@ -303,6 +303,39 @@ body.page-capstone ::selection {
 
 .intro-acts li:hover { transform: translateY(-3px); }
 
+#introduction .section-photo {
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: 2.3 / 1;
+    padding: 0.4rem 0.2rem;
+}
+
+.tremor-arm {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.forearm {
+    transform-box: view-box;
+    transform-origin: 132px 118px;
+    animation: arm-tremor 0.3s linear infinite;
+}
+
+@keyframes arm-tremor {
+    0% { transform: rotate(-16deg); }
+    16% { transform: rotate(13deg); }
+    34% { transform: rotate(-18deg); }
+    52% { transform: rotate(15deg); }
+    70% { transform: rotate(-12deg); }
+    86% { transform: rotate(16deg); }
+    100% { transform: rotate(-16deg); }
+}
+
 .capstone-project.is-spare .capstone-head { align-self: start; }
 
 .capstone-project.is-spare .section-photo {
@@ -644,7 +677,8 @@ body.page-capstone ::selection {
     .challenge-points li,
     .point-label,
     .point-note,
-    .intro-acts li { transition: none; }
+    .intro-acts li,
+    .forearm { transition: none; animation: none; }
     .section-photo:hover img,
     .role-list button:hover,
     .role-list button:focus-visible,
