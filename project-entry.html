@@ -67,8 +67,14 @@
             <div class="capstone-body">
                 <p>In collaboration with Nexera Med Solutions, our multidisciplinary engineering team is developing:</p>
                 <ul class="challenge-points">
-                    <li>Passive, tunable mechanical tremor attenuator</li>
-                    <li>IMU (inertial measurement unit) based tremor measurement wearable</li>
+                    <li tabindex="0">
+                        <span class="point-label">Passive, tunable mechanical tremor attenuator</span>
+                        <p class="point-note">Designed to reduce involuntary hand tremors while preserving voluntary movement. Its tunable properties allow it to be adjusted to different tremor characteristics without requiring an external power</p>
+                    </li>
+                    <li tabindex="0">
+                        <span class="point-label">IMU (inertial measurement unit) based tremor measurement wearable</span>
+                        <p class="point-note">A compact, wrist-mounted electronic system designed to capture and quantify tremor frequency and amplitude across two degrees of freedom.</p>
+                    </li>
                 </ul>
                 <p class="challenge-aim">The objective is to reduce involuntary hand movements without significantly restricting voluntary motion.</p>
             </div>
@@ -181,15 +187,19 @@
             }
         }());
         (function () {
-            var rows = document.querySelectorAll('.spec-row:not(.spec-head)');
-            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-            rows.forEach(function (row) {
-                row.addEventListener('click', function () {
-                    var open = row.classList.contains('is-open');
-                    rows.forEach(function (other) { other.classList.remove('is-open'); });
-                    if (!open) row.classList.add('is-open');
+            function bindRows(selector) {
+                var rows = document.querySelectorAll(selector);
+                rows.forEach(function (row) {
+                    row.addEventListener('click', function () {
+                        var open = row.classList.contains('is-open');
+                        rows.forEach(function (other) { other.classList.remove('is-open'); });
+                        if (!open) row.classList.add('is-open');
+                    });
                 });
-            });
+            }
+            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            bindRows('.spec-row:not(.spec-head)');
+            bindRows('.challenge-points li');
         }());
         (function () {
             var rows = document.querySelectorAll('.role-list button');

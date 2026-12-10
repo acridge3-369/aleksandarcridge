@@ -357,12 +357,47 @@ body.page-capstone ::selection {
     border-left: 2px solid #f4f1ea;
     color: #f4f1ea;
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1.4;
+}
+
+.challenge-points li:focus-visible {
+    outline: 1px solid rgba(244, 241, 234, 0.7);
+    outline-offset: 3px;
+}
+
+.point-label {
+    display: block;
+    font-weight: 700;
     transition: transform 180ms ease;
 }
 
-.challenge-points li:hover { transform: translateX(6px); }
+.challenge-points li:hover .point-label,
+.challenge-points li:focus-within .point-label,
+.challenge-points li.is-open .point-label { transform: translateX(6px); }
+
+.point-note {
+    max-width: 34rem;
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    color: rgba(244, 241, 234, 0.72);
+    font-size: 0.98rem;
+    font-weight: 400;
+    line-height: 1.55;
+    transform: translateY(-6px);
+    transition: max-height 220ms ease, opacity 180ms ease, padding 220ms ease, transform 220ms ease;
+}
+
+.challenge-points li:hover .point-note,
+.challenge-points li:focus-within .point-note,
+.challenge-points li.is-open .point-note {
+    max-height: 9rem;
+    opacity: 1;
+    padding-top: 0.5rem;
+    transform: none;
+}
 
 .section-photo {
     grid-column: 1;
@@ -607,6 +642,8 @@ body.page-capstone ::selection {
     .spec-row,
     .spec-note,
     .challenge-points li,
+    .point-label,
+    .point-note,
     .intro-acts li { transition: none; }
     .section-photo:hover img,
     .role-list button:hover,
@@ -614,7 +651,8 @@ body.page-capstone ::selection {
     .role-list button[aria-pressed="true"],
     .concept-step:hover h3,
     .spec-note,
-    .challenge-points li:hover,
+    .challenge-points li:hover .point-label,
+    .point-note,
     .intro-acts li:hover { transform: none; }
 }
 
