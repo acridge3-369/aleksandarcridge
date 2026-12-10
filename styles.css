@@ -133,6 +133,8 @@ body.page-about {
     line-height: 1.7;
 }
 
+.reflection-list li + li { margin-top: 1.15rem; }
+
 body.page-capstone {
     background: #0c0e11;
     color: #f4f1ea;
