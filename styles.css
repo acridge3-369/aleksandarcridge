@@ -457,11 +457,11 @@ body.page-capstone ::selection {
 .spec-row {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(7.5rem, 0.7fr);
-    gap: 1rem;
+    column-gap: 1rem;
     align-items: baseline;
     padding: 0.82rem 0.35rem;
     border-bottom: 1px solid rgba(244, 241, 234, 0.12);
-    transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    transition: background 180ms ease, border-color 180ms ease;
 }
 
 .spec-head {
@@ -478,7 +478,7 @@ body.page-capstone ::selection {
     text-transform: uppercase;
 }
 
-.spec-row span:last-child { text-align: right; }
+.spec-row span:last-of-type { text-align: right; }
 
 .spec-row:not(.spec-head) span:first-child {
     color: rgba(244, 241, 234, 0.78);
@@ -486,17 +486,46 @@ body.page-capstone ::selection {
     line-height: 1.4;
 }
 
-.spec-row:not(.spec-head) span:last-child {
+.spec-row:not(.spec-head) span:last-of-type {
     color: #f4f1ea;
     font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 0.92rem;
     white-space: nowrap;
 }
 
-.spec-row:not(.spec-head):hover {
-    transform: translateX(8px);
+.spec-note {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    color: rgba(244, 241, 234, 0.72);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    transform: translateY(-6px);
+    transition: max-height 220ms ease, opacity 180ms ease, padding 220ms ease, transform 220ms ease;
+}
+
+.spec-row:not(.spec-head):hover,
+.spec-row:not(.spec-head):focus-within,
+.spec-row.is-open {
     background: rgba(244, 241, 234, 0.045);
     border-bottom-color: rgba(244, 241, 234, 0.45);
+}
+
+.spec-row:not(.spec-head):hover .spec-note,
+.spec-row:not(.spec-head):focus-within .spec-note,
+.spec-row.is-open .spec-note {
+    max-height: 8rem;
+    opacity: 1;
+    padding-top: 0.55rem;
+    transform: none;
+}
+
+.spec-row:focus-visible {
+    outline: 1px solid rgba(244, 241, 234, 0.7);
+    outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -507,13 +536,14 @@ body.page-capstone ::selection {
     .capstone-body p,
     .concept-step h3,
     .step-index,
-    .spec-row { transition: none; }
+    .spec-row,
+    .spec-note { transition: none; }
     .section-photo:hover img,
     .role-list button:hover,
     .role-list button:focus-visible,
     .role-list button[aria-pressed="true"],
     .concept-step:hover h3,
-    .spec-row:not(.spec-head):hover { transform: none; }
+    .spec-note { transform: none; }
 }
 
 .nav-button {

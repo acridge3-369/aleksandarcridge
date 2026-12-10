@@ -88,29 +88,45 @@
                             <span role="columnheader">Electrical parameter</span>
                             <span role="columnheader">Design target</span>
                         </div>
-                        <div class="spec-row" role="row">
+                        <div class="spec-row" role="row" tabindex="0">
                             <span role="cell">Tremor frequency range</span>
                             <span role="cell">4–7 Hz</span>
+                            <p class="spec-note">Captures involuntary tremors within the operating capabilities of the existing laboratory simulator.</p>
                         </div>
-                        <div class="spec-row" role="row">
+                        <div class="spec-row" role="row" tabindex="0">
                             <span role="cell">Sampling frequency</span>
                             <span role="cell">≥100 Hz per axis</span>
+                            <p class="spec-note">Provides sufficient temporal resolution to capture tremor characteristics and support signal processing.</p>
                         </div>
-                        <div class="spec-row" role="row">
+                        <div class="spec-row" role="row" tabindex="0">
                             <span role="cell">Frequency measurement error</span>
                             <span role="cell">≤±0.2 Hz</span>
+                            <p class="spec-note">Enables accurate identification of tremor frequencies to evaluate the mechanical attenuator's performance.</p>
                         </div>
-                        <div class="spec-row" role="row">
+                        <div class="spec-row" role="row" tabindex="0">
+                            <span role="cell">Acceleration measurement range</span>
+                            <span role="cell"></span>
+                            <p class="spec-note">Provides sufficient acceleration measurement range to minimize the risk of signal clipping.</p>
+                        </div>
+                        <div class="spec-row" role="row" tabindex="0">
+                            <span role="cell">Rotational wrist measurement</span>
+                            <span role="cell"></span>
+                            <p class="spec-note">Enables measurement of rotational wrist movements associated with involuntary tremors.</p>
+                        </div>
+                        <div class="spec-row" role="row" tabindex="0">
                             <span role="cell">Amplitude measurement error</span>
                             <span role="cell">≤10%</span>
+                            <p class="spec-note">Allows changes in tremor amplitude to be quantified when evaluating attenuation performance.</p>
                         </div>
-                        <div class="spec-row" role="row">
+                        <div class="spec-row" role="row" tabindex="0">
                             <span role="cell">Measurement repeatability</span>
                             <span role="cell">CV ≤5%</span>
+                            <p class="spec-note">Promotes consistent and reliable measurements across repeated experiments under identical testing conditions.</p>
                         </div>
-                        <div class="spec-row" role="row">
+                        <div class="spec-row" role="row" tabindex="0">
                             <span role="cell">Measurement module mass</span>
                             <span role="cell">≤50 g</span>
+                            <p class="spec-note">Minimizes the influence of additional sensor mass on the mechanical system and experimental results.</p>
                         </div>
                     </div>
                     <p class="challenge-aim">This process taught me the importance of balancing ideal engineering objectives with practical equipment limitations.</p>
@@ -156,6 +172,17 @@
                     show((index + 1) % slides.length);
                 }, 5200);
             }
+        }());
+        (function () {
+            var rows = document.querySelectorAll('.spec-row:not(.spec-head)');
+            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            rows.forEach(function (row) {
+                row.addEventListener('click', function () {
+                    var open = row.classList.contains('is-open');
+                    rows.forEach(function (other) { other.classList.remove('is-open'); });
+                    if (!open) row.classList.add('is-open');
+                });
+            });
         }());
         (function () {
             var rows = document.querySelectorAll('.role-list button');
