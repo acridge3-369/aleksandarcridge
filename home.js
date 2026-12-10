@@ -106,7 +106,7 @@ function swatch(width, height, draw) {
 function mountDistribution(canvas) {
     const renderer = rendererFor(canvas);
     const scene = new THREE.Scene();
-    stage(renderer, scene, 0x1c242e, 0x232b36);
+    stage(renderer, scene, 0x14181e, 0x1b2027);
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 90);
 
     const steel = new THREE.MeshStandardMaterial({ color: 0xd5dde4, metalness: 0.84, roughness: 0.26 });
@@ -234,10 +234,10 @@ function mountDistribution(canvas) {
     controls.enablePan = false;
     controls.enableZoom = false;
     controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
+    controls.dampingFactor = 0.08;
     controls.rotateSpeed = 0.6;
     controls.autoRotate = !reduced;
-    controls.autoRotateSpeed = 0.35;
+    controls.autoRotateSpeed = 0.3;
     controls.minDistance = 8;
     controls.maxDistance = 20;
     controls.minPolarAngle = 0.85;
@@ -257,10 +257,10 @@ function look(camera, canvas, target) {
     controls.enablePan = false;
     controls.enableZoom = false;
     controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
-    controls.rotateSpeed = 0.65;
+    controls.dampingFactor = 0.08;
+    controls.rotateSpeed = 0.6;
     controls.autoRotate = !reduced;
-    controls.autoRotateSpeed = 0.45;
+    controls.autoRotateSpeed = 0.3;
     controls.minDistance = 4.2;
     controls.maxDistance = 12;
     controls.minPolarAngle = 0.55;
@@ -335,20 +335,21 @@ function figure(role) {
 function mountBridge(canvas) {
     const renderer = rendererFor(canvas);
     const scene = new THREE.Scene();
-    stage(renderer, scene, 0x1c222b, 0x1a2430);
+    stage(renderer, scene, 0x14181e, 0x1b2027);
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
 
-    const stone = new THREE.MeshStandardMaterial({ color: 0xb4bcc6, roughness: 0.7, metalness: 0.08 });
+    const stone = new THREE.MeshStandardMaterial({ color: 0x5e6770, roughness: 0.86, metalness: 0.06 });
     const steel = new THREE.MeshStandardMaterial({ color: 0xd7dee6, metalness: 0.86, roughness: 0.22 });
     const deckMat = new THREE.MeshStandardMaterial({ color: 0x1c242c, metalness: 0.55, roughness: 0.36 });
     const walkMat = new THREE.MeshStandardMaterial({ color: 0x3c4652, roughness: 0.55, metalness: 0.15 });
     const water = new THREE.Mesh(
         new THREE.PlaneGeometry(28, 14),
-        new THREE.MeshStandardMaterial({ color: 0x1a3340, roughness: 0.18, metalness: 0.55 })
+        new THREE.MeshStandardMaterial({ color: 0x1a2830, roughness: 0.22, metalness: 0.48 })
     );
     water.rotation.x = -Math.PI / 2;
     water.position.y = -0.02;
     scene.add(water);
+    const crossing = new THREE.Group();
 
     const span = 2.45;
     [-span, span].forEach((x) => {
@@ -356,14 +357,14 @@ function mountBridge(canvas) {
         pier.position.set(x, 0.28, 0);
         const cap = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.06, 0.92), stone);
         cap.position.set(x, 0.66, 0);
-        scene.add(pier, cap);
+        crossing.add(pier, cap);
     });
 
     const deck = new THREE.Mesh(new THREE.BoxGeometry(span * 2 - 0.15, 0.07, 0.52), deckMat);
     deck.position.y = 0.7;
     const walk = new THREE.Mesh(new THREE.BoxGeometry(span * 2 - 0.28, 0.018, 0.36), walkMat);
     walk.position.y = 0.745;
-    scene.add(deck, walk);
+    crossing.add(deck, walk);
 
     const archPoints = (z) => {
         const points = [];
@@ -378,21 +379,21 @@ function mountBridge(canvas) {
         return points;
     };
     [-0.16, 0.16].forEach((z) => {
-        scene.add(tube(archPoints(z), 0.016, steel, 40));
+        crossing.add(tube(archPoints(z), 0.016, steel, 40));
     });
     [0.15, 0.5, 0.85].forEach((t) => {
         const x = -2.15 + 4.3 * t;
         const y = 0.78 + Math.sin(Math.PI * t) * 1.28;
-        scene.add(member(new THREE.Vector3(x, y, -0.16), new THREE.Vector3(x, y, 0.16), 0.008, steel, 6));
+        crossing.add(member(new THREE.Vector3(x, y, -0.16), new THREE.Vector3(x, y, 0.16), 0.008, steel, 6));
         [-0.16, 0.16].forEach((z) => {
-            scene.add(member(new THREE.Vector3(x, y, z), new THREE.Vector3(x, 0.76, z), 0.006, steel, 5));
+            crossing.add(member(new THREE.Vector3(x, y, z), new THREE.Vector3(x, 0.76, z), 0.006, steel, 5));
         });
     });
     [-0.2, 0.2].forEach((z) => {
-        scene.add(member(new THREE.Vector3(-2.2, 0.86, z), new THREE.Vector3(2.2, 0.86, z), 0.008, steel, 6));
+        crossing.add(member(new THREE.Vector3(-2.2, 0.86, z), new THREE.Vector3(2.2, 0.86, z), 0.008, steel, 6));
         for (let i = 0; i <= 8; i += 1) {
             const x = -2.05 + i * 0.51;
-            scene.add(member(new THREE.Vector3(x, 0.76, z), new THREE.Vector3(x, 0.86, z), 0.006, steel, 5));
+            crossing.add(member(new THREE.Vector3(x, 0.76, z), new THREE.Vector3(x, 0.86, z), 0.006, steel, 5));
         }
     });
 
@@ -402,11 +403,12 @@ function mountBridge(canvas) {
     const business = figure('business');
     business.position.set(span, 0.69, 0);
     business.rotation.y = -0.4;
-    scene.add(engineer, business);
+    crossing.add(engineer, business);
+    crossing.position.x = 1.7;
+    scene.add(crossing);
 
-    camera.position.set(0.85, 1.55, 6.5);
-    const controls = look(camera, canvas, new THREE.Vector3(0.15, 1.05, 0));
-    controls.autoRotate = false;
+    camera.position.set(0.1, 1.74, 8.7);
+    const controls = look(camera, canvas, new THREE.Vector3(0.7, 1.0, 0));
     controls.minDistance = 4.8;
     controls.maxDistance = 12;
     play(canvas, () => {
@@ -419,7 +421,7 @@ function mountBridge(canvas) {
 function mountDefence(canvas) {
     const renderer = rendererFor(canvas);
     const scene = new THREE.Scene();
-    stage(renderer, scene, 0x1e241c, 0x262b20);
+    stage(renderer, scene, 0x14181e, 0x1b2027);
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
 
     const shellTex = swatch(512, 256, (ctx, w, h) => {
@@ -481,7 +483,8 @@ function mountDefence(canvas) {
     shelter.add(frame, door, handle, windowPane);
     shelter.position.set(-1.2, 0, -0.05);
     shelter.rotation.y = 0.42;
-    scene.add(shelter);
+    const camp = new THREE.Group();
+    camp.add(shelter);
 
     const metal = new THREE.MeshStandardMaterial({ color: 0xc5ced6, metalness: 0.82, roughness: 0.24 });
     const cellTex = swatch(128, 96, (ctx, w, h) => {
@@ -530,7 +533,7 @@ function mountDefence(canvas) {
     });
     array.add(member(new THREE.Vector3(-0.95, 0.62, 0), new THREE.Vector3(0.95, 0.62, 0), 0.014, metal, 8));
     array.position.set(1.35, 0, 0.35);
-    scene.add(array);
+    camp.add(array);
 
     const cabinetMat = new THREE.MeshStandardMaterial({ color: 0x2c3830, metalness: 0.45, roughness: 0.4 });
     const cabinet = new THREE.Group();
@@ -540,8 +543,8 @@ function mountDefence(canvas) {
     meter.position.set(0, 0.4, 0.116);
     cabinet.add(box, meter);
     cabinet.position.set(0.2, 0, 0.95);
-    scene.add(cabinet);
-    scene.add(tube([
+    camp.add(cabinet);
+    camp.add(tube([
         new THREE.Vector3(0.2, 0.22, 0.84),
         new THREE.Vector3(-0.15, 0.16, 0.55),
         new THREE.Vector3(-0.7, 0.28, 0.35)
@@ -597,11 +600,12 @@ function mountDefence(canvas) {
     });
     drone.position.set(0.05, 1.92, 0.15);
     drone.rotation.x = 0.08;
-    scene.add(drone);
+    camp.add(drone);
+    camp.position.x = 2.35;
+    scene.add(camp);
 
-    camera.position.set(0.4, 1.65, 6.6);
-    const controls = look(camera, canvas, new THREE.Vector3(0.15, 0.85, 0));
-    controls.autoRotateSpeed = 0.32;
+    camera.position.set(0.2, 1.62, 8.35);
+    const controls = look(camera, canvas, new THREE.Vector3(0.45, 0.76, 0));
     play(canvas, (time) => {
         if (!fit(renderer, camera)) return;
         if (!reduced) {
