@@ -739,8 +739,10 @@ body.page-capstone ::selection {
     height: 100%;
     min-height: 0;
     object-fit: cover;
-    object-position: center 14%;
+    object-position: center;
 }
+
+.concept-figure .portrait-photo:hover img { transform: none; }
 
 .concept-figure .concept-drawing {
     display: flex;
