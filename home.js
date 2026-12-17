@@ -5,7 +5,13 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function rendererFor(canvas) {
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: false,
+        stencil: false
+    });
+    renderer.debug.checkShaderErrors = false;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -22,6 +28,15 @@ function fit(renderer, camera) {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     return true;
+}
+
+function presentSoon(renderer, scene, camera, tries = 8) {
+    if (fit(renderer, camera)) {
+        renderer.render(scene, camera);
+        return;
+    }
+    if (tries <= 0) return;
+    requestAnimationFrame(() => presentSoon(renderer, scene, camera, tries - 1));
 }
 
 function play(canvas, draw) {
@@ -243,6 +258,7 @@ function mountDistribution(canvas) {
     controls.minPolarAngle = 0.85;
     controls.maxPolarAngle = Math.PI * 0.48;
     controls.update();
+    presentSoon(renderer, scene, camera);
 
     play(canvas, () => {
         if (!fit(renderer, camera)) return;
@@ -409,6 +425,7 @@ function mountBridge(canvas) {
     controls.autoRotate = false;
     controls.minDistance = 4.8;
     controls.maxDistance = 12;
+    presentSoon(renderer, scene, camera);
     play(canvas, () => {
         if (!fit(renderer, camera)) return;
         controls.update();
@@ -602,6 +619,7 @@ function mountDefence(canvas) {
     camera.position.set(0.4, 1.65, 6.6);
     const controls = look(camera, canvas, new THREE.Vector3(0.15, 0.85, 0));
     controls.autoRotateSpeed = 0.32;
+    presentSoon(renderer, scene, camera);
     play(canvas, (time) => {
         if (!fit(renderer, camera)) return;
         if (!reduced) {
@@ -616,11 +634,29 @@ function mountDefence(canvas) {
 }
 
 const distribution = document.getElementById('distribution-canvas');
-if (distribution) mountDistribution(distribution);
 const bridge = document.getElementById('bridge-canvas');
-if (bridge) mountBridge(bridge);
 const defence = document.getElementById('defence-canvas');
-if (defence) mountDefence(defence);
+const sceneStarter = new Map();
+
+function registerScene(canvas, mount) {
+    if (canvas) sceneStarter.set(canvas, mount);
+}
+
+function startScene(canvas) {
+    const mount = canvas && sceneStarter.get(canvas);
+    if (!mount) return;
+    sceneStarter.delete(canvas);
+    mount(canvas);
+}
+
+registerScene(distribution, mountDistribution);
+registerScene(defence, mountDefence);
+registerScene(bridge, mountBridge);
+
+function idle(work) {
+    if ('requestIdleCallback' in window) requestIdleCallback(work, { timeout: 600 });
+    else setTimeout(work, 180);
+}
 
 const panels = [...document.querySelectorAll('.page-about main > section')];
 const dots = document.getElementById('reel-dots');
@@ -641,6 +677,13 @@ function mountReel() {
         dots.appendChild(button);
     });
     const buttons = [...dots.children];
+
+    function prefetchForward() {
+        const next = panels[index + 1];
+        const canvas = next && next.querySelector('canvas');
+        if (!canvas || !sceneStarter.has(canvas)) return;
+        idle(() => startScene(canvas));
+    }
 
     function paint() {
         panels.forEach((panel, i) => {
@@ -675,10 +718,13 @@ function mountReel() {
     function go(nextIndex) {
         const target = Math.max(0, Math.min(panels.length - 1, nextIndex));
         if (busy || target === index) return;
+        const panel = panels[target];
+        if (panel) startScene(panel.querySelector('canvas'));
         index = target;
         if (reduced) {
             shown = target;
             paint();
+            prefetchForward();
             return;
         }
         busy = true;
@@ -697,6 +743,7 @@ function mountReel() {
                 shown = target;
                 busy = false;
                 paint();
+                prefetchForward();
             }
         }
         frame = requestAnimationFrame(step);
@@ -807,3 +854,4 @@ function mountReel() {
 }
 
 mountReel();
+startScene(distribution);
