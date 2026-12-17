@@ -39,10 +39,24 @@ body {
 }
 
 body.page-about {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: auto;
+    touch-action: manipulation;
+    background: #0c0e11;
+    --home-title: clamp(2.35rem, 3.4vw, 3.35rem);
+    --home-title-lh: 1.15;
+    --field: #14181e;
+    --reel-foot: calc(3.4rem + 44px);
+}
+
+body.page-about.is-reel {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
     height: 100dvh;
     overflow: hidden;
     touch-action: none;
-    background: #0c0e11;
 }
 
 ::selection {
@@ -1035,6 +1049,13 @@ body.page-capstone ::selection {
 .page-resume .nav-header {
     background: rgba(12, 14, 17, 0.86);
     border-bottom-color: rgba(244, 241, 234, 0.1);
+}
+
+.page-about .nav-header {
+    position: sticky;
+    top: 0;
+    flex: none;
+    width: 100%;
 }
 
 .page-about .nav-container,
@@ -2231,19 +2252,48 @@ input[type="checkbox"] {
 
 .page-about main {
     position: relative;
-    height: 100dvh;
-    overflow: hidden;
+    height: auto;
+    overflow: visible;
 }
 
 .page-about main > section {
-    position: absolute;
-    inset: 0;
-    height: 100%;
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
     overflow: hidden;
 }
 
+body.page-about.is-reel main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+body.page-about.is-reel main > section {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    min-height: 0;
+}
+
+body.page-about.is-reel .about-intro {
+    padding-bottom: var(--reel-foot);
+}
+
 .page-about .eyebrow {
+    margin-bottom: 0.85rem;
     color: rgba(244, 241, 234, 0.55);
+    font-size: 0.75rem;
+    line-height: 1.45;
+    letter-spacing: 0.08em;
+}
+
+.page-about h2,
+.page-about p,
+.page-about .eyebrow,
+.page-about .reel-hint {
+    overflow-wrap: anywhere;
+    hyphens: none;
 }
 
 .about-intro {
@@ -2255,7 +2305,7 @@ input[type="checkbox"] {
     grid-template-rows: minmax(0, 1fr);
     align-items: center;
     gap: 4.5rem;
-    padding: 6.2rem 6vw 7.6rem;
+    padding: 1.6rem 6vw 5.2rem;
 }
 
 .about-frame {
@@ -2265,6 +2315,7 @@ input[type="checkbox"] {
     max-width: 42rem;
     display: flex;
     flex-direction: column;
+    justify-content: flex-start;
     justify-content: safe center;
     padding: 0;
     overflow-y: auto;
@@ -2281,7 +2332,9 @@ input[type="checkbox"] {
     width: 100%;
     margin: 0;
     shape-outside: none;
-    background: none;
+    padding: 0.4rem;
+    background: var(--field);
+    border: 1px solid rgba(244, 241, 234, 0.16);
 }
 
 .about-portrait::before { content: none; }
@@ -2295,24 +2348,24 @@ input[type="checkbox"] {
     object-position: center 14%;
     border-radius: 0;
     box-shadow: none;
-    border: 1px solid rgba(244, 241, 234, 0.16);
+    border: 0;
 }
 
 .about-intro .about-title {
-    font-size: clamp(2.5rem, 3.5vw, 3.55rem);
+    font-size: var(--home-title);
     font-weight: 500;
-    letter-spacing: -0.04em;
-    line-height: 1.04;
+    letter-spacing: -0.045em;
+    line-height: var(--home-title-lh);
     margin-bottom: 0.75rem;
     max-width: none;
     color: #f4f1ea;
 }
 
 .about-intro .about-text {
-    font-size: 0.98rem;
+    font-size: 1rem;
     line-height: 1.55;
     margin-bottom: 0.38rem;
-    color: rgba(244, 241, 234, 0.74);
+    color: rgba(244, 241, 234, 0.78);
 }
 
 @media (max-width: 1100px) and (min-width: 861px) {
@@ -2320,33 +2373,29 @@ input[type="checkbox"] {
 }
 
 @media (max-height: 860px) and (min-width: 861px) {
-    .about-intro { padding-top: 5.4rem; padding-bottom: 7.4rem; }
+    .about-intro { padding-top: 1.15rem; padding-bottom: 4.6rem; }
     .about-intro .about-text { line-height: 1.42; margin-bottom: 0.32rem; }
 }
 
 @media (max-height: 820px) and (min-width: 861px) {
     .about-intro {
-        padding-bottom: 7.2rem;
+        padding-bottom: 4.4rem;
         grid-template-columns: minmax(0, 1fr) 210px;
         gap: 1.8rem;
     }
-    .about-intro .about-title { margin-bottom: 0.45rem; font-size: clamp(2.2rem, 3.4vw, 3rem); }
+    .about-intro .about-title { margin-bottom: 0.45rem; }
     .about-intro .about-text { line-height: 1.34; margin-bottom: 0.18rem; }
 }
 
 @media (max-height: 980px) and (min-width: 861px) {
-    .about-intro { padding-top: 5rem; padding-bottom: 7rem; }
-    .about-intro .about-title {
-        margin-bottom: 0.32rem;
-        font-size: clamp(2rem, 2.7vw, 2.65rem);
-        line-height: 1.02;
-    }
+    .about-intro { padding-top: 1.05rem; padding-bottom: 4.2rem; }
+    .about-intro .about-title { margin-bottom: 0.32rem; }
     .about-intro .about-text { font-size: 0.94rem; line-height: 1.38; margin-bottom: 0.16rem; }
     .about-links { margin-top: 0.4rem; padding-top: 0.45rem; }
 }
 
 @media (max-width: 1100px) and (min-width: 861px) and (max-height: 820px) {
-    .about-intro .about-title { font-size: 1.85rem; }
+    .about-intro .about-title { margin-bottom: 0.28rem; }
     .about-intro .about-text { font-size: 0.9rem; line-height: 1.32; margin-bottom: 0.1rem; }
 }
 
@@ -2361,10 +2410,18 @@ input[type="checkbox"] {
 
 .story-pin {
     position: relative;
+    display: flex;
+    flex-direction: column;
     height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     padding: 0;
     background: #0c0e11;
     overflow: hidden;
+}
+
+body.page-about.is-reel .story-pin {
+    min-height: 0;
 }
 
 .story-pin::before {
@@ -2373,15 +2430,15 @@ input[type="checkbox"] {
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(90deg, rgba(8, 10, 12, 0.88) 0%, rgba(8, 10, 12, 0.62) 32%, rgba(8, 10, 12, 0.18) 54%, rgba(8, 10, 12, 0) 70%);
+    background: linear-gradient(90deg, rgba(12, 14, 17, 0.96) 0%, rgba(12, 14, 17, 0.9) 22%, rgba(12, 14, 17, 0.55) 40%, rgba(12, 14, 17, 0) 58%);
 }
 
 .story-copy h2 {
-    font-size: clamp(2rem, 4vw, 3.3rem);
+    font-size: var(--home-title);
     font-weight: 500;
     letter-spacing: -0.045em;
-    line-height: 1.05;
-    margin-bottom: 0.8rem;
+    line-height: var(--home-title-lh);
+    margin-bottom: 0.75rem;
     color: #f4f1ea;
 }
 
@@ -2390,28 +2447,47 @@ input[type="checkbox"] {
     z-index: 2;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
+    justify-content: safe center;
+    align-self: flex-start;
     width: min(38rem, 48%);
-    height: 100%;
-    padding: 6.4rem 2rem 4.5rem 6vw;
-    pointer-events: none;
+    height: max-content;
+    max-height: 100%;
+    min-height: 0;
+    flex: 0 0 auto;
+    margin-block: auto;
+    padding: 1.5rem 2rem 4.2rem 6vw;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    pointer-events: auto;
 }
 
 @media (max-width: 1500px) and (min-width: 861px) {
+    body.page-about { --home-title: clamp(2rem, 3vw, 2.7rem); }
     .story-copy {
         width: min(30rem, 42%);
-        padding: 5.6rem 1.5rem 4.4rem 5vw;
+        padding: 1.25rem 1.5rem 3.6rem 6vw;
     }
-    .story-copy h2 { font-size: clamp(1.85rem, 3vw, 2.7rem); }
-    .story-copy p { font-size: 1rem; line-height: 1.55; }
     .about-intro { gap: 2.4rem; grid-template-columns: minmax(0, 1fr) minmax(180px, 250px); }
 }
 
-.story-copy p {
+@media (max-height: 980px) and (min-width: 861px) {
+    body.page-about {
+        --home-title: clamp(2rem, 2.7vw, 2.65rem);
+        --home-title-lh: 1.15;
+    }
+}
+
+@media (max-width: 1100px) and (min-width: 861px) and (max-height: 820px) {
+    body.page-about { --home-title: 1.85rem; }
+}
+
+.story-copy p:not(.eyebrow):not(.drag-note) {
     color: rgba(244, 241, 234, 0.78);
-    font-size: 1.05rem;
-    line-height: 1.65;
-    max-width: 34rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 32rem;
 }
 
 .story-stage {
@@ -2427,9 +2503,9 @@ input[type="checkbox"] {
     display: block;
 }
 
-.dist-stage { background: #1c242e; }
-.bridge-stage { background: #1c222b; }
-.defence-stage { background: #1e241c; }
+.dist-stage,
+.bridge-stage,
+.defence-stage { background: var(--field); }
 .dist-stage canvas,
 .bridge-stage canvas,
 .defence-stage canvas { cursor: grab; touch-action: none; }
@@ -2437,13 +2513,15 @@ input[type="checkbox"] {
 .bridge-stage canvas:active,
 .defence-stage canvas:active { cursor: grabbing; }
 
-.drag-note {
-    margin-top: 1rem;
+.story-copy .drag-note {
+    margin-top: 1.15rem;
     font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.45;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(244, 241, 234, 0.45);
+    color: rgba(244, 241, 234, 0.55);
 }
 
 .reel-dots {
@@ -2467,6 +2545,10 @@ input[type="checkbox"] {
     color: transparent;
     font-size: 0;
     cursor: pointer;
+    transition:
+        height 480ms cubic-bezier(0.22, 1, 0.36, 1),
+        width 480ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 280ms ease;
 }
 
 .reel-dots button.is-current {
@@ -2483,7 +2565,7 @@ input[type="checkbox"] {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.7rem;
+    gap: 0.55rem;
     width: max-content;
     margin: 0;
     padding: 0;
@@ -2491,12 +2573,13 @@ input[type="checkbox"] {
     border: 0;
     box-shadow: none;
     transform: translateX(-50%);
-    color: rgba(244, 241, 234, 0.9);
-    font-size: 1.05rem;
+    color: rgba(244, 241, 234, 0.55);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    line-height: 1;
+    line-height: 1.45;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.35s ease;
@@ -2507,7 +2590,7 @@ input[type="checkbox"] {
 .reel-hint::after {
     content: "";
     width: 1px;
-    height: 44px;
+    height: 32px;
     flex: none;
     background: currentColor;
     opacity: 0.7;
@@ -2537,6 +2620,11 @@ body.is-first-slide .reel-hint {
     color: #f4f1ea;
     font-weight: 500;
     text-decoration: none;
+}
+
+.about-links a:hover,
+.about-links a:focus-visible {
+    box-shadow: inset 0 -1px 0 currentColor;
 }
 
 .about-stage,
@@ -2961,43 +3049,43 @@ body.is-first-slide .reel-hint {
     .concept-step p { font-size: 1rem; }
 
     .about-intro { display: block; padding: 0; background: #0c0e11; }
+    body.page-about { --reel-foot: calc(4.8rem + 36px); }
     .deck-card,
     .capstone-page,
     #resume,
     .note-page { padding-top: 9rem; }
     .page-resume#resume { padding-top: 9rem; }
     .about-frame {
-        height: calc(100% - 8.4rem);
-        max-height: none;
+        height: 100%;
+        max-height: 100%;
         display: flex;
-        padding: 8.8rem 7.4rem 0.4rem 1.2rem;
-        -webkit-mask-image: linear-gradient(#000 0, #000 calc(100% - 2rem), transparent);
-        mask-image: linear-gradient(#000 0, #000 calc(100% - 2rem), transparent);
+        padding: 1.15rem calc(108px + 1.6rem) 0.8rem 1.2rem;
     }
+    body.page-about { --home-title: 2rem; --home-title-lh: 1.15; }
     .about-portrait {
         position: absolute;
         float: none;
-        top: 8.9rem;
+        top: 1.15rem;
         right: 1.15rem;
-        width: 96px;
+        width: 108px;
         margin: 0;
         shape-outside: none;
     }
-    .about-portrait img { width: 96px; border-radius: 0; }
-    .about-intro .about-title { font-size: 2.05rem; margin-bottom: 0.55rem; max-width: none; line-height: 1.05; }
+    .about-portrait img { width: 100%; border-radius: 0; }
+    .about-intro .about-title { margin-bottom: 0.55rem; max-width: none; }
     .about-text { font-size: 0.98rem; line-height: 1.55; margin-bottom: 0.65rem; }
 
     .story-pin { padding: 0; }
     .story-pin::before {
-        background: linear-gradient(180deg, rgba(8, 10, 12, 0.92) 0%, rgba(8, 10, 12, 0.72) 42%, rgba(8, 10, 12, 0) 72%);
+        background: linear-gradient(180deg, rgba(12, 14, 17, 0.94) 0%, rgba(12, 14, 17, 0.72) 42%, rgba(12, 14, 17, 0) 68%);
     }
     .story-copy {
         width: 100%;
         justify-content: flex-start;
-        padding: 6.6rem 1.2rem 1rem;
+        margin-block: 0;
+        padding: 1.15rem 1.2rem 4.2rem;
     }
-    .story-copy h2 { font-size: 2rem; }
-    .story-copy p { font-size: 0.95rem; line-height: 1.5; }
+    .story-copy p:not(.eyebrow):not(.drag-note) { font-size: 0.98rem; line-height: 1.5; }
 
     .story-stage { position: absolute; inset: 0; height: auto; min-height: 0; }
 
@@ -3015,8 +3103,9 @@ body.is-first-slide .reel-hint {
         height: 8px;
     }
 
-    .reel-hint { bottom: 2.7rem; font-size: 0.92rem; letter-spacing: 0.16em; gap: 0.5rem; }
-    .reel-hint::after { height: 28px; }
+    .reel-hint { bottom: 2.7rem; gap: 0.45rem; }
+    .reel-hint span { white-space: normal; text-align: center; max-width: 14rem; }
+    .reel-hint::after { height: 22px; }
 
     .about-stage,
     .capstone-stage,
@@ -3056,19 +3145,20 @@ body.is-first-slide .reel-hint {
 }
 
 @media (max-width: 860px) and (max-height: 720px) {
-    .about-frame { padding: 8.2rem 5.6rem 0.3rem 1.05rem; height: calc(100% - 8.4rem); }
-    .about-portrait { top: 8.3rem; right: 0.9rem; width: 72px; }
-    .about-portrait img { width: 72px; border-radius: 0; }
-    .about-intro .about-title { font-size: 1.75rem; }
+    .about-frame { padding: 0.9rem calc(84px + 1.2rem) 0.7rem 1.05rem; height: 100%; }
+    body.page-about { --home-title: 1.7rem; }
+    .about-portrait { top: 0.9rem; right: 0.9rem; width: 84px; }
+    .about-portrait img { width: 100%; border-radius: 0; }
+    .about-intro .about-title { margin-bottom: 0.4rem; }
     .about-text { font-size: 0.9rem; line-height: 1.42; margin-bottom: 0.4rem; }
     .story-pin { padding: 0; }
-    .story-copy { padding-top: 5.6rem; }
+    .story-copy { padding-top: 0.9rem; }
     .story-stage { position: absolute; inset: 0; height: auto; min-height: 0; }
-    .story-copy h2 { font-size: 1.5rem; }
-    .story-copy p { font-size: 0.92rem; line-height: 1.4; }
+    .story-copy p:not(.eyebrow):not(.drag-note) { font-size: 0.92rem; line-height: 1.4; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .deck { scroll-behavior: auto; }
-    .reel-hint { transition: none; }
+    .reel-hint,
+    .reel-dots button { transition: none; }
 }
