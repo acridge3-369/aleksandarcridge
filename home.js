@@ -619,18 +619,15 @@ function mountDefence(canvas) {
     });
 }
 
-const distribution = document.getElementById('distribution-canvas');
-if (distribution) mountDistribution(distribution);
-const bridge = document.getElementById('bridge-canvas');
-if (bridge) mountBridge(bridge);
-const defence = document.getElementById('defence-canvas');
-if (defence) mountDefence(defence);
-
 const panels = [...document.querySelectorAll('.page-about main > section')];
 const dots = document.getElementById('reel-dots');
+document.body.classList.add('is-reel');
 
 function mountReel() {
-    if (panels.length < 2 || !dots) return;
+    if (panels.length < 2 || !dots) {
+        document.body.classList.remove('is-reel');
+        return;
+    }
     let index = 0;
     let shown = 0;
     let frame = 0;
@@ -706,35 +703,43 @@ function mountReel() {
         frame = requestAnimationFrame(step);
     }
 
-    function bioFrame() {
-        return panels[index]?.querySelector('.about-frame');
+    function activeScroller() {
+        const panel = panels[index];
+        if (!panel) return null;
+        const candidates = panel.querySelectorAll('.about-frame, .story-copy');
+        for (const el of candidates) {
+            if (el.scrollHeight - el.clientHeight > 2) return el;
+        }
+        return null;
     }
 
-    function bioCanTake(delta) {
-        const frameEl = bioFrame();
-        if (!frameEl) return false;
-        const max = frameEl.scrollHeight - frameEl.clientHeight;
+    function canTake(el, delta) {
+        if (!el) return false;
+        const max = el.scrollHeight - el.clientHeight;
         if (max <= 2) return false;
-        if (delta > 0) return frameEl.scrollTop < max - 1;
-        return frameEl.scrollTop > 1;
+        if (delta > 0) return el.scrollTop < max - 1;
+        return el.scrollTop > 1;
     }
 
     window.addEventListener('wheel', (event) => {
+        if (!document.body.classList.contains('is-reel')) return;
         event.preventDefault();
         const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
         const delta = event.deltaY * scale;
         if (Math.abs(delta) < 4) return;
-        const frameEl = bioFrame();
+        const frameEl = activeScroller();
         if (frameEl) {
             const max = frameEl.scrollHeight - frameEl.clientHeight;
             const before = frameEl.scrollTop;
             const atEnd = delta > 0 && before >= max - 1;
             const atStart = delta < 0 && before <= 1;
-            if (max > 2 && !atEnd && !atStart) {
+            if (!atEnd && !atStart) {
                 frameEl.scrollTop = Math.max(0, Math.min(max, before + delta));
-                const landed = (delta > 0 && frameEl.scrollTop >= max - 1) || (delta < 0 && frameEl.scrollTop <= 1);
-                if (landed) wheelLock = performance.now() + 700;
-                return;
+                if (Math.abs(frameEl.scrollTop - before) > 0) {
+                    const landed = (delta > 0 && frameEl.scrollTop >= max - 1) || (delta < 0 && frameEl.scrollTop <= 1);
+                    if (landed) wheelLock = performance.now() + 700;
+                    return;
+                }
             }
         }
         const now = performance.now();
@@ -770,24 +775,25 @@ function mountReel() {
 
     let touch = null;
     window.addEventListener('touchstart', (event) => {
-        if (event.target.closest('canvas, a, button')) {
+        if (event.target.closest('a, button')) {
             touch = null;
             return;
         }
         const point = event.touches[0];
-        const frameEl = event.target.closest('.about-frame');
+        const frameEl = event.target.closest('.about-frame, .story-copy');
         touch = {
             x: point.clientX,
             y: point.clientY,
             frame: frameEl,
+            canvas: Boolean(event.target.closest('canvas')),
             top: frameEl ? frameEl.scrollTop : 0
         };
     }, { passive: true });
     window.addEventListener('touchmove', (event) => {
-        if (!touch?.frame) return;
+        if (!touch?.frame || touch.canvas) return;
         const point = event.touches[0];
         const dy = touch.y - point.clientY;
-        if (!bioCanTake(dy)) return;
+        if (!canTake(touch.frame, dy)) return;
         event.preventDefault();
         const frameEl = touch.frame;
         const max = frameEl.scrollHeight - frameEl.clientHeight;
@@ -800,14 +806,38 @@ function mountReel() {
         const dy = point.clientY - touch.y;
         const frameEl = touch.frame;
         const started = touch.top;
+        const fromCanvas = touch.canvas;
         touch = null;
+        const vertical = Math.abs(dy) > 64 && Math.abs(dy) > Math.abs(dx) * 1.4;
+        if (fromCanvas) {
+            if (vertical) go(index + (dy < 0 ? 1 : -1));
+            return;
+        }
         if (Math.abs(dy) < 48 || Math.abs(dy) < Math.abs(dx)) return;
         if (frameEl && Math.abs(frameEl.scrollTop - started) > 4) return;
-        if (frameEl && bioCanTake(dy < 0 ? 1 : -1)) return;
+        if (frameEl && canTake(frameEl, dy < 0 ? 1 : -1)) return;
         go(index + (dy < 0 ? 1 : -1));
     }, { passive: true });
 
     paint();
 }
 
-mountReel();
+try {
+    mountReel();
+} catch (error) {
+    document.body.classList.remove('is-reel');
+    console.error(error);
+}
+
+function mountScene(canvas, mount) {
+    if (!canvas) return;
+    try {
+        mount(canvas);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+mountScene(document.getElementById('distribution-canvas'), mountDistribution);
+mountScene(document.getElementById('bridge-canvas'), mountBridge);
+mountScene(document.getElementById('defence-canvas'), mountDefence);
